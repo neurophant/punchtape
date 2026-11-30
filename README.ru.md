@@ -409,3 +409,18 @@ Punched tape — перфорированная лента: отсылка ср�
 ## Поддержите проект
 
 Если punchtape сэкономил вам время, поставьте репозиторию **звезду** на GitHub.
+
+## Бейдж
+
+Если ваш проект работает под punchtape, можно сказать об этом в README:
+
+[![built with punchtape](https://punchtape.dev/assets/badge.svg)](https://github.com/neurophant/punchtape)
+
+Скопируйте строку:
+
+```text
+[![built with punchtape](https://punchtape.dev/assets/badge.svg)](https://github.com/neurophant/punchtape)
+```
+
+Бейдж — ваше заявление, а не наша печать. Ставьте его, только если
+в репозитории есть зона `.punchtape/`.

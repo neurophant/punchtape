@@ -362,3 +362,17 @@ harness 运行你助手的会话、活在 agent 的环境里——它就是当�
 ## 支持项目
 
 如果 punchtape 为你省下了时间，欢迎在 GitHub 上给仓库点一颗**星标**。
+
+## 徽章
+
+如果你的项目在 punchtape 下运行，可以在 README 里说明：
+
+[![built with punchtape](https://punchtape.dev/assets/badge.svg)](https://github.com/neurophant/punchtape)
+
+复制这一行：
+
+```text
+[![built with punchtape](https://punchtape.dev/assets/badge.svg)](https://github.com/neurophant/punchtape)
+```
+
+徽章是你的声明，不是我们颁发的证书。只有仓库里有 `.punchtape/` 文件夹时才放上它。

@@ -410,3 +410,18 @@ changes. **The tape remains.**
 ## Support the project
 
 If punchtape saved you time, consider giving the repository a **Star** on GitHub.
+
+## Badge
+
+If your project runs under punchtape, you can say so in your README:
+
+[![built with punchtape](https://punchtape.dev/assets/badge.svg)](https://github.com/neurophant/punchtape)
+
+Copy this line:
+
+```text
+[![built with punchtape](https://punchtape.dev/assets/badge.svg)](https://github.com/neurophant/punchtape)
+```
+
+The badge is your statement, not a certificate from us. Put it on only
+if there is a `.punchtape/` zone in the repository.
