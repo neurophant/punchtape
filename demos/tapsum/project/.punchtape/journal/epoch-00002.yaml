@@ -43,9 +43,9 @@ run:
       row: de0177ceadaab2932eb9f3d06e1a328621cfe6ed0a8a0ed85e22c1d282d97aa9
       status: green
       exit: 0
-      proof: c272c4dfab3b40f84ed2d7265abb42deb53ea4c7a58097bc16b876ea434ef131
+      proof: 304d91cfff5e15db50d569821bb03870d497279b56629c05468606a1e99a5502
     - key: cli/usage/0
       row: 8162a153f5eb9dec4e8a09ae234647120c28d20544c7489ecfcee86ba245c7d5
       status: green
       exit: 0
-      proof: 1e891786c4bf604a9021d9d661ba22df28ec50817abd248a5bcf2a5965823e78
+      proof: cc5776d7c0d269dff2d9d6709dcbb20d4f1efe911dd306222b224eba6943f74c

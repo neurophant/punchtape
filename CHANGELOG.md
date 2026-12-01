@@ -4,6 +4,44 @@ All notable changes to punchtape. One law applies to this history: one
 zone, one machine — a zone born on one version is refused by another,
 so each entry below also answers "what happens to my zone?".
 
+## [0.6.1] — 2026-12-02
+
+The machine is closed to the agent, and the contract's duties speak
+in one voice.
+
+### Added
+
+- **The machine is closed to the agent.** The contract forbids
+  reverse-engineering punchtape's binaries, looking for or reading
+  anything about it, finding, reading or analyzing its sources,
+  wherever it lies: the agent knows punchtape by what it prints, and
+  by nothing else. One case alone lifts the ban — the human's work is
+  punchtape itself, in punchtape's own repository. The machine
+  enforces none of this, and the contract says so. The reason is the
+  measurement's own: work judged by a machine the agent has studied
+  is not measured.
+- The skill carries the same rule in its ground rules.
+
+### Changed
+
+- The contract's duties speak in one voice. Every prohibition on the
+  agent stands under `NEVER:`: the agent's words stay out of
+  demands.md, the journal is never written, repaired or re-created
+  (what looks broken goes to the human as it stands), no unprinted
+  line is reported, and the agent never calls `punchtape --verify`
+  (the plain call is its run).
+- The four demo films are recorded by this machine: the contract's
+  duties block, the birth record and the proof hashes carry it.
+- The enimda demo stands on the library's release 3.0.0: the source
+  slice is pinned to that release's commit, its only two dependencies
+  are `numpy` and `Pillow`, and the borders are found in one call on
+  two pictures and one animation.
+
+### Zone compatibility
+
+A zone born on 0.6.0 is refused by 0.6.1 under the version law:
+archive it and start fresh.
+
 ## [0.6.0] — 2026-11-24
 
 The verdict can be re-proved, and the docs say what the machine

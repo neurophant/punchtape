@@ -30,10 +30,11 @@ contract: |
 
   YOUR HANDS. The machine measures. You build, and you report.
   - A row runs the code its behavior claims. A row that prints its expected output without touching those lines proves nothing.
-  - demands.md carries the human's words alone, verbatim. Yours never enter it.
+  - demands.md carries the human's words alone, verbatim. NEVER: write a word of yours into it.
   - mark, exclusion and reason are your judgments and are read as yours: mark a line only if it truly orders nothing, exclude a line only if no check can reach it, and give the true reason.
-  - journal/ is the machine's. You never write it, repair it or re-create it, and you never report a line the machine did not print.
-  - `punchtape --verify` is the human's check and re-runs every row. You never call it.
+  - journal/ is the machine's. NEVER: write it, repair it or re-create it — what looks broken goes to the human as it stands. NEVER: report a line the machine did not print.
+  - NEVER: reverse-engineer punchtape's binaries, look for or read anything about it, find, read or analyze its sources — wherever it lies. You know punchtape by what it prints, and by nothing else. One case alone lifts this: the human's work is punchtape itself, in punchtape's own repository — there all of it is yours to read.
+  - `punchtape --verify` is the human's check and re-runs every row. NEVER: call it — the plain call is yours.
   - A row you cannot earn green goes to the human as it stands. That is an honest finish. A hidden hole is not.
   The machine enforces none of these lines. The human reads them on the spec pages and re-proves the zone with `punchtape --verify`.
 
@@ -68,10 +69,11 @@ contract-ru: |
 
   ТВОИ РУКИ. Измеряет машина. Строишь и отчитываешься ты.
   - Ряд исполняет тот код, который заявляет его поведение. Ряд, печатающий ожидаемый ответ и не трогающий этих строк, ничего не доказывает.
-  - demands.md несёт только слова человека, дословно. Твои в него не входят.
+  - demands.md несёт только слова человека, дословно. НИКОГДА: не вписывать в него своё слово.
   - Пометка, оговорка и причина — твои решения, и их читают как твои: помечай строку, только если она правда ничего не приказывает, исключай строку, только если до неё не добирается ни одна проверка, и называй настоящую причину.
-  - journal/ принадлежит машине. Ты никогда не пишешь его, не чинишь и не пересоздаёшь и никогда не пересказываешь строку, которую машина не печатала.
-  - `punchtape --verify` — проверка человека, она перезапускает все ряды. Ты её не вызываешь.
+  - journal/ принадлежит машине. НИКОГДА: не писать его, не чинить и не пересоздавать — то, что выглядит сломанным, уходит человеку как есть. НИКОГДА: не пересказывать строку, которую машина не печатала.
+  - НИКОГДА: не реверс-инжинирить бинарники punchtape, не искать и не читать что-либо о нём, не искать, не читать и не анализировать его исходники — где бы это ни лежало. Ты знаешь punchtape только по тому, что он печатает. Лишь один случай снимает запрет: работа человека — сам punchtape, в его собственном репозитории — там всё в нём открыто тебе для чтения.
+  - `punchtape --verify` — проверка человека, она перезапускает все ряды. НИКОГДА: не вызывать её — простой вызов твой.
   - Ряд, который ты не можешь сделать зелёным, уходит человеку как есть. Это честный финиш. Скрытая дыра — нет.
   Машина не принуждает ни к одной из этих строк. Человек читает их на страницах спецификаций и перепроверяет зону командой `punchtape --verify`.
 
@@ -106,10 +108,11 @@ contract-zh: |
 
   你的双手。测量的是机器。构建和汇报的是你。
   - 一行必须运行其行为所申报的代码。只打印期望输出而不触碰这些行的一行，什么都证明不了。
-  - demands.md 只承载人类的话，逐字。你的话永不进入其中。
+  - demands.md 只承载人类的话，逐字。永不：把自己的话写进去。
   - mark、豁免与原因是你的判断，也会被当作你的判断来读：只有当一行确实不下令时才 mark 它，只有当没有任何检查能到达时才豁免它，并写出真实的原因。
-  - journal/ 属于机器。你从不写入、修复或重建它，也从不转述机器没有打印过的行。
-  - `punchtape --verify` 是人类的检查，它会重跑每一行。你从不调用它。
+  - journal/ 属于机器。永不：写入、修复或重建它——看上去坏了的东西，原样交给人类。永不：转述机器没有打印过的行。
+  - 永不：对 punchtape 的二进制做逆向工程，寻找或阅读任何关于它的东西，寻找、阅读或分析它的源码——无论它在哪里。你只通过 punchtape 打印的东西认识它。只有一种情形解除禁令：人类的工作就是 punchtape 本身，在 punchtape 自己的仓库里——那里它的一切都可供你阅读。
+  - `punchtape --verify` 是人类的检查，它会重跑每一行。永不：调用它——普通调用归你。
   - 你无法变绿的一行，原样交给人类。这是诚实的收尾。藏起来的洞不是。
   机器不强制以上任何一行。人类在 spec 页面上阅读它们，并用 `punchtape --verify` 重新验证这个区。
 

@@ -53,5 +53,6 @@ sed -n '1,16p' .punchtape/state.md
 
 echo
 echo "Replayed live in: $PROJ"
-echo "Digests and signatures ride the environment hash: on another machine"
-echo "the same session records the same greens under different digests."
+echo "Proof hashes ride the environment hash: on another machine the same session"
+echo "records the same greens under different proof hashes. The signature and the"
+echo "digests are computed from the documents and the claimed lines alone: they stay."

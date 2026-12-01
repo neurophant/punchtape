@@ -4,7 +4,7 @@ run: 2
 
 ## Story
 
-three fixtures scanned fast, offsets pinned
+two pictures and one animation scanned in one call, offsets pinned
 
 ## Demands
 
@@ -12,36 +12,36 @@ three fixtures scanned fast, offsets pinned
 
 ## Claims
 
-- enimda/__init__.py:13-134 — a8e8b947c8d1
+- enimda/__init__.py:26-374 — 5fe8d04bb476
 
 ## Rows
 
 ## row 0 — PROOF
 
-command: python3 -c "from enimda import ENIMDA; print(ENIMDA(fp='tests/fixed/bordered.jpg').scan(fast=True))"
+command: python3 -c "from enimda import find_borders; print(find_borders('tests/fixed/bordered.jpg'))"
 exit: 0
-stdout: (4, 3, 3, 4)
+stdout: Borders(top=7, right=7, bottom=7, left=7)
 
-proof: green (168fa6e89c87)
+proof: green (4aee567d88f8)
 
 ## row 1 — PROOF
 
-command: python3 -c "from enimda import ENIMDA; print(ENIMDA(fp='tests/fixed/clear.jpg').scan(fast=True))"
+command: python3 -c "from enimda import find_borders; print(find_borders('tests/fixed/clear.jpg'))"
 exit: 0
-stdout: (0, 0, 0, 0)
+stdout: Borders(top=0, right=0, bottom=0, left=0)
 
-proof: green (d7b79f629bda)
+proof: green (e3e048569054)
 
 ## row 2 — PROOF
 
-command: python3 -c "from enimda import ENIMDA; print(ENIMDA(fp='tests/fixed/outlined.jpg').scan(fast=True))"
+command: python3 -c "from enimda import find_borders; print(find_borders('tests/anima/bordered.gif'))"
 exit: 0
-stdout: (4, 2, 4, 4)
+stdout: Borders(top=12, right=72, bottom=9, left=80)
 
-proof: green (08eaaa2d261d)
+proof: green (2106ba77fcff)
 
 ## Verify
 
-- python3 -c "from enimda import ENIMDA; print(ENIMDA(fp='tests/fixed/bordered.jpg').scan(fast=True))"
-- python3 -c "from enimda import ENIMDA; print(ENIMDA(fp='tests/fixed/clear.jpg').scan(fast=True))"
-- python3 -c "from enimda import ENIMDA; print(ENIMDA(fp='tests/fixed/outlined.jpg').scan(fast=True))"
+- python3 -c "from enimda import find_borders; print(find_borders('tests/fixed/bordered.jpg'))"
+- python3 -c "from enimda import find_borders; print(find_borders('tests/fixed/clear.jpg'))"
+- python3 -c "from enimda import find_borders; print(find_borders('tests/anima/bordered.gif'))"

@@ -12,7 +12,7 @@ the module reports its version
 
 ## Claims
 
-- enimda/__init__.py:1-12 — 497e92a435e6
+- enimda/__init__.py:1-25 — 82232acfadc6
 
 ## Rows
 
@@ -20,9 +20,9 @@ the module reports its version
 
 command: python3 -c "import enimda; print(enimda.__version__)"
 exit: 0
-stdout: 2.1.0
+stdout: 3.0.0
 
-proof: green (d9b0d82d1132)
+proof: green (02fa7ca1725b)
 
 ## Verify
 

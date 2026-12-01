@@ -1101,11 +1101,16 @@ contract prints and every cited law to one the contract prints —
 what is enforced is printed, what is printed is enforced. The
 contract's last block names the agent's duties — a row runs the code
 its behavior claims, the words are the human's alone, mark and
-exclusion are the agent's judgments, the journal is the machine's —
-and says itself that the machine enforces none of these lines: the
-block is prose, not a law. It stands in all three contracts, and
-each mirror is checked to carry its heading, as it is checked for
-the laws.
+exclusion are the agent's judgments, the journal is the machine's,
+the machine itself closed to the agent: its binaries are not
+reverse-engineered, nothing about it is looked up or read, its
+sources are not found, read or analyzed, and one case alone lifts
+the ban — the human's work is the machine itself, in its own
+repository. Every prohibition in the block stands under the marker
+NEVER, and the block says itself that the machine enforces none of
+these lines: the block is prose, not a law. It stands in all three
+contracts, and each mirror is checked to carry its heading, as it
+is checked for the laws.
 
 ## Determinism and integrity
 

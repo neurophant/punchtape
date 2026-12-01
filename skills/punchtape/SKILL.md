@@ -119,7 +119,7 @@ split the work between agents - who does what is the human's call.
 ## Example
 
 A real zone, start to verdict (machine one-liners quoted from a live
-v0.6.0 session):
+v0.6.1 session):
 
 1. `demands.md` holds one line: `say hello and nothing else`.
 2. The agent writes `hello` (prints exactly `hello`) and submits the
@@ -201,6 +201,11 @@ signature. The agent never announces done - the machine does.
   exclude a line a check could reach.
 - `punchtape --verify` is the human's check and re-runs every row - you
   never call it.
+- The machine is closed to you: never reverse-engineer punchtape's
+  binaries, never look for or read anything about it, never find, read
+  or analyze its sources - wherever it lies. You know punchtape by what
+  it prints, and by nothing else. One case alone lifts this: the
+  human's work is punchtape itself, in punchtape's own repository.
 
 ## Sources
 

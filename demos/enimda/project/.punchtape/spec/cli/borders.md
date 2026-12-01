@@ -12,7 +12,7 @@ two fixtures through the CLI, offsets pinned
 
 ## Claims
 
-- enimda/cli.py:1-17 — e9e621853062
+- enimda/cli.py:1-18 — 74ebf3363c4a
 
 ## Rows
 
@@ -20,9 +20,9 @@ two fixtures through the CLI, offsets pinned
 
 command: python3 -m enimda.cli tests/fixed/bordered.jpg
 exit: 0
-stdout: 4 3 3 4
+stdout: 7 7 7 7
 
-proof: green (561736ddde69)
+proof: green (d6dee6ed3c92)
 
 ## row 1 — PROOF
 
@@ -30,7 +30,7 @@ command: python3 -m enimda.cli tests/fixed/clear.jpg
 exit: 0
 stdout: 0 0 0 0
 
-proof: green (b750dbb84b09)
+proof: green (9c99f02e5149)
 
 ## Verify
 

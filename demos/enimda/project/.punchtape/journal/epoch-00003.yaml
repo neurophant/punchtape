@@ -14,42 +14,42 @@ submission:
       prose: the CLI prints the four borders of an image
   added:
     - id: cli/borders
-      addr: 6c045f7399c7eb4a903ff5d3733b5ffef72a8a255c826a98a2fb583173feb635
-  doc-addr: 45c052425d9b1963bd5593e3752bf076cb56ab0dd50bf22b5daabda5c5d5094b
+      addr: eb0a92b0eb3e5e6627e025f523f4ee90b1b5641f459574e05040f38d9dade239
+  doc-addr: cb3d64c521b2e6e91fc61276d719884122431e877613406cc61ce028df1880d8
 ---
 kind: demand-append
 demand-append:
   lines: 1
-  chain: f2d140ccfd969a3f843c52abc828c244e688b9f17d70e188571d98bc30032e9f
+  chain: aee67c6633e8e71d376c8548f0ad601fff910164069fa6aae22a29d80ebb898d
 ---
 kind: run
 run:
   "n": 2
   rows:
     - key: cli/borders/0
-      row: 79459d447b8bd18b854f75614264aa65b668a64a4bcd1d36263e2f0b70cb6391
+      row: a397ca0bb5c56d65ec3df99dd0c3af6d41ef20589763b7e94c80bd5bfc90e553
       status: green
       exit: 0
-      proof: 561736ddde694a7c9c0240aa45445c03d42d7c7a8248116bc7484dec17aae6ea
+      proof: d6dee6ed3c928bd42e1a0ca27cef8f41442582b21a70deb65cf0b8377ff9e02e
     - key: cli/borders/1
       row: d5bcdf75ca9f4170b63486942609535991862d5fa632394db1da89fc206f5240
       status: green
       exit: 0
-      proof: b750dbb84b09a5540f7d05c83b13f51cc6b71f80b10930f50a26ee7428a1f56c
+      proof: 9c99f02e51493e48901f508c90b88e83dc9950c1c06bf981338509de92336a43
 ---
 kind: verdict
 verdict:
   "n": 2
   corpus-version: 2
-  signature: aaf8f4bcb3322990018ec2c1d2cf5bf7672b651139a53c8efc8166c265fc09f5
+  signature: cd8ee341ab01136ea660d6e01a20aa681657aa36555de048b9d71fd224ba1de3
   registry-digest: f1bb80afd5c46fb0982f754ac2166967d7b4ffb63d5f15f6e29da3e38dee5e0c
   scopes:
     - id: cli/borders
-      pointer: f4657a24ebe97311ff04f12142b3124f93b1174033942885cda64639fca1dc71
+      pointer: d7d17deb8dd8ee89696d83d7751192d4112d79b6533b5050b3b2a7dd9f11c442
     - id: lib/scan
-      pointer: 67821d943546179eb14694a2fb1b0c7b136f19e8098a0d0cbbf9d55db533fcd5
+      pointer: cdb29ffa2a69e27305e22bca63a6f8743f4feef8dd06df387d84090145c882c3
     - id: lib/version
-      pointer: 963fa7269ac23b7b3615587c16574c8cbe2343e134144a2a77edb20407e1b169
+      pointer: 13bcc4f62d6cd347c068cf70bff9bca5726ea66e42b23a42e067dab0ccc72e4a
   run: 2
 ---
 kind: completion

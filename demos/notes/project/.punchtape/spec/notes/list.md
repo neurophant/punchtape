@@ -25,7 +25,7 @@ stdout: 1
 alpha
 beta
 
-proof: green (9738508382f7)
+proof: green (2d91443fb925)
 
 ## Verify
 

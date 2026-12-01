@@ -43,14 +43,14 @@ run:
       exit: 0
       facts:
         - "exit: got 0, want 1"
-      proof: e1edda607a70b8828cd398039be5c9716bf45a1fada8d568da1d9b03b8b86355
+      proof: 5e23c2648181580277e5bd77969eb78d5813acaf4e1e30637807642e101ad794
     - key: cli/status-err/1
       row: db72a84004b28b4d7c1cf35d453a75ee69a42f3a7357c6063ea8c74766e1bfc6
       status: red
       exit: 0
       facts:
         - "exit: got 0, want 1"
-      proof: f222f96b9934eba26a2b9fc6e37208649cc793c145e111223145e84f0cac9523
+      proof: 60ee2ae8026df25ae5419821b1a54b4390083a566a17fca0f08a96a5cb260d7e
 ---
 kind: run
 run:
@@ -62,9 +62,9 @@ run:
       row: 321d03618ed0a9e70e52f24c67d14609584140c50e7a441713c6a6ec7f76af89
       status: green
       exit: 1
-      proof: 0defcaca64543aa2c0e55df9c74e89721cac4474d4a36ff0f429fbd53d00f47a
+      proof: 91da10471c38d4ff009c1c1b2f84310bbdef92d0f6ce4f546f0eec3a7409da33
     - key: cli/status-err/1
       row: db72a84004b28b4d7c1cf35d453a75ee69a42f3a7357c6063ea8c74766e1bfc6
       status: green
       exit: 1
-      proof: e517292b4df86778d3546e0bd1bb69d4ec55dba9ec22dec30b48a78b7485c26f
+      proof: 1edc7383c5927580cb8fd0e852758eee7a3414365823a62505e9ef3ca3a3ab3c

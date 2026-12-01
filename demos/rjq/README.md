@@ -71,7 +71,7 @@ demands: 2/2 lines; requirements 2 standing, 2 covered; markers: 0
 queue: empty
 corpus: v2, 1 behaviors
 submissions: 2 accepted, 0 refused, 1 completed
-machine at birth: 0.6.0
+machine at birth: 0.6.1
 verdict: #1 on v2, run 4, signature 6045010d2a45 — standing
 - cli/status-err: 2 rows — 2 green (claims 1 files / 24 lines; digest 2af98c7a21cd)
 excluded lines: 1 ranges (92 % of tree)
@@ -85,11 +85,16 @@ that is the "forever" part.
 
 ## Replay it yourself
 
-Needs `punchtape` on PATH (0.6.0) and `cargo`. The crates download
+Needs `punchtape` on PATH (0.6.1) and `cargo`. The crates download
 from crates.io on the first build (network needed once). The pins
 carry nothing of one operating system: the unparsable URL is pinned
 byte for byte, the refused port by the words of its error line —
-the error number in it belongs to the system it runs on.
+the error number in it belongs to the system it runs on. The `proof`
+hashes in the journal and on the spec pages ride the environment
+hash: on another machine the same session records the same greens
+under different proof hashes. The signature and the digests in
+`state.md` are computed from the documents and the claimed lines
+alone, so they stay the same.
 
 ```bash
 ./replay.sh

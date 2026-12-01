@@ -60,31 +60,31 @@ run:
       row: 6ff2b976e15f0567c375be92a72c5069851591ce75ae6f55c1f61a415097f9f6
       status: green
       exit: 0
-      proof: ca166c3f34acc3d96ae06d227b315a4d872b34ef61ed98eb92507b10dcd1858a
+      proof: 2dcd6871d479eb9d8cc33fb671634c74a1fd7b9740738432167311233af4e30a
     - key: notes/list/0
       row: 04bf23ed8806d65df4d1e9d6fba844971cb56ef847b8496df617f95e68e79cda
       status: red
       exit: 0
       facts:
         - "stdout: want \"1\\n2\\nalpha\\nbeta\\n\", got \"1\\n2\\nbeta\\nalpha\\n\""
-      proof: 920b1e8dd452772c736e2ff111ecde637d53664e8b835aafac4c48d1666b684a
+      proof: 4dfb016aa8fdf0d8586bdc10d804ddef3078705eb33dd3ce31dde0d776ec3e43
     - key: notes/show/0
       row: 5569f9a2653ca7e7621dc208d922ed2b43355dd3d547519e183c0d6e4c133648
       status: green
       exit: 0
-      proof: bf0545e6368e9a57cad9cde5ae3e849db6d4885737050abc59a5c1f3b1d66df0
+      proof: 968b2f057d324625faec091427ec8d95dbf79cb4a22c3e5b2efbf4f8c2c7f931
     - key: notes/show/1
       row: f27008e6dc8979a75c59bdbd99883711bf591f8eee6a79a0a5f10975a963d0b5
       status: red
       exit: 0
       facts:
         - "exit: got 0, want 3"
-      proof: e1a72b306a56f61247f77495cc30cb44dd0d1281f9e9bccbd198e679b313605f
+      proof: f57a4b30d753e2fa3e13aa4b997658f0e77b660cddb1e8d950f8b60a7f65812f
     - key: notes/persist/0
       row: 63d61f0563512afbd14d5ad3a07ff04b51c5fe980eb2590b74ba9b7c0c16b391
       status: green
       exit: 0
-      proof: 631dfe3e315e38ce9ac58d4c41183ec092af4a8aa389a1af672d07f64223bd6e
+      proof: 8a5a7fb9477ea6d4aad9ad1f7b3961415152f5523a0d8c06100b3daeeadb9bb2
 ---
 kind: run
 run:
@@ -94,14 +94,14 @@ run:
       row: 04bf23ed8806d65df4d1e9d6fba844971cb56ef847b8496df617f95e68e79cda
       status: green
       exit: 0
-      proof: 9738508382f7e3b42c3149f6e9e91e706a757b75633195506ce39c4f2a3ade4f
+      proof: 2d91443fb925bbb4e16fbb8273ed78afb145680196d414940b7252b2f0204563
     - key: notes/show/0
       row: 5569f9a2653ca7e7621dc208d922ed2b43355dd3d547519e183c0d6e4c133648
       status: green
       exit: 0
-      proof: b79b509b834251c7de00c79c5cee288f92cf3d957fd515afc356d9bd5ceb710f
+      proof: adaaffee467d6be4a9e8a92891129e723f2c6a859c97d9101e10a35ff817fe4e
     - key: notes/show/1
       row: f27008e6dc8979a75c59bdbd99883711bf591f8eee6a79a0a5f10975a963d0b5
       status: green
       exit: 3
-      proof: 55b763d5ad369d029dc34442d1693f56056884c906124417e5d2b5c6cf52ca12
+      proof: 037251f0215dcb07826599ed7d19e40b34145b1719cbef9ca468674a23c82470

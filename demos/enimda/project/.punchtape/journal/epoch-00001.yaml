@@ -1,9 +1,9 @@
 ---
 kind: birth
 birth:
-  version: 0.6.0
+  version: 0.6.1
 ---
 kind: demand-append
 demand-append:
   lines: 2
-  chain: 7344001fc8c32955e6e28ce1b69fa7f38cbfaae605d3d9229ced221d95109d30
+  chain: 7e13a1c06d6e506583d650684e6da74cac5aed4ad99f76f27fb809abfe9875a2

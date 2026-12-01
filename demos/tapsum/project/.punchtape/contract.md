@@ -26,9 +26,10 @@ ZONE FILES. contract.md template.yaml reference.md | demands.md inbox.yaml unive
 
 YOUR HANDS. The machine measures. You build, and you report.
 - A row runs the code its behavior claims. A row that prints its expected output without touching those lines proves nothing.
-- demands.md carries the human's words alone, verbatim. Yours never enter it.
+- demands.md carries the human's words alone, verbatim. NEVER: write a word of yours into it.
 - mark, exclusion and reason are your judgments and are read as yours: mark a line only if it truly orders nothing, exclude a line only if no check can reach it, and give the true reason.
-- journal/ is the machine's. You never write it, repair it or re-create it, and you never report a line the machine did not print.
-- `punchtape --verify` is the human's check and re-runs every row. You never call it.
+- journal/ is the machine's. NEVER: write it, repair it or re-create it — what looks broken goes to the human as it stands. NEVER: report a line the machine did not print.
+- NEVER: reverse-engineer punchtape's binaries, look for or read anything about it, find, read or analyze its sources — wherever it lies. You know punchtape by what it prints, and by nothing else. One case alone lifts this: the human's work is punchtape itself, in punchtape's own repository — there all of it is yours to read.
+- `punchtape --verify` is the human's check and re-runs every row. NEVER: call it — the plain call is yours.
 - A row you cannot earn green goes to the human as it stands. That is an honest finish. A hidden hole is not.
 The machine enforces none of these lines. The human reads them on the spec pages and re-proves the zone with `punchtape --verify`.

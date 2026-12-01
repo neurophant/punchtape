@@ -22,7 +22,7 @@ the ask goes through status to the queue; a refused connection and an unparsable
 command: ./target/debug/rjq-cli redis://127.0.0.1:1/ q x
 exit: 1
 stdout: contains: err Connection refused
-proof: green (0defcaca6454)
+proof: green (91da10471c38)
 
 ## row 1 — PROOF
 
@@ -30,7 +30,7 @@ command: ./target/debug/rjq-cli garbage q x
 exit: 1
 stdout: err Redis URL did not parse
 
-proof: green (e517292b4df8)
+proof: green (1edc7383c592)
 
 ## Verify
 

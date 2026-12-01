@@ -2,7 +2,7 @@ id: lib/version
 name: the version line
 prose: the module reports its version
 claims:
-  - enimda/__init__.py:1-12
+  - enimda/__init__.py:1-25
 covers:
   - R1
 rows:
@@ -10,4 +10,4 @@ rows:
     expect:
       rc: 0
       out: |
-        2.1.0
+        3.0.0

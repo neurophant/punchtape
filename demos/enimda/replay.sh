@@ -6,10 +6,11 @@
 # terminal line quoted in README.md comes from this script's real output.
 #
 # Usage: demos/enimda/replay.sh [path-to-punchtape]
-#   binary defaults to punchtape from PATH; python3 (3.x) on PATH.
-# The replay builds its own pinned environment (.venv: numpy 2.3.4,
-# Pillow 11.3.0, imgpy 1.1.0 — network once) and puts it first on
-# PATH, so the machine's clean rows see exactly these packages.
+#   binary defaults to punchtape from PATH; python3 (3.12+) on PATH.
+# The replay builds its own pinned environment (.venv: numpy 2.5.5,
+# Pillow 13.0.0 — network once), the library's two dependencies, and
+# puts it first on PATH, so the machine's clean rows see exactly
+# these packages.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -20,7 +21,7 @@ PT="${1:-punchtape}"
 VENV="$HERE/.venv"
 if [ ! -x "$VENV/bin/python3" ]; then
     python3 -m venv "$VENV"
-    "$VENV/bin/pip" --quiet install numpy==2.3.4 Pillow==11.3.0 imgpy==1.1.0
+    "$VENV/bin/pip" --quiet install numpy==2.5.5 Pillow==13.0.0
 fi
 export PATH="$VENV/bin:$PATH"
 
@@ -72,5 +73,6 @@ sed -n '1,20p' .punchtape/state.md
 
 echo
 echo "Replayed live in: $PROJ"
-echo "Digests and signatures ride the environment hash: on another machine"
-echo "the same session records the same greens under different digests."
+echo "Proof hashes ride the environment hash: on another machine the same session"
+echo "records the same greens under different proof hashes. The signature and the"
+echo "digests are computed from the documents and the claimed lines alone: they stay."

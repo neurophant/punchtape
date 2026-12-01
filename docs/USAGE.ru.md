@@ -345,7 +345,7 @@ punchtape: zone damaged: the demand stream's past changed
 и машина сама говорит весь рецепт:
 
 ```
-punchtape: zone born by machine 9.9.9 — this machine is 0.6.0; archive it (cp -r .punchtape .punchtape-archive) and start fresh
+punchtape: zone born by machine 9.9.9 — this machine is 0.6.1; archive it (cp -r .punchtape .punchtape-archive) and start fresh
 ```
 
 **В дереве сидит мусорная или полумёртвая зона.** Папка

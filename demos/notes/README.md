@@ -91,7 +91,7 @@ queue: empty
 last no-new-demands: run 3
 corpus: v2, 4 behaviors
 submissions: 2 accepted, 0 refused, 1 completed
-machine at birth: 0.6.0
+machine at birth: 0.6.1
 verdict: #1 on v2, run 3, signature a5faaa6aabe3 — standing
 
 - notes/add: 1 rows — 1 green (claims 1 files / 19 lines; digest e89f52e44429)
@@ -106,7 +106,7 @@ row that itself changed.
 
 ## Replay it yourself
 
-Needs `punchtape` on PATH (0.6.0) and `node`:
+Needs `punchtape` on PATH (0.6.1) and `node`:
 
 ```bash
 ./replay.sh
@@ -115,9 +115,11 @@ Needs `punchtape` on PATH (0.6.0) and `node`:
 The script rewrites `project/` from scratch and replays the whole
 session live. On the same machine the film regenerates
 byte-identical (the walk cache is gitignored — it carries file
-mtimes). Digests and the signature ride the environment hash: on
-another machine the same session records the same greens under
-different digests.
+mtimes). The `proof` hashes in the journal and on the spec pages
+ride the environment hash: on another machine the same session
+records the same greens under different proof hashes. The signature
+and the digests in `state.md` are computed from the documents and
+the claimed lines alone, so they stay the same.
 
 ## Layout
 

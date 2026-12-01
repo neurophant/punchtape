@@ -23,7 +23,7 @@ exit: 0
 stdout: 1
 pinned
 
-proof: green (631dfe3e315e)
+proof: green (8a5a7fb9477e)
 
 ## Verify
 

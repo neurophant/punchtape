@@ -311,7 +311,7 @@ checkout：
 自己说：
 
 ```
-punchtape: zone born by machine 9.9.9 — this machine is 0.6.0; archive it (cp -r .punchtape .punchtape-archive) and start fresh
+punchtape: zone born by machine 9.9.9 — this machine is 0.6.1; archive it (cp -r .punchtape .punchtape-archive) and start fresh
 ```
 
 **树里坐着一个垃圾或半死的区。**没有日志、也还没有言语的

@@ -3,6 +3,7 @@
 [![license](https://img.shields.io/github/license/neurophant/punchtape)](LICENSE)
 [![DOI](https://img.shields.io/badge/DOI-10.2139%2Fssrn.7566638-0D1117)](https://doi.org/10.2139/ssrn.7566638)
 [![Star this repo](https://img.shields.io/badge/If%20it%20helped-Star%20this%20repo-yellow?logo=github)](https://github.com/neurophant/punchtape)
+[![built with punchtape](https://punchtape.dev/assets/badge.svg)](https://github.com/neurophant/punchtape)
 
 # <img src="docs/img/wordmark.png" width="340" alt="punchtape">
 [English](README.md) · [Русский](README.ru.md) · **中文**
@@ -125,7 +126,7 @@ brew install neurophant/tap/punchtape
 [发布页](https://github.com/neurophant/punchtape/releases/latest)：
 
 ```bash
-sudo dpkg -i punchtape_0.6.0_amd64.deb
+sudo dpkg -i punchtape_0.6.1_amd64.deb
 ```
 
 **任何 unix、什么都没装**。在终端里运行一条命令：
@@ -193,7 +194,7 @@ curl -fsSL https://github.com/neurophant/punchtape/releases/latest/download/get-
 |---|---|---|---|
 | [notes](demos/notes/) | Node.js | 从零开始的新项目：坏掉的构建被当场抓住、修好、每个文件都有交代、完成封存 | #1 · a5faaa6aabe3 |
 | [tapsum](demos/tapsum/) | Go | 现存仓库纳入机器：7 个文件中 claim 了 1 个，其余被公开豁免 | #1 · cd00c6fb84cc |
-| [enimda](demos/enimda/) | Python | 已完成工作上的新功能：库未动、加了一个 CLI、第二个完成封存 | #2 · aaf8f4bcb332 |
+| [enimda](demos/enimda/) | Python | 已完成工作上的新功能：库未动、加了一个 CLI、第二个完成封存 | #2 · cd8ee341ab01 |
 | [rjq](demos/rjq/) | Rust | 一个 bug 被抓住并修好：无声的失败被钉死、永世看守 | #1 · 6045010d2a45 |
 
 ## 你得到什么

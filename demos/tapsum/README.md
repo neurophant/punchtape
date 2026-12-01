@@ -83,7 +83,7 @@ queue: empty
 last no-new-demands: run 2
 corpus: v2, 2 behaviors
 submissions: 2 accepted, 0 refused, 1 completed
-machine at birth: 0.6.0
+machine at birth: 0.6.1
 verdict: #1 on v2, run 3, signature cd00c6fb84cc — standing
 
 - cli/version: 1 rows — 1 green (claims 1 files / 37 lines; digest 281bab05363d)
@@ -100,7 +100,7 @@ them. Nothing is silently green.
 
 ## Replay it yourself
 
-Needs `punchtape` on PATH (0.6.0) and `go` (1.24+). Zero
+Needs `punchtape` on PATH (0.6.1) and `go` (1.24+). Zero
 dependencies: the build runs fully offline, no network ever.
 
 ```bash
@@ -110,9 +110,11 @@ dependencies: the build runs fully offline, no network ever.
 The script rebuilds `project/` from scratch and replays the whole
 session live. On the same machine the film regenerates
 byte-identical (the walk cache and the built binary are
-gitignored). Digests and the signature ride the environment hash:
-on another machine the same session records the same greens under
-different digests.
+gitignored). The `proof` hashes in the journal and on the spec
+pages ride the environment hash: on another machine the same
+session records the same greens under different proof hashes. The
+signature and the digests in `state.md` are computed from the
+documents and the claimed lines alone, so they stay the same.
 
 ## Layout
 

@@ -219,8 +219,8 @@ func TestMirrorsCarryTheRegistry(t *testing.T) {
 // are counted by their lines.
 func TestTeachingLimits(t *testing.T) {
 	s := Load()
-	if size := len(s.Contract); size > 5406 {
-		t.Fatalf("the contract carries %d bytes, the limit is 5406", size)
+	if size := len(s.Contract); size > 5822 {
+		t.Fatalf("the contract carries %d bytes, the limit is 5822", size)
 	}
 	for _, face := range []struct {
 		name  string

@@ -5,7 +5,7 @@ queue: empty
 last no-new-demands: run 3
 corpus: v2, 1 behaviors
 submissions: 2 accepted, 0 refused, 1 completed
-machine at birth: 0.6.0
+machine at birth: 0.6.1
 verdict: #1 on v2, run 4, signature 6045010d2a45 — standing
 verdict history:
 - run 4: verdict #1 on v2 recorded — 6045010d2a45

@@ -23,7 +23,7 @@ exit: 0
 stdout: 1
 2
 
-proof: green (ca166c3f34ac)
+proof: green (2dcd6871d479)
 
 ## Verify
 

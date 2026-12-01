@@ -347,7 +347,7 @@ back. With the zone in git, that restore is one checkout:
 and the machine says the whole recipe itself:
 
 ```
-punchtape: zone born by machine 9.9.9 — this machine is 0.6.0; archive it (cp -r .punchtape .punchtape-archive) and start fresh
+punchtape: zone born by machine 9.9.9 — this machine is 0.6.1; archive it (cp -r .punchtape .punchtape-archive) and start fresh
 ```
 
 **A junk or half-dead zone sits in the tree.** A `.punchtape`

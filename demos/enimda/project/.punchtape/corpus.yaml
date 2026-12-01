@@ -16,7 +16,7 @@ behaviors:
     name: the version line
     prose: the module reports its version
     claims:
-      - enimda/__init__.py:1-12
+      - enimda/__init__.py:1-25
     covers:
       - R1
     rows:
@@ -24,35 +24,35 @@ behaviors:
         expect:
           rc: 0
           out: |
-            2.1.0
+            3.0.0
   - id: lib/scan
     name: the borders on the fixtures
-    prose: three fixtures scanned fast, offsets pinned
+    prose: two pictures and one animation scanned in one call, offsets pinned
     claims:
-      - enimda/__init__.py:13-134
+      - enimda/__init__.py:26-374
     covers:
       - R2
     rows:
-      - run: python3 -c "from enimda import ENIMDA; print(ENIMDA(fp='tests/fixed/bordered.jpg').scan(fast=True))"
+      - run: python3 -c "from enimda import find_borders; print(find_borders('tests/fixed/bordered.jpg'))"
         expect:
           rc: 0
           out: |
-            (4, 3, 3, 4)
-      - run: python3 -c "from enimda import ENIMDA; print(ENIMDA(fp='tests/fixed/clear.jpg').scan(fast=True))"
+            Borders(top=7, right=7, bottom=7, left=7)
+      - run: python3 -c "from enimda import find_borders; print(find_borders('tests/fixed/clear.jpg'))"
         expect:
           rc: 0
           out: |
-            (0, 0, 0, 0)
-      - run: python3 -c "from enimda import ENIMDA; print(ENIMDA(fp='tests/fixed/outlined.jpg').scan(fast=True))"
+            Borders(top=0, right=0, bottom=0, left=0)
+      - run: python3 -c "from enimda import find_borders; print(find_borders('tests/anima/bordered.gif'))"
         expect:
           rc: 0
           out: |
-            (4, 2, 4, 4)
+            Borders(top=12, right=72, bottom=9, left=80)
   - id: cli/borders
     name: the command-line borders
     prose: two fixtures through the CLI, offsets pinned
     claims:
-      - enimda/cli.py:1-17
+      - enimda/cli.py:1-18
     covers:
       - R3
     rows:
@@ -60,7 +60,7 @@ behaviors:
         expect:
           rc: 0
           out: |
-            4 3 3 4
+            7 7 7 7
       - run: python3 -m enimda.cli tests/fixed/clear.jpg
         expect:
           rc: 0

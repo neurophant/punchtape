@@ -3,6 +3,7 @@
 [![license](https://img.shields.io/github/license/neurophant/punchtape)](LICENSE)
 [![DOI](https://img.shields.io/badge/DOI-10.2139%2Fssrn.7566638-0D1117)](https://doi.org/10.2139/ssrn.7566638)
 [![Star this repo](https://img.shields.io/badge/If%20it%20helped-Star%20this%20repo-yellow?logo=github)](https://github.com/neurophant/punchtape)
+[![built with punchtape](https://punchtape.dev/assets/badge.svg)](https://github.com/neurophant/punchtape)
 
 # <img src="docs/img/wordmark.png" width="340" alt="punchtape">
 [English](README.md) · **Русский** · [中文](README.zh.md)
@@ -136,7 +137,7 @@ brew install neurophant/tap/punchtape
 [странице релизов](https://github.com/neurophant/punchtape/releases/latest):
 
 ```bash
-sudo dpkg -i punchtape_0.6.0_amd64.deb
+sudo dpkg -i punchtape_0.6.1_amd64.deb
 ```
 
 **Любой unix, ничего не установлено**. Одна команда в терминале:
@@ -213,7 +214,7 @@ curl -fsSL https://github.com/neurophant/punchtape/releases/latest/download/get-
 |---|---|---|---|
 | [notes](demos/notes/) | Node.js | новый проект с нуля: сломанная сборка поймана с поличным, починена, каждый файл учтён, финиш запечатан | #1 · a5faaa6aabe3 |
 | [tapsum](demos/tapsum/) | Go | действующий репозиторий под машиной: заявлен 1 файл из 7, остальное исключено открыто | #1 · cd00c6fb84cc |
-| [enimda](demos/enimda/) | Python | новая фича на готовой работе: библиотека не тронута, добавлен CLI, запечатан второй финиш | #2 · aaf8f4bcb332 |
+| [enimda](demos/enimda/) | Python | новая фича на готовой работе: библиотека не тронута, добавлен CLI, запечатан второй финиш | #2 · cd8ee341ab01 |
 | [rjq](demos/rjq/) | Rust | баг пойман и починен: тихий сбой прижат и навсегда прикрыт проверкой | #1 · 6045010d2a45 |
 
 ## Что вы получаете
