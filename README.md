@@ -14,21 +14,26 @@ done — start to finish, with every claim proven.**
 punchtape is a small state machine for your computer. Your AI
 assistant runs it while working. The machine runs real checks of
 the AI's work, tells the AI what to fix, and records the finish
-when every check passes. You read the result. You do not check
-anything yourself.
+when every check passes. It takes over the loop you know: checking
+the agent's work against your words, sending it back, checking
+again. And it depends on no agent: it takes nothing on the agent's
+word. That is what makes it external. You read the result. You do
+not check anything yourself.
 
 Whether you work in an IDE (Cursor, GitHub Copilot) or the
 terminal (Claude Code, Codex CLI) doesn't matter. punchtape works
 with any agent that has a shell — and doesn't care which frontier
 model stands behind it. Your setup stays exactly as it is.
-punchtape is not another harness and not a plugin
-inside the agent: it stands beside your project as the outside
-party. It keeps the whole record of the task and drives the agent
-through the work until the job is actually done. In precise terms, it is an
-external transactional state machine: the arbiter judges the work,
-not the words — and the agent cannot get past its verdicts.
+punchtape is not another harness and not a plugin inside the
+agent: it stands beside your project as the outside party. It
+keeps the whole record of the task and drives the agent through
+the work until the job is actually done. In precise terms, it is
+an external transactional state machine: the arbiter judges the
+work, not the words — and the agent cannot get past its verdicts.
 
 Free. MIT license. Linux and macOS. Works offline. No account.
+
+**[Try it](#try-it)**: three steps, one line to paste.
 
 ## The same task, twice
 
@@ -69,6 +74,39 @@ Blind judges checked 1720 points across both groups and found
 nothing missing in either group. All numbers, series by series:
 **[docs/METRICS.md](docs/METRICS.md)**; how the tests were run:
 **[docs/RESEARCH.md](docs/RESEARCH.md)**.
+
+## What it is
+
+A machine beside your project that drives your agent to a proven
+finish and never asks it how the work went.
+
+It is also where the task's knowledge lives, and that is not inside
+the agent. Your words, what each of them came to mean in the code,
+the checks that prove them, every failure and every fix — all of it
+sits in plain files inside `.punchtape/`, and the machine verifies
+them on every run.
+
+## What it is not
+
+- **Not another harness, plugin or spec framework.** Rules, skills,
+  memory, a spec framework: all of it lives inside the agent's
+  environment, and the agent is still the one saying it is done.
+  Keep it and use both together: it makes the agent write
+  better, punchtape makes it finish.
+- **Not one more thing for the agent to hold in mind.** Context is
+  the first thing to rot. Here the task's state is not in the agent
+  at all. It sits on disk, and every run hands the agent one line,
+  the next step.
+- **Not an agent.** It writes no code and splits no work between
+  agents.
+- **Not a reader of meaning.** It compares bytes; anything more
+  would take telepathy. Your words have a surface meaning, and you
+  carry another one in your head. Only you can check the code
+  against that, so the last look is yours.
+- **Not a lock on the agent.** The agent can refuse to play, and the
+  record sits in a folder it can write to.
+
+Honest limits, below, takes up the last three.
 
 ## Try it
 
@@ -153,6 +191,43 @@ Every scenario (a new project, a standing repo, a feature, a bug,
 a new model, a handover) is walked in **[docs/USAGE.md](docs/USAGE.md)**,
 with a ready prompt for each and the team cookbook.
 
+## See what the agent actually did
+
+The agent's summary is its own word. The record shows both sides:
+what the agent claimed and what the machine measured. The first
+entry of a real one, from the [notes](demos/notes/) demo:
+
+```
+D1 «Make a notes utility: notes add <text> saves a note and prints its number;»
+├─ intent: work — «notes add saves a note and prints its number»
+│  └─ R1 (span D1)
+│     └─ notes/add (covers R1)
+│        claims: notes.js:1-19
+│        row 0 PROOF: rm -f notes.json && node notes.js add hello && node notes.js add world → green
+```
+
+Your words first, then the agent's retelling of them, the code it
+claims and the command the machine ran. The whole page is
+`trace.md`, one of five. All of them are plain `.md` files inside
+`.punchtape/`, the machine's own folder in your project. The machine
+writes them itself at the end of every run, the first one included,
+so there is nothing for you to create or switch on. Open the folder
+in any editor. None of your own yet? Four real ones sit in the
+[demos](demos/): open the `.punchtape/` folder of any case. Each
+page answers one question:
+
+| Open | It answers |
+|---|---|
+| `trace.md` | Did the agent keep my words? Each line of the task, its retelling under it, the check beneath that. |
+| `state.md` | Is the work finished? The verdict line, red checks, the files crossed out whole and why, how much of the project that is. |
+| `holes.md` | What is still uncovered? Every stretch of code no check stands behind and nobody crossed out. |
+| `spec/<name>.md` | Is each check as strong as my words? Its command, the output it must print, the code lines it claims. |
+| `report.md` | What failed? Every failure of the last run: expected against actual. |
+
+The spec pages double as the project's documentation, always up to
+date. No page can show a word that was never written down, so
+compare `demands.md` with your prompt.
+
 ## The problem it solves
 
 This is what normally happens:
@@ -227,7 +302,9 @@ on your machine:
   back to you.
 - **It works with everything.** Project, language, framework,
   workflow, harness, agent: the machine is agnostic to all of
-  it. It sees files, commands and bytes.
+  it. It sees files, commands and bytes. That is the design: a
+  checker that knew your stack would be one more thing to break
+  when the stack changes.
 - **Nothing from your task gets silently dropped.** Every line of
   your words must be given an outcome, and every line of your
   project must be either covered by a check's claim or crossed
@@ -236,7 +313,7 @@ on your machine:
   fixes. All of it lands in plain files as pure data, no model
   in between. New session, new AI model, next month. The work
   continues exactly where it stopped. A damaged record of the past
-  is refused by name, and the record is yours. No account, no cloud.
+  is rejected and named, and the record is yours. No account, no cloud.
 - **Strictly deterministic.** Same task, same code, same
   conditions: the same answer, on your laptop, on the server,
   next year.
@@ -251,15 +328,6 @@ on your machine:
 
 Full list with every detail: **[docs/FEATURES.md](docs/FEATURES.md)**
 
-## Works with everything
-
-The machine is agnostic to all of it: project, language, stack,
-workflow, preferences, harness, agent. None of that matters to
-it. It sees files, commands and bytes, nothing else. That is
-the design, not a gap: a checker that knew your stack would be
-one more thing to break when the stack changes. Use whatever you
-want, however you usually work.
-
 ## Requirements
 
 - Linux and macOS on amd64 or arm64. Windows is not supported yet.
@@ -271,8 +339,6 @@ want, however you usually work.
   account, no telemetry. Your code stays on your machine.
 - You need an AI assistant. The machine never writes code
   itself.
-- For a one-time throwaway script this is too much; for anything
-  you will edit again, this is where it pays.
 - Building from source instead of a release needs Go 1.26+
   (`git clone https://github.com/neurophant/punchtape && cd punchtape && ./install.sh`).
 
@@ -289,8 +355,8 @@ claim and the check side by side for exactly this).
   `.punchtape/demands.md` and checks the record on every run,
   but it cannot know a word that was never written down.
 - The zone is within your agent's reach. The machine checks that
-  the journal agrees with itself, not who wrote it. A verdict you did
-  not watch being earned is re-proved with `punchtape --verify`,
+  the journal agrees with itself, not who wrote it. If you did not
+  watch a verdict being earned, re-prove it with `punchtape --verify`,
   where the agent cannot write: in CI or on another machine, every
   row runs again.
 - The agent's submission is YAML, and YAML has sharp edges:
@@ -309,37 +375,24 @@ claim and the check side by side for exactly this).
 ## If the agent tries to cheat
 
 It can refuse to play. That is your call as the task owner. While
-it plays, it cannot declare done. The act is one bare line the
-machine re-checks. The verdict comes from commands the machine
+it plays, it cannot declare done. The act is a single line, and the
+machine re-checks it. The verdict comes from commands the machine
 runs itself. And any hole (an unclaimed line, an unresolved word,
 an unpinned check) holds the finish.
 
 And the cheating that tries to hide is the most visible thing of
-all. The whole life of the task sits in plain files inside
-`.punchtape/`. Open them in any editor:
-
-- **the spec pages**: your words and the checks that claim them,
-  side by side.
-- **the report**: every failure, with what was expected and what
-  actually happened.
-- **the holes ledger**: every line openly crossed out, with a
-  reason.
-- **the state page**: where the task stands right now.
-
-Trace any meaning from your prompt to the code. Your line stands
-in `demands.md`. Its requirements unwind on the spec page. Each
-requirement sits beside the check that proves it, and each check
-claims the exact lines of code it stands behind: one unbroken
-chain of plain files.
+all. The whole history of the task sits in plain files inside
+`.punchtape/`: [See what the agent actually did](#see-what-the-agent-actually-did).
 
 A finish is sealed with a checksum over exactly what passed. The
 journal underneath is verified by the machine on every run, and a
 damaged record is rejected, not trusted. That check proves the
 journal agrees with itself, not who wrote it: an agent that
-recomputes every hash can rewrite it consistently. A verdict you did
-not watch being earned is re-proved where the agent cannot write, in
-CI or on another machine — every row runs again there. What stands
-there, stands.
+recomputes every hash can rewrite it consistently. The agent can lie
+to your face; it cannot lie to `punchtape --verify`. The call
+re-runs the build and every check, writes nothing, and answers by
+its exit code, so a forged verdict fails on another machine, in CI
+or in a git hook just the same.
 
 ## Documentation
 
@@ -365,40 +418,9 @@ there, stands.
 
 ## FAQ
 
-**How is this different from CI or pytest?**
-CI checks code after you push it, and the verdict is read by a
-human. punchtape works inside the task loop: it owns the task's
-coverage (every line of your words declared, every line of the
-tree claimed or openly crossed out), runs the checks itself,
-feeds failures back to the agent, and records the finish with a
-checksum. pytest is one kind of check a row can run. Fuel, not a
-competitor. Your CI stays; punchtape closes the loop before it.
-
-**How is this different from a harness?**
-A harness runs your assistant's conversation and lives inside the
-agent's environment. It is one of the parties. punchtape is the
-external party that owns the task's truth: the state, the proofs,
-the verdict. Your harness stays exactly what it is; the arbiter is
-added beside it.
-
-**Can the agent cheat it?**
-It can refuse to play. That is your call as the task owner (one
-line in your assistant's standing instructions). While it plays,
-it cannot declare "done": the act is one bare line the machine
-re-checks, the verdict comes from commands the machine runs
-itself, and any hole (an unclaimed line, an unresolved word, an
-unpinned check) holds it. What the machine cannot do is read
-meaning. It also cannot tell its own journal from a consistent rewrite:
-run `punchtape --verify` before you accept a verdict you did not
-watch. See Honest limits above.
-
-**Where do the numbers come from?**
-Three rounds of field tests with blind judges, published as a
-preprint (not peer-reviewed). The methodology and the raw
-campaign data are open in the repository.
-
-Every question, each answer grounded in a link, is
-**[docs/FAQ.md](docs/FAQ.md)**.
+CI or pytest? A harness? Skills and memory? An agent that cheats?
+The [full FAQ](docs/FAQ.md) answers each one, with a link to the fact
+behind it.
 
 ## Why the name
 

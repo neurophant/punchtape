@@ -53,6 +53,16 @@ own homework.
 Proof: the demand-append record and the chain —
 [ARCHITECTURE.md](ARCHITECTURE.md), "The demand stream".
 
+**…from skills, rules, subagents and memory?**
+All of them live inside the agent's environment and report back to it.
+They change how well the agent works, not where the word done comes
+from. punchtape is outside that loop. The human's words enter it from
+a file, never from the chat. It holds the finish while any line of
+them is unresolved. Keep all of it: it composes.
+Proof: the words enter the machine from a file, and the finish waits
+while any line of them is unresolved — [ARCHITECTURE.md](ARCHITECTURE.md),
+"The demand stream" and "The verdict".
+
 **…from guardrails and sandboxes?**
 Guardrails constrain what an agent may do; sandboxes constrain
 where. Neither measures whether the finished work meets the
@@ -474,6 +484,30 @@ tools the rows call — a clean CI machine closes that. The meaning of
 the checks stays yours: the commands are the agent's.
 Proof: the verify call — [ARCHITECTURE.md](ARCHITECTURE.md); the
 recipes — [USAGE.md](USAGE.md).
+
+**How do I see where the agent cut corners?**
+Read the film, one page per question. The pages are plain `.md`
+files inside `.punchtape/`, the machine's own folder in the project;
+the machine writes them itself at the end of every run.
+
+- `trace.md` — each line of the human's words with the agent's
+  retelling under it. A reworded line, a line marked not-a-requirement
+  with its reason, or a line without a check shows right there.
+- `state.md` — the verdict line. No line, no recorded finish, whatever
+  the agent says. Red checks, the files crossed out whole with their
+  reasons, the excluded share of the tree.
+- `holes.md` — every range no check claims and nobody crossed out.
+- `spec/<name>.md` — each check's command, the output it must print,
+  the code lines it claims. A hollow check shows in one glance.
+- `report.md` — every failure of the last run, expected against
+  actual.
+
+When only part of a file is crossed out, its reason sits in
+`corpus.yaml`. No page can show a word that was never written down:
+compare `demands.md` with your own prompt. No page can tell a
+rewritten journal from a true one: that is `punchtape --verify`.
+Proof: the views — [ARCHITECTURE.md](ARCHITECTURE.md), "The render
+pass"; a real record — [demos/notes](../demos/notes/).
 
 **A replaced binary could lie about verdicts.**
 Yes — trust the binary or build it from source; the release
