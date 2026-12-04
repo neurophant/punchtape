@@ -99,14 +99,6 @@ them on every run.
   the next step.
 - **Not an agent.** It writes no code and splits no work between
   agents.
-- **Not a reader of meaning.** It compares bytes; anything more
-  would take telepathy. Your words have a surface meaning, and you
-  carry another one in your head. Only you can check the code
-  against that, so the last look is yours.
-- **Not a lock on the agent.** The agent can refuse to play, and the
-  record sits in a folder it can write to.
-
-Honest limits, below, takes up the last three.
 
 ## Try it
 
@@ -344,13 +336,15 @@ Full list with every detail: **[docs/FEATURES.md](docs/FEATURES.md)**
 
 ## Honest limits
 
-The machine compares real output byte by byte. It never reads
-meaning. A recorded finish proves the checks passed exactly as
-written: your words resolved, every check green, the whole tree
-accounted for. It does not prove the code does what
-you meant. That last look stays yours (the spec pages put the
-claim and the check side by side for exactly this).
-
+- The machine compares real output byte by byte; it never reads
+  meaning. A recorded finish proves the checks passed exactly as
+  written: your words resolved, every check green, the whole tree
+  accounted for. It does not prove the code does what you meant:
+  anything more would take telepathy. Your words have a surface
+  meaning, and you carry another one in your head. Only you can
+  check the code against that, so the last look stays yours (the
+  spec pages put the claim and the check side by side for exactly
+  this).
 - The machine never sees your chat. It takes your words from
   `.punchtape/demands.md` and checks the record on every run,
   but it cannot know a word that was never written down.
