@@ -2,8 +2,11 @@
 [![release](https://img.shields.io/github/v/release/neurophant/punchtape)](https://github.com/neurophant/punchtape/releases/latest)
 [![license](https://img.shields.io/github/license/neurophant/punchtape)](LICENSE)
 [![DOI](https://img.shields.io/badge/DOI-10.2139%2Fssrn.7566638-0D1117)](https://doi.org/10.2139/ssrn.7566638)
-[![Star this repo](https://img.shields.io/badge/If%20it%20helped-Star%20this%20repo-yellow?logo=github)](https://github.com/neurophant/punchtape)
+[![Listed on HeyClaude](https://heyclau.de/badge/skills/punchtape.svg)](https://heyclau.de/entry/skills/punchtape)
+[![skills.pub health check](https://skills.pub/api/skills/sickn33-agentic-awesome-skills-punchtape/badge)](https://skills.pub/en/skills/sickn33-agentic-awesome-skills-punchtape)
+[![Listed on Spark](https://spark.entire.vc/badges/listed.svg)](https://spark.entire.vc/assets/ag-punchtape?utm_source=github&utm_medium=readme)
 [![built with punchtape](https://punchtape.dev/assets/badge.svg)](https://github.com/neurophant/punchtape)
+[![Star this repo](https://img.shields.io/badge/If%20it%20helped-Star%20this%20repo-yellow?logo=github)](https://github.com/neurophant/punchtape)
 
 # <img src="docs/img/wordmark.png" width="340" alt="punchtape">
 [English](README.md) · **Русский** · [中文](README.zh.md)
