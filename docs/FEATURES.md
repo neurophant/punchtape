@@ -409,12 +409,13 @@ stated plainly:
   recomputes every hash consistently passes it — `punchtape --verify`
   answers by running the rows.
 - **The zone is within the agent's reach.** The machine checks that
-  the journal agrees with itself, not who wrote it. A verdict you did
-  not watch being earned is re-proved with `punchtape --verify`,
+  the journal agrees with itself, not who wrote it. If you did not
+  watch a verdict being earned, re-prove it with `punchtape --verify`,
   where the agent cannot write: in CI or on another machine, every
   row runs again.
 - **Mark, exclusion and the row's command are the agent's
   judgments.** The verdict line counts the words marked
-  not-a-requirement and the share of the tree excluded. Their
-  reasons sit in `trace.md` and `holes.md`, each row's command on its
+  not-a-requirement and the share of the tree excluded. A mark's
+  reason sits in `trace.md`, a whole file's in `state.md`, an
+  excluded range's in `corpus.yaml`; each row's command sits on its
   spec page.

@@ -203,11 +203,11 @@ Nothing forces the zone into git. With `.punchtape/` in your
 `.gitignore`, the repository carries the code, the zone carries
 the truth, and each stays whole. What each developer (and your
 CI) sees is the plain tree. What transfers on a task handover is
-the folder, not a branch. When zones diverge, the machine's own
-record is where the truth lives: the journal, whose damaged
-records the machine names on load — and which a consistent rewrite
-can pass, so re-prove it with `punchtape --verify` where the agent
-cannot write. The cost is plain too: a
+the folder, not a branch. When zones diverge, the truth lives in the
+machine's own record, the journal: on load, the machine names its
+damaged records. A rewrite that stays consistent can still pass as
+genuine, so re-prove the zone with `punchtape --verify` where the
+agent cannot write. The cost is plain too: a
 clone without the zone starts empty, so this shape fits a solo
 owner or an explicit hand-over more than a crowd.
 
@@ -239,9 +239,11 @@ punchtape: verify — proven — 1 rows run green — 0 of 1 words marked not-a-
 ```
 
 Read the last line twice: it counts the words the agent marked
-not-a-requirement and the share of the tree it excluded. The reasons
-sit in `trace.md` and `holes.md`, and each row's command sits on its
-spec page beside the lines it claims.
+not-a-requirement and the share of the tree it excluded. The reason
+for a marked word sits in `trace.md`, for a file excluded whole in
+`state.md`, for excluded lines in `corpus.yaml`; `holes.md` lists
+only what is still uncovered. Each row's command sits on its spec
+page beside the lines it claims.
 
 Three moments call for the check:
 

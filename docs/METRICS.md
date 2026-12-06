@@ -181,7 +181,7 @@ Battery sums over all 50 cells:
 - **The judges hold the separation.** The solo product against the
   machine hand's own table, byte-strict: 21/96 … 42/103 — every wave's
   table holds a red mass for solo. The counts are recorded; the class
-  decoding of the red rows is not re-derived on this interface.
+  decoding of the red rows is not re-derived here.
 - **The not-×2 cells.** The blind double replay refused non-repeating
   bytes in three machine cells and one solo cell — the measuring
   procedure's honest boundary; the verdicts were unaffected.

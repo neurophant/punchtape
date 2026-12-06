@@ -48,8 +48,8 @@ A single Go binary. Launched anywhere at or below a working root,
 it finds its zone, folds the journal into the standing, acts on
 the current state — a birth, a submission, a completion act, or
 nothing but measurement — runs the build and the stale rows,
-records the facts, regenerates the views that moved, and answers
-the terminal with exactly one line: the next action, naming the
+records the facts, regenerates the views that moved, and prints
+exactly one line to the terminal: the next action, naming the
 file to touch. Red results are data, not errors: the machine's
 job is to measure and record, never to negotiate. The state
 outlives every session and every model, because every fact that
@@ -306,7 +306,7 @@ algorithm, as the code implements it:
    `punchtape: no instance here yet — nothing to verify`, exit 1; no
    birth, and not even the lock file is left.
 3. The zone's lock is taken as the ordinary call takes it; a lock
-   that never came is the ordinary call's own refusal, exit 1.
+   that is never granted is the ordinary call's own refusal, exit 1.
 4. Damage at the opening — a record that does not parse, a torn
    tail, a foreign machine version — answers the ordinary call's own
    lines, exit 1; nothing is repaired: no quarantine is written, the
@@ -351,7 +351,7 @@ recorded rjq demo twice, requiring the two films byte-identical.
 
 The stream is one file: `.punchtape/demands.md`. Its bytes are
 the machine's one source of the human's words; every non-empty
-trimmed line numbers D1..Dn in file order, derived anew from the
+trimmed line is numbered D1..Dn in file order, derived anew from the
 bytes on every run. Blank lines carry nothing.
 
 **The chain.** The journal holds the past as links: each

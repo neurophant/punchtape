@@ -4,8 +4,8 @@
 
 The hard questions, asked out loud and answered with facts. The
 discipline of every answer: the truth first, then the mechanism,
-then the proof (a link you can open), then what is or is not
-being done about it. "Yes, that is so" is a valid answer here —
+then the proof (a link you can open), then what is being done
+about it, if anything. "Yes, that is so" is a valid answer here —
 honest limits are part of this machine's design, not an
 embarrassment to hide.
 
@@ -35,8 +35,10 @@ Proof: [USAGE.md](USAGE.md), the [demos](../demos/) — a verdict
 recorded before any push exists.
 
 **…from a harness (Claude Code, Cursor, …)?**
-A harness runs your assistant's conversation and lives inside the
-agent's environment — it is one of the parties to the work.
+A harness is the agent's execution environment: it runs your
+assistant's conversation, and it is one of the parties to the work.
+Your agent calls punchtape like any other command, and that does not
+make it part of the harness.
 punchtape is the external party that owns the task's truth: the
 words, the proofs, the verdict. The harness stays exactly what it
 is; the arbiter is added beside it.
@@ -46,16 +48,15 @@ anything — [ARCHITECTURE.md](ARCHITECTURE.md), "The demand stream".
 **…from spec-driven tools like spec-kit?**
 Those tools help the agent write and hold a spec inside its own
 context; the spec and its checking remain the agent's own word.
-Here the human's words are taken verbatim by an external machine,
-checks are pinned to lines of code, executed by the machine, and
-the finish is sealed by the machine — the agent cannot sign its
-own homework.
+Here an external machine takes the human's words verbatim, pins
+the checks to lines of code, executes them itself, and seals the
+finish — the agent cannot sign its own homework.
 Proof: the demand-append record and the chain —
 [ARCHITECTURE.md](ARCHITECTURE.md), "The demand stream".
 
 **…from skills, rules, subagents and memory?**
 All of them live inside the agent's environment and report back to it.
-They change how well the agent works, not where the word done comes
+They change how well the agent works, not where the word "done" comes
 from. punchtape is outside that loop. The human's words enter it from
 a file, never from the chat. It holds the finish while any line of
 them is unresolved. Keep all of it: it composes.
@@ -89,8 +90,8 @@ Proof: the run's staleness arithmetic —
 
 **…from linters?**
 Linters check style against fixed rules for everyone. punchtape
-checks behavior against your words for this task — the checks are
-written for your task, pinned to your lines, re-run on change.
+checks behavior against your words for this task: the checks are
+written for it, pinned to your lines, and re-run on change.
 
 **…from the agent's own self-review?**
 Self-review is the agent grading its own homework — the
@@ -102,8 +103,8 @@ Proof: the completion act — [ARCHITECTURE.md](ARCHITECTURE.md),
 "The verdict".
 
 **…from IDE watch modes?**
-A watch mode re-runs a fixed command on file change. It has no
-notion of your words, coverage, or a sealed finish; and it runs
+A watch mode re-runs a fixed command on file change. It knows
+nothing about your words, coverage or a sealed finish, and it runs
 inside your editor, not for your agent.
 
 **…from an AI code reviewer (CodeRabbit, Greptile, …)?**
@@ -137,17 +138,17 @@ judge role — [METHODOLOGY I.7](../campaigns/METHODOLOGY.md#i7-measurement);
 blind export by sealed manifest.
 
 **Who are the "blind judges" — did you hire them?**
-No one was hired. The judge is a role executed by a model under a
-frozen prompt: one micro-judge per cell, the cell's full working
-tree, judged against the task's own inputs — never the group
-label, never the machine's own verdict. The role scored 1720
+No one was hired. A model plays the judge under a frozen prompt:
+one micro-judge per cell, the cell's full working tree, judged
+against the task's own inputs — never the group label, never the
+machine's own verdict. The role scored 1720
 points across both groups with 0 missing.
 Proof: [METHODOLOGY I.7](../campaigns/METHODOLOGY.md#i7-measurement);
 the count — [METRICS.md](METRICS.md).
 
 **n=25 tasks — where are the confidence intervals?**
 This is a field evaluation, not a clinical trial. The methodology
-does fix the machinery: a two-stage preregistration before the
+does fix the statistics: a two-stage preregistration before the
 waves, Clopper–Pearson intervals for shares, bootstrap for
 differences, the Holm correction for multiple comparisons. What
 is shown here is the measured layer: every task documented per
@@ -185,8 +186,8 @@ Proof: [RESEARCH.md](RESEARCH.md), the group design.
 **Hawthorne effect — people behave better when watched?**
 The isolation law split the groups by campaign — sessions,
 permissions, and materials were procedurally identical, and judges
-saw anonymized exports. A residual observer effect cannot be
-excluded and is not claimed away.
+saw anonymized exports. A residual observer effect cannot be ruled
+out, and nobody claims otherwise.
 Proof: [METHODOLOGY 0.2](../campaigns/METHODOLOGY.md#02-the-campaign-isolation-law)
 (isolation), [I.8](../campaigns/METHODOLOGY.md#i8-validity) (validity).
 
@@ -212,10 +213,10 @@ open data; the style of a text proves nothing either way and is
 not offered as proof of anything.
 
 **The judges are LLMs — LLM-as-judge is documented to be fragile.**
-True, and said in the open: the judge role is executed by a
-model. The design assumes that fragility. The judge executes a
-fixed table row by row, byte-strict, with no right to edit or
-adapt. A doubt counts against the product. A calibration must
+True, and said in the open: a model plays the judge. The design
+assumes that fragility. The judge executes a fixed table row by
+row, byte-strict, with no right to edit or adapt. A doubt counts
+against the product. A calibration must
 pass before any count is recorded, and every table is validated
 twice ahead of a wave — a golden product, then one with a broken
 feature.
@@ -226,19 +227,19 @@ Proof: [RESEARCH.md](RESEARCH.md), "Judges";
 
 **Goodhart: the agent will game the checks, not the meaning.**
 Yes — a check is bytes, and an agent can write a hollow one
-(`echo ok`). The design narrows the gap rather than denying it:
-checks are pinned to claimed lines (the exact expected output is
-recorded with them) and stand on the spec page — the per-behavior
-page where each check is displayed beside your words — exclusions
-are loud with cited reasons, and the last look at meaning stays
-human.
+(`echo ok`). The design narrows the gap rather than denying it.
+Each check is pinned to its claimed lines, with its exact expected
+output recorded beside it, and stands on the spec page — the page
+of one behavior, where the check is shown beside your words.
+Exclusions are loud and cite their reasons. The last look at
+meaning stays human.
 Proof: the spec pages and the claims law —
 [ARCHITECTURE.md](ARCHITECTURE.md); [FEATURES.md](FEATURES.md).
 
 **The oracle problem just moved into YAML?**
 The first statement of the words is still human — that oracle is
-you, and no tool removes it. What moves out of you is the
-executing of the oracle: cheap, repeatable, byte-exact, and
+you, and no tool removes it. What moves out of you is running the
+oracle, and that part is cheap, repeatable, byte-exact, and
 immutable once written.
 Proof: the demand stream and its chain —
 [ARCHITECTURE.md](ARCHITECTURE.md).
@@ -258,19 +259,20 @@ Proof: the chain and digest laws —
 [ARCHITECTURE.md](ARCHITECTURE.md).
 
 **The agent writes its own checks — principal-agent unsolved?**
-The writing is the agent's; the running, the pinning, and the
-verdict are the machine's, and the sight of each check beside its
-claim is yours. Self-certification is split across sides; it is
-not claimed solved, and faking it is cheap for an agent that reads the source (see Trust and security).
+The agent writes each check; the machine runs it, pins it and
+gives the verdict; and you see each check beside its claim.
+Self-certification is split across sides; nobody claims it is
+solved, and faking it is cheap for an agent that reads the source
+(see Trust and security).
 Proof: the execution and verdict laws —
 [ARCHITECTURE.md](ARCHITECTURE.md).
 
 **A sufficiently detailed spec is code — you reinvented programming.**
 There is truth in that: full exactness is programming. The machine
-never asks the words to be complete. Your lines stay prose; per
-behavior the agent adds one small check — a command and its exact
-bytes — and the machine runs it, displayed beside the words on
-the spec page. Where prose cannot pin something down, the honest
+never asks the words to be complete. Your lines stay prose; for
+each behavior the agent adds one small check — a command and its
+exact bytes — and the machine runs it and shows it beside the
+words on the spec page. Where prose cannot pin something down, the honest
 form is a loud exclusion with a reason, not a pretense of
 precision.
 Proof: the document law — [ARCHITECTURE.md](ARCHITECTURE.md);
@@ -296,6 +298,80 @@ change. Every row's bytes and run numbers are journaled, before
 and after, so weakening a guard leaves a written trace.
 Proof: the merge and mandate laws —
 [ARCHITECTURE.md](ARCHITECTURE.md).
+
+**Why can't the agent just check its own work?**
+Because the report and the work come from the same process. This
+is measured, not argued. On reasoning benchmarks, models struggle
+to correct their own answers when nothing outside answers back, and
+sometimes they do worse after the attempt
+([Huang et al., 2023](https://arxiv.org/abs/2310.01798)). In one
+agent benchmark, across eight model families, false successes made
+up 45–48% of the failures in single-control domains: the agent
+said the task was done, and the environment said otherwise
+([Advani, 2026](https://arxiv.org/abs/2606.09863)). A second
+model did not help. In the same study, models acting as judges
+could hardly tell a false success from a real one. Their AUROC was
+0.65 at best on that benchmark and 0.54 on the other; 0.5 is a
+coin toss. Models do have some sense of what they know: larger
+models are well calibrated on multiple-choice and true/false
+questions when the questions are put the right way
+([Kadavath et al., 2022](https://arxiv.org/abs/2207.05221)).
+Knowing whether you know an answer is not the same as judging
+finished work. The verdict here comes from commands the machine
+runs itself.
+
+Something like this happens in people, and medicine has a name for
+it: confabulation. Patients state what is false without meaning to
+lie and without knowing it. What they say comes out unchecked; the
+checking is done by a separate control system in the brain
+(Moscovitch, 1989). Checking is a skill of its own, and it
+develops with age. Young children who were told to study until they
+were sure said they were ready, and usually were not
+(Flavell, 1979). A 2026 journal article draws the same parallel for
+language models ([de Boer et al., 2026](https://doi.org/10.1038/s44277-026-00064-1)).
+Proof: the papers above; the verdict gates —
+[ARCHITECTURE.md](ARCHITECTURE.md), "The verdict".
+
+**Is there a psychological theory behind the machine?**
+No. The machine was built against false success. You can read it
+through psychology, but only up to a point.
+
+Lev Vygotsky's general genetic law of cultural development says
+that every higher function appears twice, first between people and
+then inside the child, and he names the will among those functions
+([Vygotsky, 1931](https://psyjournals.ru/journals/pse/archive/1996_n2/Vygotsky)).
+punchtape fits that line best: the control of an action first
+appears between two parties, and here it stays between two parties
+for good, the agent and the machine. Four more authors of Soviet
+psychology described the parts of an action. A movement, in Nikolai
+Bernstein's account, is built by sensory corrections that come back
+along a reflex ring (Bernstein, 1966). For Pyotr Anokhin, the brain
+forms a model of the expected result before an act begins, the
+acceptor of the result of an action. He also wrote that no model of
+artificial intelligence of his day had these properties
+(Anokhin, 1998). Petr Galperin split every action into an
+orienting, an executive and a control part (Galperin, 1958, quoted
+in [Liders, 2012](https://psyjournals.ru/journals/chp/archive/2012_n4/57734)).
+Alexander Luria placed the programming, regulation and control of
+activity in the brain's third functional block, the frontal lobes.
+In his patients who lost these lobes, a program of action fell
+apart: the act followed whatever impression came, or ran on as an
+inert stereotype (Luria, 1973). Western neuropsychology came to a
+similar picture by another road. Donald Norman and Tim Shallice
+proposed a Supervisory Attentional System, tied its functions to
+Luria's, and wrote that will corresponds to its output
+([Norman & Shallice, 1986](https://doi.org/10.1007/978-1-4757-0629-1_1)).
+
+Where the reading stops: Bernstein's corrections are continuous and
+run during the movement, while the machine's checks are discrete and
+run after the agent's step. In Anokhin, the acting system forms its
+own model of the result. Here it is the same: the agent writes the
+expected output of each check, and the machine makes only the
+comparison exact. In a person the controlling function is
+internalized. Here it stays outside by design: inside the agent it
+would be one process reporting on itself again.
+Proof: the named sources; the false successes above; Honest
+limits in the [README](../README.md).
 
 ## The mechanics
 
@@ -327,17 +403,17 @@ Proof: the run and verdict laws —
 
 **Arbitrary commands — rm -rf?**
 A command sees only `PATH`, `HOME`, and the zone's pinned values;
-it runs from the tree root through the shell, dies with its
-process group, and the whole thing works offline. The owner's
+it runs from the tree root through the shell and dies with its
+process group. The machine itself works offline. The owner's
 words choose what runs — as they always did.
 Proof: the your-tree law — [ARCHITECTURE.md](ARCHITECTURE.md),
 [BOOTSTRAP.md](BOOTSTRAP.md).
 
 **The journal got corrupted — is the zone dead?**
-A torn tail quarantines itself to a sidecar and the intact records
-load; damage elsewhere is refused with the file and record named,
-and never absorbed silently. With the zone in git, any green state
-restores with one checkout — verified in the cookbook.
+The machine quarantines a torn tail to a sidecar and loads the
+intact records; damage elsewhere is refused with the file and
+record named, and never absorbed silently. With the zone in git,
+one checkout restores any green state — verified in the cookbook.
 Proof: the torn-tail law — [ARCHITECTURE.md](ARCHITECTURE.md);
 recipes with real runs — [USAGE.md](USAGE.md).
 
@@ -377,20 +453,20 @@ It can. An edit that breaks the record is loud: the chain recomputes
 over the bytes, records re-compose or the zone is damaged — named,
 exit 1. An edit that recomputes every fingerprint is not: the
 journal holds no secret, and the machine checks that its records
-agree with each other, not who wrote them. A verdict is therefore
-trusted where it was re-proven, in a place the agent cannot write.
+agree with each other, not who wrote them. Trust a verdict, then,
+only where it was re-proven, in a place the agent cannot write.
 Proof: the chain law — [ARCHITECTURE.md](ARCHITECTURE.md); live
 refusal lines — [USAGE.md](USAGE.md).
 
 **Vendor lock-in on the format?**
 The zone is plain files — markdown, YAML, sha256-named objects —
 readable without the machine, copyable with `cp`, diffable with
-git. The film's readability does not depend on this binary.
+git. The film stays readable without this binary.
 Proof: the zone's file list — [ARCHITECTURE.md](ARCHITECTURE.md).
 
 **Team workflows — zone in the repo or out of it, conflicts?**
-Both shapes are walked with recipes and real refusal lines: what
-to commit (the film) and what stays generated (`cache/`,
+The cookbook walks through both shapes, with real refusal lines:
+what to commit (the film) and what stays generated (`cache/`,
 `derived/`, `run.lock`), how merges resolve (one side whole, the
 journal never merges), how a damaged zone heals (restore the
 bytes).
@@ -427,13 +503,13 @@ Proof: [FEATURES.md](FEATURES.md), "Deterministic runs";
 [ARCHITECTURE.md](ARCHITECTURE.md), "Staleness and execution".
 
 **100% function coverage — a vanity metric?**
-It is a floor, and nothing more is claimed for it. The number
+It is a floor, and nobody claims more for it. The number
 means: every function of the machine executes at least once under
 the build's battery — the tests plus the instrumented binary run
-on the built-in example task. The semantic weight is
-carried by two other gates: the example must close its verdict
-through the real machine, and every enforced rule must be printed
-by the contract — the same set, checked both ways.
+on the built-in example task. Two other gates do the real work:
+the example must close its verdict through the real machine, and
+every enforced rule must be printed by the contract — the same
+set, checked both ways.
 Proof: the build-time gates — [ARCHITECTURE.md](ARCHITECTURE.md).
 
 **Long tasks rot the context — the state cannot survive them.**
@@ -454,8 +530,8 @@ loud case: the chain and the records recompute, and the damage
 shows up named by file. The quiet case is a forger that reads the
 source and recomputes every hash: its journal passes as the
 machine's own, because the machine verifies consistency, not
-authorship. Keep the zone in git and sabotage is revertible. Trust
-a verdict only where it was re-proven — the answers below say how.
+authorship. Keep the zone in git and any sabotage can be undone.
+Trust a verdict only where it was re-proven — the answers below say how.
 Proof: the chain law — [ARCHITECTURE.md](ARCHITECTURE.md); the
 proof law — a green row is not run again while its fingerprint
 stands.
@@ -511,8 +587,8 @@ pass"; a real record — [demos/notes](../demos/notes/).
 
 **A replaced binary could lie about verdicts.**
 Yes — trust the binary or build it from source; the release
-carries checksums the installer verifies. The films remain
-independently checkable files regardless.
+carries checksums the installer verifies. The films are still
+files anyone can check without taking the binary's word.
 Proof: the release checksums; [BOOTSTRAP.md](BOOTSTRAP.md).
 
 **Why trust this machine at all?**
@@ -541,8 +617,8 @@ Windows, team conveniences around the zone, and integrations live
 or die by real users' issues — the film decides what matters.
 
 **Bus factor of one?**
-True today. Mitigation is structural: open methodology, open raw
-data, plain-file films, MIT — the work survives the author.
+True today. What mitigates it is structural: open methodology,
+open raw data, plain-file films, MIT — the work survives the author.
 
 **Why a CLI and not a service?**
 Because the arbiter must be outside every conversation and
@@ -572,8 +648,8 @@ Proof: the design law — [ARCHITECTURE.md](ARCHITECTURE.md),
 "What the machine is".
 
 **Who uses this in production?**
-No production users are claimed. What stands open today: three
-rounds of field tests with raw per-task data, and four demo films
+This project claims no production users. What stands open today:
+three rounds of field tests with raw per-task data, and four demo films
 anyone can replay from scratch. This answer will change the day
 it stops being true.
 Proof: [RESEARCH.md](RESEARCH.md); [demos](../demos/).

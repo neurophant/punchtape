@@ -337,6 +337,20 @@ close a verdict.
 
 H
 
+**Harness** — the agent's execution environment: the dialog, the
+tools, the session (Claude Code, Cursor, Codex CLI and the like). It
+runs the conversation, but not the task's state. It is one of the
+parties to the work, and the word "done" still comes from inside it.
+punchtape is not a harness, though the agent calls it like any other
+command. A harness is the agent's side of the work: the agent lives
+in it, and it runs the conversation and hands the agent its tools.
+The machine is the other side. It stands outside the conversation
+and never reads the chat or asks the agent anything. The task's
+state and the verdict belong to it, not to the harness, and it
+answers to the human's words alone. A judge inside the harness would
+be the agent grading its own homework again. Only the machine's own
+→ verdict says that the work is done. The two are used together.
+
 **Holes** — the tree's uncovered lines: lines no → claim and no
 loud → exclusion names. `state.md` spells the first ten files with
 counts and maximal ranges; `holes.md` carries the whole uncapped

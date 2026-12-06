@@ -77,14 +77,20 @@ nothing missing in either group. All numbers, series by series:
 
 ## What it is
 
-A machine beside your project that drives your agent to a proven
-finish and never asks it how the work went.
-
-It is also where the task's knowledge lives, and that is not inside
-the agent. Your words, what each of them came to mean in the code,
-the checks that prove them, every failure and every fix — all of it
-sits in plain files inside `.punchtape/`, and the machine verifies
-them on every run.
+- **A machine beside your project.** It drives your agent to a
+  proven finish and never asks it how the work went. It is also
+  where the task's knowledge lives — not inside the
+  agent. Your words, what each of them came to mean in the code,
+  the checks that prove them, every failure and every fix — all of
+  it sits in plain files inside `.punchtape/`, and the machine
+  verifies them on every run.
+- **One way to read the design comes from psychology.** Lev
+  Vygotsky's general genetic law of cultural development says that
+  a higher function first appears between two people and only later
+  inside one. Here the control of the work appears between two
+  parties: the agent and the machine. It stays there for good.
+  Where the reading comes from and where it stops:
+  [FAQ](docs/FAQ.md#the-theory).
 
 ## What it is not
 
@@ -235,10 +241,17 @@ This is what normally happens:
 
 That is not bad luck. An AI left alone grades its own homework:
 it writes, declares success, then moves on. The claim "done"
-costs it nothing. Proving the claim has always been your job.
-punchtape takes that job away: your words become the law of the
-task, each claim is measured by running it, and the work cannot
-end until it is genuinely finished.
+costs it nothing. The same process writes the code and the
+summary, so a check that ran and a check that never ran can end
+up in the same sentence. This is measured. In one agent
+benchmark, 45–48% of the failures in its single-control domains
+looked like this: the agent said the task was complete, and the
+environment showed otherwise (a 2026 preprint,
+[arXiv:2606.09863](https://arxiv.org/abs/2606.09863)). Proving
+the claim has always been your job. punchtape takes that job
+away: your words become the law of the task, each claim is
+measured by running it, and the work cannot end until it is
+genuinely finished.
 
 ## The solution
 
