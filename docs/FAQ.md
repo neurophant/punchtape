@@ -339,7 +339,7 @@ through psychology, but only up to a point.
 Lev Vygotsky's general genetic law of cultural development says
 that every higher function appears twice, first between people and
 then inside the child, and he names the will among those functions
-([Vygotsky, 1931](https://psyjournals.ru/journals/pse/archive/1996_n2/Vygotsky)).
+(Vygotsky, 1996).
 punchtape fits that line best: the control of an action first
 appears between two parties, and here it stays between two parties
 for good, the agent and the machine. Four more authors of Soviet
@@ -351,7 +351,7 @@ acceptor of the result of an action. He also wrote that no model of
 artificial intelligence of his day had these properties
 (Anokhin, 1998). Petr Galperin split every action into an
 orienting, an executive and a control part (Galperin, 1958, quoted
-in [Liders, 2012](https://psyjournals.ru/journals/chp/archive/2012_n4/57734)).
+in Liders & Frolov, 2012).
 Alexander Luria placed the programming, regulation and control of
 activity in the brain's third functional block, the frontal lobes.
 In his patients who lost these lobes, a program of action fell
@@ -372,6 +372,10 @@ internalized. Here it stays outside by design: inside the agent it
 would be one process reporting on itself again.
 Proof: the named sources; the false successes above; Honest
 limits in the [README](../README.md).
+
+Open sources:
+- Выготский, Л. С. История развития высших психических функций [History of the development of higher mental functions]. Психологическая наука и образование, 1996, 1 (2), 5–8. Источник: [Портал психологических изданий psyjournals.ru](https://psyjournals.ru/journals/pse/archive/1996_n2/Vygotsky)
+- Лидерс, А. Г., Фролов, Ю. И. Развитие представлений об ориентировке и ориентировочной деятельности в концепции П. Я. Гальперина [Evolution of concepts of orientation and orienting activity in Galperin's theory]. Культурно-историческая психология, 2012, 8 (4), 13–27. Источник: [Портал психологических изданий psyjournals.ru](https://psyjournals.ru/journals/chp/archive/2012_n4/57734)
 
 ## The mechanics
 
