@@ -304,9 +304,11 @@ out of the repository by the ignore file.
   through the machine: its zone holds the human's words as the
   stream, and every submission, refusal and verdict of the work is a
   record in its journal.
-- **The tree was built on its own branch.** It stands on the branch
-  named `specs`, with commits made along the way, and it stayed
-  unpushed until the owner's own word let it leave.
+- **The tree was built on its own branch.** It grew on a branch
+  named `specs`, with commits made along the way, and stayed
+  unpushed until the owner's own word let it leave. Then the branch
+  was merged into `main` as one commit, `main` was pushed, and the
+  branch was deleted.
 - **The machine measured the tree itself.** The spec and design
   pages of every capability are claimed by a behavior, and every
   behavior carries a row that pins the digest of the pages it claims.
