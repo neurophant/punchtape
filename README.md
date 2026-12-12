@@ -101,7 +101,9 @@ nothing missing in either group. All numbers, series by series:
   memory, a spec framework: all of it lives inside the agent's
   environment, and the agent is still the one saying it is done.
   Keep it and use both together: it makes the agent write
-  better, punchtape makes it finish.
+  better, punchtape makes it finish. This repository's own
+  [specs](specs/README.md) were written that way: an agent,
+  OpenSpec's format, and punchtape holding the work to its verdict.
 - **Not one more thing for the agent to hold in mind.** Context is
   the first thing to rot. Here the task's state is not in the agent
   at all. It sits on disk, and every run hands the agent one line,
@@ -416,6 +418,9 @@ or in a git hook just the same.
 - **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**: how the
   machine works inside, every process in detail, over generated
   code maps.
+- **[specs/](specs/README.md)**: the specification tree — every
+  behavior of the machine, requirement by requirement. Written
+  under punchtape itself, in OpenSpec's format.
 - **[docs/METRICS.md](docs/METRICS.md)**: the measured numbers.
   **[docs/RESEARCH.md](docs/RESEARCH.md)**: the study behind
   them.

@@ -4,6 +4,9 @@
 # the one-command install distribution (make dist)
 /dist/
 
+# the machine's own zone on its repository (local working state, never committed)
+/.punchtape/
+
 # the punchtape instance service directories (generated state)
 **/.punchtape/cache/
 **/.punchtape/derived/

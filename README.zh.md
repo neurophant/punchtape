@@ -79,7 +79,7 @@ agent 体内的插件：它作为外部一方站在你项目旁边。它持有
 
 ## 它不是什么
 
-- **不是又一个 harness、插件或 spec 框架。** 规则、技能、记忆、spec 框架：这一切都在 agent 的环境里运行，说「做完了」的仍然是 agent 自己。留着它们，两者一起用：你的那套配置让 agent 写得更好，punchtape 让它做完。
+- **不是又一个 harness、插件或 spec 框架。** 规则、技能、记忆、spec 框架：这一切都在 agent 的环境里运行，说「做完了」的仍然是 agent 自己。留着它们，两者一起用：你的那套配置让 agent 写得更好，punchtape 让它做完。本仓库自己的[规范](specs/README.md)正是这样写成的：一个 agent、OpenSpec 的格式，加上 punchtape 把工作守到裁决。
 - **不是又一件要 agent 记在脑子里的东西。** 上下文是最先烂掉的。在这里，任务的状态根本不在 agent 里。它在磁盘上，每次运行只交给 agent 一行——下一步。
 - **不是 agent。** 它不写代码，也不在 agent 之间分配工作。
 
@@ -342,6 +342,8 @@ spec 页面同时就是项目的文档，而且始终是最新的。没有哪一
   以及它给你什么。
 - **[docs/ARCHITECTURE.zh.md](docs/ARCHITECTURE.zh.md)**：
   机器内部如何运作，每个过程的细节，配上自动生成的代码地图。
+- **[specs/](specs/README.md)**：规范树——机器的每种行为，
+  逐条写成要求。在 punchtape 下用 OpenSpec 格式写成（英文）。
 - **[docs/METRICS.zh.md](docs/METRICS.zh.md)**：实测的数字。
   **[docs/RESEARCH.md](docs/RESEARCH.md)**：数字背后的研究
   （英文）。
