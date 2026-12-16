@@ -5,6 +5,7 @@
 [![Listed on HeyClaude](https://heyclau.de/badge/skills/punchtape.svg)](https://heyclau.de/entry/skills/punchtape)
 [![skills.pub health check](https://skills.pub/api/skills/sickn33-agentic-awesome-skills-punchtape/badge)](https://skills.pub/en/skills/sickn33-agentic-awesome-skills-punchtape)
 [![Listed on Spark](https://spark.entire.vc/badges/listed.svg)](https://spark.entire.vc/assets/ag-punchtape?utm_source=github&utm_medium=readme)
+[![HOL Guard](https://hol.org/api/registry/badges/plugin?slug=neurophant%2Fpunchtape&metric=release&format=svg)](https://hol.org/registry/plugins/neurophant%2Fpunchtape?utm_source=hol_marketplace&utm_medium=plugins_badge&utm_campaign=plugins&utm_content=neurophant%2Fpunchtape&ref=plugin-author-6f82359e)
 [![built with punchtape](https://punchtape.dev/assets/badge.svg)](https://github.com/neurophant/punchtape)
 [![Star this repo](https://img.shields.io/badge/If%20it%20helped-Star%20this%20repo-yellow?logo=github)](https://github.com/neurophant/punchtape)
 
