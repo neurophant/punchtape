@@ -30,7 +30,7 @@ kind: verdict
 verdict:
   "n": 1
   corpus-version: 2
-  signature: 6045010d2a45f4ae16080497d3899a1870f042b2bf47d399f982dd2bcee47112
+  signature: 2701cd55c0f840c86c932d67ed874e8dc6769a8743ba41d77068847503a78e6e
   registry-digest: 1b957906c7adae962d9a3f188de8311184dbbebeabae68f1f3a0f95e29b7e4bb
   scopes:
     - id: cli/status-err

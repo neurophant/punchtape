@@ -47,7 +47,35 @@ The machine SHALL cut a command that outlives the deadline — 300 seconds unles
 #### Scenario: A hanging command
 - **WHEN** a row's command is still running when its deadline passes
 - **THEN** the group is killed
-- **AND** the row is red with the fact `timed out after <duration> — the deadline defaults to 300 s; PUNCHTAPE_ROW_TIMEOUT names whole seconds`
+- **AND** the row is red with the fact `timed out after <duration> — the deadline defaults to 300 s; PUNCHTAPE_ROW_TIMEOUT names whole seconds; a row's command ends by itself — what never ends is not a row`
+
+### Requirement: The wait is visible
+The machine SHALL say on the error stream, for every command it runs — the build, an execution, a row — one line when it starts and one when it ends, the command named `build`, `execute <lines>` or `<behavior>/<row>`; the standard output stays the one terminal line; and the command itself SHALL be said on its one line — as it stands while it carries no control character, quoted with its escapes otherwise.
+
+#### Scenario: A command starts
+- **WHEN** the machine launches a command
+- **THEN** the error stream receives `punchtape: run <what> — <the command> — at most <the deadline>`
+- **AND** the line is one physical line, whatever the command carries
+
+#### Scenario: A command that carries a line break
+- **WHEN** a command's text carries a control character — a line break inside one of its words
+- **THEN** the start line is one physical line and the command is quoted with its escapes: `punchtape: run <what> — "line one\nline two" — at most <the deadline>`
+
+#### Scenario: A command ends
+- **WHEN** the command ends by itself
+- **THEN** the error stream receives `punchtape: end <what> — exit <code> — <the time it took>`
+
+#### Scenario: A command is cut
+- **WHEN** the deadline cuts the command
+- **THEN** the error stream receives `punchtape: end <what> — cut by its deadline — <the time it took>`
+
+#### Scenario: A command that never ran
+- **WHEN** the command could not be launched
+- **THEN** the error stream receives `punchtape: end <what> — it never ran — <the error> — <the time it took>`
+
+#### Scenario: A stream written into the tree
+- **WHEN** a pass writes its error stream into a file of the tree while the submission carries an answer, execute or describe intent
+- **THEN** the tree counts as moved, as under any move, and the next instruction names it
 
 ### Requirement: The output is captured
 The machine SHALL capture a command's standard output and standard error whole.

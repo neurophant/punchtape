@@ -1,3 +1,3 @@
-# punchtape knowledge — run 4
+# punchtape knowledge
 
 no notes yet

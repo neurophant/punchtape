@@ -23,10 +23,10 @@ submission:
       prose: the usage page prints
   added:
     - id: cli/version
-      addr: 206250fb315fd465917270414802eb5b484406e8b0561f0ab4dcd06f95cac73e
+      addr: 8939b79d26ab1abfc67332194f577496a8208391209e93b915e7084c44c75fd5
     - id: cli/usage
       addr: be862372ff50f15d3c9d6820e127850ea78e0c25b3100cf4a6340a1ade98f635
-  doc-addr: 995c4173c5398a2b9c557f1f975d2e99b7de7d432f6663ed06ea95f2a1b2ac2b
+  doc-addr: 90ee01da72575b9c7941e613c159883efcc95aae59eba087376fc81b3a8e8478
 ---
 kind: no-new-demands
 no-new-demands:
@@ -40,12 +40,12 @@ run:
     exit: 0
   rows:
     - key: cli/version/0
-      row: de0177ceadaab2932eb9f3d06e1a328621cfe6ed0a8a0ed85e22c1d282d97aa9
+      row: 68ef16c4f3727e101982baef32b5bde0da38fa8f7147399c68558f67e171c0da
       status: green
       exit: 0
-      proof: 304d91cfff5e15db50d569821bb03870d497279b56629c05468606a1e99a5502
+      proof: 281b437c8c3a384632f206d0dbcbaa17d6ee358114b913c16cfbb432bdf6872a
     - key: cli/usage/0
       row: 8162a153f5eb9dec4e8a09ae234647120c28d20544c7489ecfcee86ba245c7d5
       status: green
       exit: 0
-      proof: cc5776d7c0d269dff2d9d6709dcbb20d4f1efe911dd306222b224eba6943f74c
+      proof: 058708c59710c4f8c7bdf1ad860834223e5358b89834505b525c98d748395f3c

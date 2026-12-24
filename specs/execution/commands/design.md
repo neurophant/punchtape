@@ -12,6 +12,19 @@ machine could collect. The build, the executions and the rows all go
 through it; only the argv differs — a shell line becomes
 `sh -c <line>`, an argv is used as it is.
 
+The launcher is wrapped once for every caller: the wrapper says the
+command on the progress stream — one line as it starts, with its
+command and its deadline, one as it ends, with its exit or the
+deadline that cut it and the time it took — and answers that time to
+the caller, who counts it against the run's budget. The command is
+spelled as it stands while it carries no control character and quoted
+with its escapes otherwise, so a line break inside it never takes the
+line. The stream is the
+progress port: production mounts the process's error stream there, so
+the standard output stays the one terminal line; a test mounts a
+buffer. A wait is never silent: a long row and a dead one read apart
+on the screen.
+
 ### The launch
 
 The process is started with the working root as its directory, the
@@ -60,6 +73,9 @@ and a timeout never carry it.
 | Unit | Role |
 |---|---|
 | `internal/application/execute.go` — `RunCommand`, `CommandResult` | one command under the whole law |
+| `internal/application/execute.go` — `spokenCommand` | the launcher under the progress stream: the start and end lines, the time the command cost |
+| `internal/application/execute.go` — `oneLine` | a command as the stream says it: as it stands, or quoted with its escapes when it carries a control character |
+| `internal/ports/ports.go` — `ProgressBind` | the progress stream the wrapper speaks to |
 | `internal/application/execute.go` — `Argv` | a shell line to `sh -c`, an argv as is |
 | `internal/application/machine.go` — the row loop of `executeStale` | the row's facts from the outcome, the hint included |
 | `internal/infrastructure/process/process.go` — `StartOpts` | the launch: directory, environment, own process group |

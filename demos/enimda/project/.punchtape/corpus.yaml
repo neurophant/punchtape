@@ -23,8 +23,7 @@ behaviors:
       - run: python3 -c "import enimda; print(enimda.__version__)"
         expect:
           rc: 0
-          out: |
-            3.0.0
+          out: "3.0.0\n"
   - id: lib/scan
     name: the borders on the fixtures
     prose: two pictures and one animation scanned in one call, offsets pinned
@@ -36,18 +35,15 @@ behaviors:
       - run: python3 -c "from enimda import find_borders; print(find_borders('tests/fixed/bordered.jpg'))"
         expect:
           rc: 0
-          out: |
-            Borders(top=7, right=7, bottom=7, left=7)
+          out: "Borders(top=7, right=7, bottom=7, left=7)\n"
       - run: python3 -c "from enimda import find_borders; print(find_borders('tests/fixed/clear.jpg'))"
         expect:
           rc: 0
-          out: |
-            Borders(top=0, right=0, bottom=0, left=0)
+          out: "Borders(top=0, right=0, bottom=0, left=0)\n"
       - run: python3 -c "from enimda import find_borders; print(find_borders('tests/anima/bordered.gif'))"
         expect:
           rc: 0
-          out: |
-            Borders(top=12, right=72, bottom=9, left=80)
+          out: "Borders(top=12, right=72, bottom=9, left=80)\n"
   - id: cli/borders
     name: the command-line borders
     prose: two fixtures through the CLI, offsets pinned
@@ -59,10 +55,8 @@ behaviors:
       - run: python3 -m enimda.cli tests/fixed/bordered.jpg
         expect:
           rc: 0
-          out: |
-            7 7 7 7
+          out: "7 7 7 7\n"
       - run: python3 -m enimda.cli tests/fixed/clear.jpg
         expect:
           rc: 0
-          out: |
-            0 0 0 0
+          out: "0 0 0 0\n"

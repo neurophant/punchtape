@@ -4,6 +4,95 @@ All notable changes to punchtape. One law applies to this history: one
 zone, one machine — a zone born on one version is refused by another,
 so each entry below also answers "what happens to my zone?".
 
+## [0.7.0] — unreleased
+
+Nine defects repaired, each witnessed on the machine's own binary —
+five in the first pass, four the audit of the finished work found
+unfinished.
+
+### Fixed
+
+- **An empty journal directory no longer passes for an instance.**
+  `.punchtape/journal` present but empty used to let the machine treat
+  an existing folder as a born zone; now the machine names the
+  directory and refuses: an instance is born by a record, never by a
+  directory.
+- **An order's birth size is the machine's own fact.** A new order
+  that spelled `opened-at-lines` moved its own floor, and a close
+  could stand on a line the human never wrote after it. The field is
+  refused on a new order, by its name; the size is the stream's as the
+  accepted submission leaves it, and the fold keeps what was recorded.
+- **The reader stops second-guessing the parser.** A pinned output
+  with tab-indented lines was written as a block and then refused by
+  the reader's own scan of the bytes. A tab in indentation is the
+  parser's refusal alone. The writer quotes every string whose plain
+  spelling would not read back exact — several lines, a tab, a
+  carriage return, a spelling the format gives another meaning: a
+  number, the explicit key's `? `, a key closing with the merge sign
+  `<<` — and writes nothing as a block.
+- **The wait is visible.** While it works, the machine says each
+  command on the error stream, one line as it starts and one as it
+  ends, and names a lock it waits for. The standard output stays the
+  one terminal line. A row cut by its deadline is journaled with the
+  law named: a row's command ends by itself. One price is stated in
+  the reference: the error stream is no file of the tree — a pass
+  that writes it into the tree moves the tree under answer, execute
+  and describe intents.
+- **The trace and the knowledge pages are windows.** Both grew with
+  every launch — their heads carried the run number, so a page
+  nothing moved was rewritten each time — and a long zone carried a
+  megabyte and more on two files. Now each page holds the newest
+  32000 bytes of its content behind a pointer line, the whole stands
+  in `trace-all.md` and `knowledge-all.md`, the state page names the
+  four files by their bytes, and a run that moved only its number
+  leaves the four files as they stand.
+- **An execution's output that is not text no longer kills the
+  zone.** The output of an execute intent's command is the one string
+  that reaches the journal from outside a document, and bytes that are
+  not UTF-8 never read back: every launch after it refused the
+  journal. Now the output rides its record only while it is text of at
+  most 4096 bytes; anything else goes whole to the object store, the
+  record keeping the digest and the address.
+- **A birth that never landed is refused with its recipe.** A journal
+  of one epoch file with no record was refused as one that carries
+  records; a birth record cut mid-write was refused with the codec's
+  line and no instruction. Both now answer with their own words and
+  one act: remove the journal directory and run again, and the zone is
+  born anew. With a later epoch file standing, both are damage by hand
+  and keep the damage lines.
+- **A command is said on one line.** The progress stream named a
+  command as it stood, so a line break inside a word took several
+  lines. It is now spelled as it stands while it carries no control
+  character and quoted with its escapes otherwise.
+- **A refused close names its lines.** The refusal of an order closed
+  without a later human line now says which line was the stream's last
+  when the order opened and which is the first that closes it.
+
+### Changed
+
+- A multi-line value is written as one quoted line with its escapes,
+  never as a block: the canonical bytes of such values — in the
+  corpus image, the journal and the proofs — change with it.
+- The contract names the two ledgers among the zone's files and says
+  that what the machine says while it works goes to the error stream
+  and that a row's command ends by itself; the reference teaches the
+  two quotes, the windows, the constant, a command said on one line,
+  the recipe of a birth that never landed and the two lines of a
+  refused close.
+
+### Known issues
+
+- A machine killed while a row's command runs leaves that command and
+  its descendants alive, with no owner and no journal record; the
+  next launch reaches the same row and runs it again beside the
+  survivor. The deadline bounds the row only while the machine lives
+  to enforce it.
+
+### Zone compatibility
+
+A zone born on 0.6.1 is refused by 0.7.0 under the version law:
+archive it and start fresh.
+
 ## [0.6.1] — 2026-12-02
 
 The machine is closed to the agent, and the contract's duties speak

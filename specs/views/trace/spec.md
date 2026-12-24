@@ -3,8 +3,10 @@
 ## Purpose
 
 `trace.md` is the stream's showcase and the one page built for the
-human's audit glance. Every line of the human's words stands at the
-left margin with its own text; under it the agent's retelling, and
+human's audit glance — and it is a window: the newest of the stream
+within a fixed number of bytes, the whole of it in the ledger
+`trace-all.md`. Each line of the human's words opens its own block at
+the left margin with its own text; under it the agent's retelling, and
 under that what carries it — the requirement, the behaviors that
 answer it with their claims and their proof rows, the marker, the
 answer, the execution or the order. Nothing is judged here.
@@ -13,15 +15,42 @@ was made of them.
 
 ## Requirements
 
-### Requirement: The trace is headed by the run
-The machine SHALL head `trace.md` with `# punchtape trace — run <N>`.
+### Requirement: The page is a window
+The machine SHALL head `trace.md` with `# punchtape trace`, carry no run number on it, and hold at most 32000 bytes — the newest lines' blocks that fit, whole, oldest first.
 
-#### Scenario: The header
-- **WHEN** the trace renders
-- **THEN** its first line names the run
+#### Scenario: Lines past the limit
+- **WHEN** the stream's blocks together weigh more than the limit
+- **THEN** the page carries the newest blocks that fit, each whole
+- **AND** the page's bytes stay within the limit
+
+#### Scenario: The newest block alone past the limit
+- **WHEN** the newest line's block alone weighs more than the limit
+- **THEN** it stands on the page all the same — a page never opens empty
+
+#### Scenario: A page nothing moved
+- **WHEN** a run changes only its number
+- **THEN** the trace is not rewritten
+
+### Requirement: The ledger carries every line
+The machine SHALL write `trace-all.md` headed `# punchtape trace — the whole stream`, with every line's block in the stream's order, whatever the window holds.
+
+#### Scenario: What the window hides
+- **WHEN** earlier lines stand outside the window
+- **THEN** the ledger carries their blocks with the rest, nothing cut
+
+### Requirement: The pointer names the earlier lines
+The machine SHALL open the window's blocks with `… and <n> earlier lines — see .punchtape/trace-all.md` while any line stands outside it, and SHALL write no pointer while none does.
+
+#### Scenario: Earlier lines
+- **WHEN** lines of the stream stand outside the window
+- **THEN** the pointer stands on the first line under the head, counting them
+
+#### Scenario: The whole stream on the window
+- **WHEN** every block fits
+- **THEN** the page carries no pointer line
 
 ### Requirement: Every line of the stream stands with its text
-The machine SHALL write each demand line as `D<n> «<the line's text>»`, in the stream's order.
+The machine SHALL write each demand line as the opening of its own block, `D<n> «<the line's text>»`, the blocks in the stream's order.
 
 #### Scenario: The words first
 - **WHEN** a reader opens the trace

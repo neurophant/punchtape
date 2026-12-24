@@ -41,6 +41,11 @@ namespace application {
         - text string
 
     }
+    class "knowledgeEntry" << (S,Aquamarine) >> {
+        - block string
+        - lesson *journal.Lesson
+
+    }
     class "machine" << (S,Aquamarine) >> {
         - root string
         - cwd string
@@ -56,12 +61,18 @@ namespace application {
         - spent time.Duration
         - completed bool
         - buildFailed bool
+        - verify bool
         - records []journal.Record
         - submitted *doc.Document
         - execFacts []journal.ExecutionFact
         - treeBefore string
         - warnings []string
         - tree *treeScope
+        - held []string
+        - runNumber int
+        - traceShown int
+        - notesShown int
+        - lessonsShown int
 
         - ensureAgentsBlock() error
         - checkChain() error
@@ -74,6 +85,7 @@ namespace application {
         - treeLockArmed(d doc.Document) bool
         - handleInbox(inbox string, d doc.Document, canonical []byte, normErr error) error
         - streamRangeRefusals(d doc.Document) []doc.Refusal
+        - orderPairStands(demand string, question string) bool
         - askCloseRefusals(d doc.Document, preview doc.Registry) []doc.Refusal
         - demandLine(id string) (string, bool)
         - danglingCovers(d doc.Document, preview doc.Registry) []doc.Refusal
@@ -82,6 +94,7 @@ namespace application {
         - runExecutions() error
         - claimsFactsOf(b doc.Behavior) claimsFacts
         - claimsMap(corpus doc.Document) <font color=blue>map</font>[string]claimsFacts
+        - runBuild(corpus doc.Document) *journal.Build
         - executeStale(corpus doc.Document, claims <font color=blue>map</font>[string]claimsFacts, envHash string) ([]journal.RowFact, []rowReport)
         - unpinnedBehaviors(corpus doc.Document, claims <font color=blue>map</font>[string]claimsFacts, envHash string) []string
         - greenPin(b doc.Behavior, claimsDigest string, envHash string) bool
@@ -97,28 +110,45 @@ namespace application {
         - registryDigest() string
         - signature(corpus doc.Document, claims <font color=blue>map</font>[string]claimsFacts) string
         - finish(terminal io.Writer, instruction string) int
+        - clearTmp() error
         - buildRedInstruction() string
+        - judgments(corpus doc.Document) string
         - nextInstruction(corpus doc.Document, claims <font color=blue>map</font>[string]claimsFacts, claimsAfter <font color=blue>map</font>[string]claimsFacts) string
         - readFileOrEmpty(path string) []byte
+        - reprove(terminal io.Writer) int
         - writeState(corpus doc.Document, claims <font color=blue>map</font>[string]claimsFacts, instruction string) error
         - treeHoles(corpus doc.Document) int
         - writeHoles(cov fprint.Coverage) error
         - writeExclusionsProposal(corpus doc.Document) error
-        - writeTrace(corpus doc.Document, claims <font color=blue>map</font>[string]claimsFacts) error
         - markerReasonOf(n int) string
         - orderOn(n int) (doc.OpenOrder, string)
         - behaviorRows(b doc.Behavior) (int, int, int)
         - countRows(corpus doc.Document) (int, int)
         - writeReport(n int, build *journal.Build, rows []rowReport, notes []string) error
         - reportRefusals(refusals []doc.Refusal) error
-        - writeKnowledge() error
         - writeSpec(corpus doc.Document, claims <font color=blue>map</font>[string]claimsFacts) error
         - behaviorStatus(b doc.Behavior) string
         - rowStatus(id string, i int, b doc.Behavior) string
         - writeIfChanged(path string, data []byte) error
+        - fileSize(name string) int64
+        - writeTrace(corpus doc.Document) error
+        - tracePages(corpus doc.Document) ([]byte, []byte, int)
+        - traceBlocks(corpus doc.Document) []string
+        - traceBlock(n int, reqs []string, behaviorsOf <font color=blue>func</font>(string) []doc.Behavior) string
+        - writeKnowledge() error
+        - knowledgePages() ([]byte, []byte, int, int)
+        - knowledgeEntries() []knowledgeEntry
 
         + FileLines(rel string) (int, bool)
         + Hole(claims []string, rel string, first int, last int) bool
+
+    }
+    class "markers" << (S,Aquamarine) >> {
+        - opens int
+        - open int
+
+        - foreign() bool
+        - whole() bool
 
     }
     class "refusalList" << (S,Aquamarine) >> {
@@ -206,7 +236,7 @@ namespace doc {
         + Argv []string
 
         + UnmarshalYAML(u <font color=blue>func</font>(<font color=blue>interface</font>{}) error) error
-        + MarshalYAML() ([]byte, error)
+        + MarshalYAML() (any, error)
         + Key() string
         + IsZero() bool
 
@@ -565,11 +595,15 @@ namespace store {
         - dir string
         - files []string
 
+        + ReadOnly bool
+
         - loadFile(path string) ([]journal.Record, error)
         - lastIsEmpty() bool
 
         + Records() ([]journal.Record, error)
         + FirstRecord() (journal.Record, error)
+        + Empty() bool
+        + OneEpoch() bool
         + Append(rec journal.Record) error
         + Rotate() error
 

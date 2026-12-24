@@ -143,8 +143,9 @@ func TestReadOnlyStreamDoesNotQuarantine(t *testing.T) {
 }
 
 // TestStreamFirstRecordAlone — the first record loads without asking
-// any later record to parse; a journal that never wrote answers the
-// zero record.
+// any later record to parse; a journal that never wrote, or whose one
+// epoch file carries no record, answers the zero record and says
+// whether one file stands.
 func TestStreamFirstRecordAlone(t *testing.T) {
 	ports.FSBind = fsys.OS{}
 	dir := filepath.Join(t.TempDir(), "journal")
@@ -180,6 +181,22 @@ func TestStreamFirstRecordAlone(t *testing.T) {
 	empty, _ := OpenStream(blank)
 	if rec, err := empty.FirstRecord(); err != nil || rec.Kind != "" {
 		t.Fatalf("an empty first epoch has no first record: %v %+v", err, rec)
+	}
+	// One epoch file is one, with a record or without.
+	if virgin.OneEpoch() {
+		t.Fatal("no file is not one file")
+	}
+	if !empty.OneEpoch() {
+		t.Fatal("an empty first epoch is one file")
+	}
+	if err := empty.Append(birthRec()); err != nil {
+		t.Fatal(err)
+	}
+	if err := empty.Rotate(); err != nil {
+		t.Fatal(err)
+	}
+	if empty.OneEpoch() {
+		t.Fatal("a rotation opens a second file")
 	}
 }
 

@@ -32,9 +32,7 @@ behaviors:
       - run: rm -f notes.json && node notes.js add hello && node notes.js add world
         expect:
           rc: 0
-          out: |
-            1
-            2
+          out: "1\n2\n"
   - id: notes/list
     name: list prints notes oldest first
     prose: two adds then list prints alpha then beta, oldest first
@@ -46,11 +44,7 @@ behaviors:
       - run: rm -f notes.json && node notes.js add alpha && node notes.js add beta && node notes.js list
         expect:
           rc: 0
-          out: |
-            1
-            2
-            alpha
-            beta
+          out: "1\n2\nalpha\nbeta\n"
   - id: notes/show
     name: show prints one note and refuses a missing one
     prose: show 1 prints the note; show 9 exits non-zero
@@ -62,9 +56,7 @@ behaviors:
       - run: rm -f notes.json && node notes.js add first && node notes.js show 1
         expect:
           rc: 0
-          out: |
-            1
-            first
+          out: "1\nfirst\n"
       - run: node notes.js show 9
         expect:
           rc: 3
@@ -79,6 +71,4 @@ behaviors:
       - run: rm -f notes.json && node notes.js add pinned && node notes.js list
         expect:
           rc: 0
-          out: |
-            1
-            pinned
+          out: "1\npinned\n"

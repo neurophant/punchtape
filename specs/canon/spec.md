@@ -67,6 +67,10 @@ The machine SHALL print the contract as its title, the instruction to start, the
 - **WHEN** the contract names the zone's files
 - **THEN** it separates the pages the agent writes from the machine's own and names the journal as never edited
 
+#### Scenario: The terminal's line and the wait
+- **WHEN** the contract names the terminal's one line
+- **THEN** it says that what the machine says while it works goes to the error stream
+
 ### Requirement: The duties are printed and not enforced
 The machine SHALL print the agent's duties and SHALL enforce none of them.
 

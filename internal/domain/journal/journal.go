@@ -7,6 +7,8 @@
 package journal
 
 import (
+	"fmt"
+
 	"github.com/neurophant/punchtape/internal/domain"
 	"github.com/neurophant/punchtape/internal/domain/doc"
 )
@@ -44,7 +46,8 @@ type Record struct {
 // ExecutionFact — one execution the machine ran on the agent's
 // behalf: the run that carried it, the lines it answered, the
 // command, the exit, the stdout's digest and the stdout itself —
-// whole up to four kilobytes, the object store's address beyond.
+// whole up to four kilobytes while it is text, the object store's
+// address beyond and for bytes that are not UTF-8.
 // A run that executes an execution lands its run record, so the
 // fact's run always names a recorded run.
 type ExecutionFact struct {
@@ -305,7 +308,11 @@ func Fold(records []Record, readObj func(addr string) ([]byte, error)) (*Standin
 			merge := doc.Document{Remove: s.Removed, Requirements: s.Requirements,
 				Markers: s.Markers, Exclusions: s.Exclusions}
 			if len(s.Open) > 0 {
-				merge.Open = StampOpen(s.Open, st.Registry.Open, st.PastLines, st.AskedLines)
+				// A new pair's birth size is the machine's own fact,
+				// written by the stamp when the submission was
+				// accepted: the fold keeps what the record carries.
+				merge.Open = stampOrders(s.Open, st.Registry.Open,
+					func(order doc.OpenOrder) int { return order.OpenedAtLines }, st.AskedLines)
 			}
 			st.Registry = doc.MergeRegistry(st.Registry, merge)
 			ApplyCarriers(st, s)
@@ -322,7 +329,9 @@ func Fold(records []Record, readObj func(addr string) ([]byte, error)) (*Standin
 				}
 				b, err := doc.DecodeBehavior(data)
 				if err != nil {
-					return nil, err
+					// The refusal names its own object: a zone that
+					// cannot fold is repaired by the address.
+					return nil, fmt.Errorf("behavior %s: object %s does not decode: %w", op.ID, op.Addr, err)
 				}
 				st.Behaviors[op.ID] = b
 				for _, row := range b.Rows {
@@ -373,12 +382,13 @@ func NormalizeOrder(st *Standing) {
 	st.Order = ord
 }
 
-// StampOpen — the submitted open list beside the standing one:
-// repeated (demand, question) pairs keep their standing birth
-// facts, new pairs are stamped with the stream's journaled size at
-// their birth and their lines join the asked lines.
-func StampOpen(submitted, standing []doc.OpenOrder, pastLines int, asked map[int]bool) []doc.OpenOrder {
-	return stampNewOrders(submitted, standing, pastLines, asked)
+// StampOpen — the submitted open list beside the standing one at the
+// acceptance: a repeated (demand, question) pair keeps its standing
+// birth size, a new pair is stamped with the stream's size the
+// accepted submission leaves journaled — its own lines included, none
+// of them a later answer — whatever the document spelled.
+func StampOpen(submitted, standing []doc.OpenOrder, streamSize int, asked map[int]bool) []doc.OpenOrder {
+	return stampOrders(submitted, standing, func(doc.OpenOrder) int { return streamSize }, asked)
 }
 
 // ApplyCarriers — the submission's declared carriers onto the
@@ -413,22 +423,20 @@ func ApplyCarriers(st *Standing, s *Submission) {
 	}
 }
 
-// stampNewOrders — the submitted open list beside the standing one:
-// a repeated (demand, question) pair keeps its standing birth facts,
-// a new pair is stamped with the stream's journaled size at its
-// birth and its line joins the asked lines.
-func stampNewOrders(submitted, standing []doc.OpenOrder, pastLines int, asked map[int]bool) []doc.OpenOrder {
+// stampOrders — the one law over an order list beside the standing
+// one, for the live stamp and the fold alike: a repeated (demand,
+// question) pair keeps its standing birth size, a new pair takes the
+// size the caller names, and every pair's lines join the asked lines.
+func stampOrders(submitted, standing []doc.OpenOrder, newSize func(doc.OpenOrder) int, asked map[int]bool) []doc.OpenOrder {
 	out := make([]doc.OpenOrder, len(submitted))
 	for i, order := range submitted {
 		stamped := order
+		stamped.OpenedAtLines = newSize(order)
 		for _, prev := range standing {
 			if prev.Demand == order.Demand && prev.Question == order.Question {
 				stamped.OpenedAtLines = prev.OpenedAtLines
 				break
 			}
-		}
-		if stamped.OpenedAtLines == 0 {
-			stamped.OpenedAtLines = pastLines
 		}
 		if nums, err := doc.ParseRanges([]string{order.Demand}); err == nil {
 			for _, n := range nums {

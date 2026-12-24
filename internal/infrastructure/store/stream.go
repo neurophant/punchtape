@@ -52,7 +52,8 @@ func (s *Stream) Records() ([]journal.Record, error) {
 // FirstRecord — the journal's first record alone: the birth fact
 // without asking any later record to parse. A foreign machine's zone
 // is named by its creator before the fold meets the zone's shapes. A
-// journal that never wrote answers the zero record.
+// journal that never wrote, or whose first epoch file carries no
+// record, answers the zero record.
 func (s *Stream) FirstRecord() (journal.Record, error) {
 	if len(s.files) == 0 {
 		return journal.Record{}, nil
@@ -71,6 +72,16 @@ func (s *Stream) FirstRecord() (journal.Record, error) {
 	}
 	return rec, nil
 }
+
+// Empty — whether the journal directory carries no epoch file: a
+// directory made by hand, or a birth that died before its first
+// write. Records that stand name themselves through FirstRecord.
+func (s *Stream) Empty() bool { return len(s.files) == 0 }
+
+// OneEpoch — whether a single epoch file stands. Its first record
+// missing or cut leaves nothing of the machine written: the birth
+// died inside its first append.
+func (s *Stream) OneEpoch() bool { return len(s.files) == 1 }
 
 // loadFile — one epoch file's records; a torn tail loads the intact
 // records and quarantines the torn bytes — unless the stream is read

@@ -1942,8 +1942,7 @@ work: the question tries to close itself
 remove: [D1]
 `)
 	runIn(t, root)
-	if got := zoneFile(t, root, zone.ReportFile); !strings.Contains(got,
-		"open[0]: the order was closed without a later human line — bring the human's answer into demands.md, given its outcome, cited by a decision note (law:candor)") {
+	if got := zoneFile(t, root, zone.ReportFile); !strings.Contains(got, "open[0]: "+closeRefusal(4)) {
 		t.Fatalf("step 22 must refuse the self-closed order:\n%s", got)
 	}
 	writeZone(t, root, zone.DemandsSlot, "count the lines of count.txt\nprint the count\nCheck everything once more.\nShow the tool's version.\nThe line is the unit.\n")

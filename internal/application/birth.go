@@ -27,8 +27,9 @@ import (
 // ride along, read once.
 func birth(zoneDir string, words []byte) error {
 	journalDir := filepath.Join(zoneDir, zone.JournalDir)
-	// The mkdir IS the birth: EEXIST means a parallel run won it —
-	// this run continues as an ordinary pass over a living instance.
+	// The mkdir IS the birth: EEXIST means a parallel run won it — this
+	// run goes on to the open, which refuses a directory that carries
+	// no birth record by name.
 	if err := ports.FSBind.Mkdir(journalDir); err != nil {
 		if os.IsExist(err) {
 			return nil

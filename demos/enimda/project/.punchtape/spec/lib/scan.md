@@ -22,7 +22,7 @@ command: python3 -c "from enimda import find_borders; print(find_borders('tests/
 exit: 0
 stdout: Borders(top=7, right=7, bottom=7, left=7)
 
-proof: green (4aee567d88f8)
+proof: green (b65f034170b6)
 
 ## row 1 — PROOF
 
@@ -30,7 +30,7 @@ command: python3 -c "from enimda import find_borders; print(find_borders('tests/
 exit: 0
 stdout: Borders(top=0, right=0, bottom=0, left=0)
 
-proof: green (e3e048569054)
+proof: green (07663f3da5d5)
 
 ## row 2 — PROOF
 
@@ -38,7 +38,7 @@ command: python3 -c "from enimda import find_borders; print(find_borders('tests/
 exit: 0
 stdout: Borders(top=12, right=72, bottom=9, left=80)
 
-proof: green (2106ba77fcff)
+proof: green (d6bc42930264)
 
 ## Verify
 

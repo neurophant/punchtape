@@ -4,6 +4,7 @@
 package ports
 
 import (
+	"io"
 	"os"
 	"path/filepath"
 	"time"
@@ -15,8 +16,9 @@ import (
 // the whole old content or the new one. AppendFile appends bytes in
 // one action, creating the file when absent, with an fsync before
 // returning. Flock takes an exclusive lock on the file at the path
-// (created when absent), blocking until held; the release closure
-// frees it — the kernel frees it on the holder's death.
+// (created when absent), blocking until held and naming a held lock
+// on the progress stream before it waits; the release closure frees
+// it — the kernel frees it on the holder's death.
 type FS interface {
 	Stat(path string) (os.FileInfo, error)
 	MkdirAll(dir string) error
@@ -79,3 +81,9 @@ var FSBind FS = unwiredFS{}
 // ExecBind — the active process binding, the same discipline as
 // FSBind.
 var ExecBind Exec = unwiredExec{}
+
+// ProgressBind — the launch's progress stream: what the machine says
+// while it works — a command's start and end, a lock's wait.
+// Production mounts the process's error stream; the standard output
+// stays the one terminal line.
+var ProgressBind io.Writer = io.Discard

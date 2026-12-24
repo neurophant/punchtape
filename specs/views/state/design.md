@@ -35,7 +35,8 @@ excluded lines: <n> ranges (<p> % of tree)
 outside the universe: <n> files                                  — when a universe is declared
 universe: <inside> of <all> files                                — when a universe is declared
 <empty>
-knowledge: <n> notes, <m> lessons
+knowledge: <n> notes, <m> lessons — page <p> bytes (newest <a> notes, <b> lessons), ledger knowledge-all.md <l> bytes
+trace: <n> lines — page <p> bytes (newest <k> lines), ledger trace-all.md <l> bytes
 <empty>
 next: <the instruction>
 ```
@@ -51,6 +52,10 @@ next: <the instruction>
   stale; otherwise green.
 - **the shape of the claims** — the distinct files a behavior's
   claims name and the union of their lines.
+- **the windowed pages** — the four sizes are the files' own, read
+  from the disk as the run leaves it: the two windows land before the
+  state page, so their bytes are this run's. A file that does not
+  stand reads zero. The newest counts are the render's own.
 
 The verdict's standing, the history and the hole spellings are
 specified in `verdict/drift` and `coverage/claims`. A walk that fails
@@ -64,6 +69,8 @@ Writing the page writes the hole ledger too, from the same coverage.
 | Unit | Role |
 |---|---|
 | `internal/application/views.go` — `writeState` | the page |
+| `internal/application/views.go` — `fileSize` | a zone file's bytes as the disk carries them |
+| `internal/application/windows.go` — `writeTrace`, `writeKnowledge` | the two windowed pages that land first and leave their counts |
 | `internal/application/views.go` — `claimsShape` | the two numbers of a behavior's claims |
 | `internal/application/views.go` — `behaviorRows` | green, stale and red from the facts |
 | `internal/application/views.go` — `spellHoles` | a file's holes as one line |

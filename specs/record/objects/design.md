@@ -42,11 +42,13 @@ filesystem alone.
 |---|---|---|
 | the accepted document's canonical bytes | the landing, before the rotation | never by the machine — the audit's byte truth |
 | each listed behavior's canonical bytes, after its merge | the landing, one object a behavior | every fold |
-| an execution's standard output beyond 4096 bytes | the execution | never by the machine — the record's address for the audit |
+| an execution's standard output beyond 4096 bytes or outside UTF-8 | the execution | never by the machine — the record's address for the audit |
 
 The document's object and the long outputs are write-once records for
 the human who reads the journal; the behaviors' objects are load-bearing:
-without them the standing cannot fold.
+without them the standing cannot fold. The store verifies a write by
+its digest; that the bytes read back to the very value is the
+writer's law, stated in `submission/document`.
 
 ## Implementation map
 

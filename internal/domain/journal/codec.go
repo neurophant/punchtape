@@ -4,16 +4,25 @@ package journal
 // machine-written only — decode accepts exactly what marshal
 // produces: strict fields, and a byte-exact decode→marshal round
 // trip. A record that re-marshals differently is not a fact the
-// machine wrote — a torn write or a hand edit, refused by name.
+// machine wrote — a torn write or a hand edit, refused by name. No
+// string of a record carries bytes that are not UTF-8: the format's
+// escapes name characters, never bytes, so such a string never reads
+// back exact — command output that is not text rides the object store.
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"strings"
 
 	"github.com/goccy/go-yaml"
 	"github.com/neurophant/punchtape/internal/domain/doc"
 )
+
+// ErrCut — a record whose last line is not closed: its write was cut
+// before the end. The codec's own named answer, so a caller tells a
+// write cut from a record damaged by hand.
+var ErrCut = errors.New("record cut mid-line")
 
 // MarshalRecord — one record's canonical bytes.
 func MarshalRecord(rec Record) []byte {
@@ -24,7 +33,7 @@ func MarshalRecord(rec Record) []byte {
 // exact.
 func DecodeRecord(data []byte, rec *Record) error {
 	if len(data) == 0 || data[len(data)-1] != '\n' {
-		return fmt.Errorf("record cut mid-line")
+		return ErrCut
 	}
 	if err := yaml.UnmarshalWithOptions(data, rec, yaml.Strict()); err != nil {
 		return oneLine(err)

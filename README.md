@@ -179,7 +179,7 @@ brew install neurophant/tap/punchtape
 [releases page](https://github.com/neurophant/punchtape/releases/latest):
 
 ```bash
-sudo dpkg -i punchtape_0.6.1_amd64.deb
+sudo dpkg -i punchtape_0.7.0_amd64.deb
 ```
 
 **Any unix, with nothing installed**. One command in a terminal:
@@ -298,10 +298,10 @@ on your machine:
 
 | case | stack | what happens | verdict |
 |---|---|---|---|
-| [notes](demos/notes/) | Node.js | a new project from zero: a broken build caught red, fixed, every file accounted for, the finish sealed | #1 · a5faaa6aabe3 |
-| [tapsum](demos/tapsum/) | Go | an existing repo brought under the machine: 1 of 7 files claimed, the rest openly excluded | #1 · cd00c6fb84cc |
-| [enimda](demos/enimda/) | Python | a new feature on finished work: the library untouched, a CLI added, a second finish sealed | #2 · cd8ee341ab01 |
-| [rjq](demos/rjq/) | Rust | a bug caught and fixed: a silent failure pinned down, guarded forever | #1 · 6045010d2a45 |
+| [notes](demos/notes/) | Node.js | a new project from zero: a broken build caught red, fixed, every file accounted for, the finish sealed | #1 · af16e90132d4 |
+| [tapsum](demos/tapsum/) | Go | an existing repo brought under the machine: 1 of 7 files claimed, the rest openly excluded | #1 · 716b24aa66b6 |
+| [enimda](demos/enimda/) | Python | a new feature on finished work: the library untouched, a CLI added, a second finish sealed | #2 · bc342643bc6b |
+| [rjq](demos/rjq/) | Rust | a bug caught and fixed: a silent failure pinned down, guarded forever | #1 · 2701cd55c0f8 |
 
 ## What you get
 

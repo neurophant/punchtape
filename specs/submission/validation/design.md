@@ -31,8 +31,10 @@ layer builds the bundle from the journal's standing:
 3. The demand spellings that run past the stream — a marker's lines, a
    remove key, an order's demand — answered ahead of the merge keys
    and the orders' stamps, which parse them.
-4. The pure rule set, in its fixed order.
-5. The held claims, the hanging covers and the closing of orders —
+4. A new order's spelled birth size — answered ahead of the stamp,
+   which writes the machine's own size over the list.
+5. The pure rule set, in its fixed order.
+6. The held claims, the hanging covers and the closing of orders —
    the three rules that need the standing corpus.
 
 Every step appends to one list; a non-empty list is the refusal.
@@ -64,7 +66,7 @@ What each of the six closes:
 | `law:paths` | an expected file's path that is not relative to the working root |
 | `law:claims` | a claim the tree does not carry and a claim another behavior holds; an exclusion whose range is not a line range |
 | `law:proof` | a behavior without a pinned row; a command that is already the proof of another behavior |
-| `law:candor` | the judgment left unexplained: the narrative; a requirement's `refines`; an exclusion's empty reason, a range that names no uncovered line, and its empty or unresolving references; an order's demand, question, state, reason and closing; the mandate; a note's kind, text and references; a behavior's prose |
+| `law:candor` | the judgment left unexplained: the narrative; a requirement's `refines`; an exclusion's empty reason, a range that names no uncovered line, and its empty or unresolving references; an order's demand, question, state, birth size, reason and closing; the mandate; a note's kind, text and references; a behavior's prose |
 
 ## Implementation map
 
@@ -78,8 +80,10 @@ What each of the six closes:
 | `internal/domain/doc/validate.go` — `resolveRanges`, `demandStands`, `withinOf` | a line reference against the stream and its count |
 | `internal/domain/doc/validate.go` — `ValidOutcome`, `validOutcome` | the six outcomes, one spelling everywhere |
 | `internal/domain/doc/validate.go` — `fileLinesOf`, `refusalAt` | the file-line question handed on; the refusal builder for one field |
+| `internal/domain/doc/validate.go` — `BirthSizeRefusals` | a new order's spelled birth size, refused ahead of the stamp |
 | `internal/application/machine.go` — `demandLine` | a line's own text from the run's numbered universe |
-| `internal/application/machine.go` — `handleInbox` | the fork: decode, act, stream bounds, rules, the three standing rules |
+| `internal/application/machine.go` — `handleInbox` | the fork: decode, act, stream bounds, the birth size, rules, the three standing rules |
+| `internal/application/machine.go` — `orderPairStands` | whether an order's pair stands in the registry |
 | `internal/application/machine.go` — `streamRangeRefusals` | the spellings past the stream |
 | `internal/application/machine.go` — the refusal branch of `run` | the record, the count, the report, the state, the exit |
 | `internal/application/machine.go` — `refusalList` | the refusals as one error value |

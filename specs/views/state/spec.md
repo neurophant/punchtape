@@ -20,7 +20,7 @@ The machine SHALL head `state.md` with `# punchtape state — run <N>`.
 - **THEN** the first line carries that run's number
 
 ### Requirement: The page speaks its lines in one order
-The machine SHALL write the page's lines in this order: the demands' accounting, the unresolved lines, the queue, the no-new-words signature, the corpus, the last execution, the submissions, the machine at birth, the verdict line, the verdict history, the deferred orders, one line a behavior, the tree's arithmetic, the knowledge counts, and the instruction.
+The machine SHALL write the page's lines in this order: the demands' accounting, the unresolved lines, the queue, the no-new-words signature, the corpus, the last execution, the submissions, the machine at birth, the verdict line, the verdict history, the deferred orders, one line a behavior, the tree's arithmetic, the two windowed pages by their bytes, and the instruction.
 
 #### Scenario: Reading top down
 - **WHEN** a reader opens the page
@@ -121,8 +121,20 @@ The machine SHALL write the uncovered lines, the excluded files with their reaso
 - **WHEN** the walk fails
 - **THEN** the page says `uncovered lines: (tree unreadable: <error>)` and still lands
 
-### Requirement: The page ends with the counts and the instruction
-The machine SHALL close the page with `knowledge: <n> notes, <m> lessons`, an empty line, and `next: <the instruction>`.
+### Requirement: The two windowed pages are named by their bytes
+The machine SHALL write `knowledge: <n> notes, <m> lessons — page <p> bytes (newest <a> notes, <b> lessons), ledger knowledge-all.md <l> bytes` and then `trace: <n> lines — page <p> bytes (newest <k> lines), ledger trace-all.md <l> bytes` — the bytes of the four files as the disk carries them, and the counts of what the windows show.
+
+#### Scenario: The four files
+- **WHEN** the two windows and the two ledgers stand
+- **THEN** the four sizes equal the files' own bytes
+- **AND** the newest counts equal the entries and the blocks on the two windows
+
+#### Scenario: A file that does not stand
+- **WHEN** a window or a ledger was never written
+- **THEN** its size reads `0 bytes`
+
+### Requirement: The page ends with the instruction
+The machine SHALL close the page with the two size lines, an empty line, and `next: <the instruction>`.
 
 #### Scenario: The last line
 - **WHEN** a reader reaches the end

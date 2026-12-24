@@ -459,7 +459,8 @@ deferred orders:
 - tool/copy: 1 rows — 1 green (claims 1 files / 1 lines; digest DIGEST)
 excluded lines: 1 ranges (50 % of tree)
 
-knowledge: 0 notes, 0 lessons
+knowledge: 0 notes, 0 lessons — page 36 bytes (newest 0 notes, 0 lessons), ledger knowledge-all.md 62 bytes
+trace: 2 lines — page 454 bytes (newest 2 lines), ledger trace-all.md 475 bytes
 
 next: verdict #1 standing — 1 of 2 words marked not-a-requirement, 50 % of the tree excluded — show .punchtape/state.md to the human; new work goes to .punchtape/inbox.yaml as a document
 `

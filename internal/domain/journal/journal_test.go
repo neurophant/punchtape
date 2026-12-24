@@ -1,12 +1,17 @@
 // The record codec's and the fold's battery: byte-exact round trips,
-// the shaped-record law, the fold's merge semantics.
+// the writer's law over generated records, the shaped-record law, the
+// fold's merge semantics and its named refusals.
 package journal
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
+	"math/rand"
+	"reflect"
 	"strings"
 	"testing"
+	"testing/quick"
 
 	"github.com/neurophant/punchtape/internal/domain/doc"
 )
@@ -21,13 +26,14 @@ func TestRecordRoundTripExact(t *testing.T) {
 	if !bytes.Equal(MarshalRecord(back), data) {
 		t.Fatalf("round trip must be byte-exact")
 	}
-	// A hand edit breaks the round trip: not a fact the machine wrote.
+	// A hand edit breaks the round trip: not a fact the machine wrote
+	// — and not a cut either: the cut is its own named answer.
 	tampered := bytes.Replace(data, []byte("birth"), []byte("burth"), 1)
-	if err := DecodeRecord(tampered, new(Record)); err == nil {
-		t.Fatalf("a tampered record must be refused")
+	if err := DecodeRecord(tampered, new(Record)); err == nil || errors.Is(err, ErrCut) {
+		t.Fatalf("a tampered record must be refused, and not as a cut: %v", err)
 	}
-	if err := DecodeRecord(append(data, 'x'), new(Record)); err == nil {
-		t.Fatalf("a record without the closing newline must be refused")
+	if err := DecodeRecord(append(data, 'x'), new(Record)); !errors.Is(err, ErrCut) {
+		t.Fatalf("a record without the closing newline must be refused as a cut: %v", err)
 	}
 }
 
@@ -162,15 +168,83 @@ func TestDecodeRecordRefusesForeignSpelling(t *testing.T) {
 	}
 }
 
-func TestFoldRefusesUndecodableBehaviorObject(t *testing.T) {
+// TestFoldNamesTheUndecodableObject — an object the journal names
+// that does not decode as a behavior fails the fold, and the refusal
+// names the behavior, the object's address and what went wrong.
+func TestFoldNamesTheUndecodableObject(t *testing.T) {
 	addr := strings.Repeat("f", 64)
 	rec := Record{Kind: KindSubmission, Submission: &Submission{
 		CorpusVersion: 1, DocAddr: "d",
 		Added: []BehaviorOp{{ID: "a/b", Addr: addr}},
 	}}
 	lying := objReader(map[string][]byte{addr: []byte("not a behavior: [\n")})
-	if _, err := Fold([]Record{rec}, lying); err == nil {
+	_, err := Fold([]Record{rec}, lying)
+	if err == nil {
 		t.Fatal("an object that does not decode as a behavior must fail the fold")
+	}
+	for _, want := range []string{"behavior a/b", "object " + addr, "does not decode"} {
+		if !strings.Contains(err.Error(), want) {
+			t.Fatalf("the refusal must name %q: %v", want, err)
+		}
+	}
+}
+
+// anyString — any string the world may hand the writer: the
+// printable, the punctuation the format gives a meaning, the control
+// characters and the line separators libraries read apart.
+type anyString string
+
+// Generate — a string of up to size+1 runes of the pool, any of them.
+func (anyString) Generate(r *rand.Rand, size int) reflect.Value {
+	pool := []rune("abzAZ019 _-.:,#|>\"'&*!?%`\\@()[]{}~?" +
+		"\t\n\r\x00\x1b\x7f\u00a0\u0085\ufeff\u2028\u2029" + " абв漢字😀")
+	out := make([]rune, r.Intn(size+1))
+	for i := range out {
+		out[i] = pool[r.Intn(len(pool))]
+	}
+	return reflect.ValueOf(anyString(string(out)))
+}
+
+// TestRecordWriterReadsWhatItWrites — the record writer emits only
+// what the reader reads: over generated strings in every place a
+// record carries one — a refusal's place and fact, a red row's broken
+// facts, a lesson's texts, an execution's command and stdout, an
+// intent's prose and answer, a note, a question — each record
+// marshals and decodes to an equal value.
+func TestRecordWriterReadsWhatItWrites(t *testing.T) {
+	for _, shape := range []struct {
+		name   string
+		record func(a, b, c, d, e anyString) Record
+	}{
+		{"a refusal", func(a, b, c, d, e anyString) Record {
+			return Record{Kind: KindRefusal, Refusals: []doc.Refusal{{Where: string(a), Law: "law:candor", Fact: string(b)}}}
+		}},
+		{"a run with a red row and a lesson", func(a, b, c, d, e anyString) Record {
+			return Record{Kind: KindRun, Run: &Run{N: 1,
+				Rows:    []RowFact{{Key: string(a), Row: string(b), Status: StatusRed, Exit: 1, Facts: []string{string(c), string(d)}, Proof: string(e)}},
+				Lessons: []Lesson{{Reason: string(a), Key: string(b), Facts: []string{string(c)}, RedRow: string(d), GreenRow: string(e), RedRun: 1, GreenRun: 2}}}}
+		}},
+		{"an execution fact", func(a, b, c, d, e anyString) Record {
+			return Record{Kind: KindExecution, Execution: &ExecutionFact{At: 1, Lines: []string{string(a)},
+				Run: doc.Cmd{Line: string(b)}, StdoutDigest: string(c), Stdout: string(d), StdoutAddr: string(e)}}
+		}},
+		{"a submission", func(a, b, c, d, e anyString) Record {
+			return Record{Kind: KindSubmission, Submission: &Submission{CorpusVersion: 1, Build: strp(string(a)), DocAddr: string(b),
+				Intents: []doc.Intent{{Lines: []string{string(c)}, Outcome: doc.OutcomeAnswer, Prose: string(d), Text: string(e)}},
+				Notes:   []doc.Note{{Kind: "work", Text: string(a), Refs: []string{string(b)}}},
+				Open:    []doc.OpenOrder{{Demand: string(c), Question: string(d), State: doc.StateDeferred, Reason: string(e)}}}}
+		}},
+	} {
+		t.Run(shape.name, func(t *testing.T) {
+			roundTrips := func(a, b, c, d, e anyString) bool {
+				want := shape.record(a, b, c, d, e)
+				var got Record
+				return DecodeRecord(MarshalRecord(want), &got) == nil && reflect.DeepEqual(got, want)
+			}
+			if err := quick.Check(roundTrips, &quick.Config{MaxCount: 300}); err != nil {
+				t.Fatal(err)
+			}
+		})
 	}
 }
 
@@ -301,5 +375,51 @@ func TestApplyCarriersCarriesFromIntents(t *testing.T) {
 	}
 	if _, carried := st.Answers[5]; carried {
 		t.Fatalf("a work intent carries no answer: %+v", st)
+	}
+}
+
+// TestNewOrderBirthSizeIsTheStreams — a new pair's birth size is the
+// machine's fact: the stamp writes the stream's size the submission
+// leaves whatever the document spelled, and a repeated pair answers
+// with its standing size whatever the relisting spelled.
+func TestNewOrderBirthSizeIsTheStreams(t *testing.T) {
+	pair := doc.OpenOrder{Demand: "D1", Question: "which color", State: doc.StateAwaiting, OpenedAtLines: -5}
+	asked := map[int]bool{}
+	stamped := StampOpen([]doc.OpenOrder{pair}, nil, 7, asked)
+	if len(stamped) != 1 || stamped[0].OpenedAtLines != 7 {
+		t.Fatalf("a new pair must take the stream's size: %+v", stamped)
+	}
+	if !asked[1] {
+		t.Fatal("the pair's line must join the asked lines")
+	}
+	standing := []doc.OpenOrder{{Demand: "D1", Question: "which color", State: doc.StateAwaiting, OpenedAtLines: 7}}
+	pair.OpenedAtLines = 99
+	stamped = StampOpen([]doc.OpenOrder{pair}, standing, 9, asked)
+	if len(stamped) != 1 || stamped[0].OpenedAtLines != 7 {
+		t.Fatalf("a repeated pair must keep its standing size: %+v", stamped)
+	}
+}
+
+// TestFoldKeepsTheRecordedBirthSize — the replay reads a new pair's
+// birth size off its own record, the machine's fact written at the
+// acceptance: the words' record that follows the submission moves the
+// stream's size, never the order's; a relisted pair keeps the
+// standing one.
+func TestFoldKeepsTheRecordedBirthSize(t *testing.T) {
+	born := doc.OpenOrder{Demand: "D2", Question: "which color", State: doc.StateAwaiting, OpenedAtLines: 2}
+	relisted := born
+	relisted.OpenedAtLines = 1
+	records := []Record{
+		{Kind: KindBirth, Birth: &Birth{Addr: "w", Digest: "wd"}},
+		{Kind: KindSubmission, Submission: &Submission{CorpusVersion: 1, DocAddr: "d1", Open: []doc.OpenOrder{born}}},
+		{Kind: KindDemandAppend, DemandAppend: &DemandAppend{Lines: 2, Chain: "c1"}},
+		{Kind: KindSubmission, Submission: &Submission{CorpusVersion: 2, DocAddr: "d2", Open: []doc.OpenOrder{relisted}}},
+	}
+	st, err := Fold(records, objReader(map[string][]byte{}))
+	if err != nil {
+		t.Fatalf("fold: %v", err)
+	}
+	if len(st.Registry.Open) != 1 || st.Registry.Open[0].OpenedAtLines != 2 {
+		t.Fatalf("the birth size must stand as the machine wrote it: %+v", st.Registry.Open)
 	}
 }

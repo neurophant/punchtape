@@ -6,12 +6,12 @@ as a backfill: every statement in it was read from the implementation,
 and rows in the machine's own zone measured the tree against the
 installed binary. It describes everything the binary does and nothing else.
 
-- **The machine it describes:** punchtape 0.6.1 — `cmd/punchtape` and
-  `internal`, 41 production files, 7789 lines.
+- **The machine it describes:** punchtape 0.7.0 — `cmd/punchtape` and
+  `internal`, 42 production files, 8247 lines.
 - **The shape:** the OpenSpec format — one capability, one directory,
   a behavior contract and a design page.
-- **The size, measured:** 29 capabilities, 290 requirements, 513
-  scenarios; every one of the 265 declared functions and methods of
+- **The size, measured:** 29 capabilities, 297 requirements, 548
+  scenarios; every one of the 289 declared functions and methods of
   the machine is named on a design page.
 
 ## What is in a capability
@@ -120,7 +120,7 @@ Every number the machine stands on, and the spec that states it.
 
 | Constant | Value | In |
 |---|---|---|
-| machine version | 0.6.1 | `call`, `execution/environment` |
+| machine version | 0.7.0 | `call`, `execution/environment` |
 | zone directory | `.punchtape` | `zone` |
 | directories the walk skips | `.punchtape`, `.git`, `.hg`, `.svn` | `coverage/universe` |
 | base environment | `PATH`, `HOME` | `execution/environment` |
@@ -131,10 +131,11 @@ Every number the machine stands on, and the spec that states it.
 | expected files per row | 8 | `submission/behaviors` |
 | row deadline | 300 seconds; `PUNCHTAPE_ROW_TIMEOUT` | `execution/environment` |
 | run budget | 3600 seconds; `PUNCHTAPE_RUN_BUDGET` | `execution/environment` |
-| an execution's output kept in its record | 4096 bytes | `execution/order` |
+| an execution's output kept in its record | 4096 bytes, and only as UTF-8 text | `execution/order` |
 | a mismatch's measured text, cut | 80 bytes | `submission/behaviors` |
 | a lesson's row, cut | 100 bytes | `views/knowledge` |
 | lists capped on the faces | 10 entries | `views/state`, `coverage/claims` |
+| a window page | 32000 bytes | `views/trace`, `views/knowledge` |
 | digest | SHA-256, 64 hex digits | `record/journal` |
 | short digest on the faces | 12 hex digits | `proof` |
 | object path | 2 digits, then 62 | `record/objects` |
@@ -166,9 +167,9 @@ filesystem, the process, the stores) and the ports between them.
 Where this tree and any other document of the repository differ, the
 code decides: the tree follows the implementation.
 
-## Six edges of the implementation
+## Four edges of the implementation
 
-Six behaviors are stated in the tree because the machine does them,
+Four behaviors are stated in the tree because the machine does them,
 measured on the installed binary; the repository's own words say
 otherwise or say nothing.
 
@@ -176,27 +177,17 @@ otherwise or say nothing.
    in the run's code says an act read again is consumed quietly. The
    machine appends a new `verdict` record, numbered next, with the
    same signature — [`verdict/gates`](verdict/gates/spec.md).
-2. **An author may spell a new order's birth size.** The glossary
-   calls an order's birth facts the machine's own. A new order that
-   arrives with `opened-at-lines` keeps the spelled value, and a
-   value below one lets the order close over its own demand line —
-   a line that arrived before the order —
-   [`submission/registry`](submission/registry/spec.md).
-3. **A journal directory without records is an instance.** A zone
-   whose `journal` stands empty is not unborn: the machine runs an
-   ordinary pass over an empty past and prints an empty `machine at
-   birth` — [`call`](call/spec.md).
-4. **A shell line sees what the shell adds.** The contract hands a
+2. **A shell line sees what the shell adds.** The contract hands a
    command `PATH` and `HOME` plus the pins. A command spelled as a
    shell line also receives the shell's own variables — `PWD` under
    dash — while one spelled as an argv does not —
    [`execution/environment`](execution/environment/spec.md).
-5. **An awaiting order has no list on the state page.** The contract
+3. **An awaiting order has no list on the state page.** The contract
    names the state page the standing and the next step. A deferred
    order is listed with its reason; an awaiting one reaches the human
    through the next instruction alone, which names the first only —
    [`views/state`](views/state/spec.md).
-6. **The page and the gate count a covered requirement differently.**
+4. **The page and the gate count a covered requirement differently.**
    The state page counts a requirement covered when any behavior's
    `covers` names it; the verdict's gate counts only a behavior with
    claims — [`views/state`](views/state/spec.md),
@@ -212,36 +203,36 @@ are the same reading from the two ends.
 
 | Capability | Requirements | Scenarios |
 |---|---|---|
-| [`call`](call/spec.md) | 13 | 28 |
-| [`canon`](canon/spec.md) | 10 | 14 |
+| [`call`](call/spec.md) | 13 | 32 |
+| [`canon`](canon/spec.md) | 10 | 15 |
 | [`coverage/claims`](coverage/claims/spec.md) | 11 | 15 |
 | [`coverage/universe`](coverage/universe/spec.md) | 10 | 17 |
-| [`execution/commands`](execution/commands/spec.md) | 8 | 14 |
+| [`execution/commands`](execution/commands/spec.md) | 9 | 20 |
 | [`execution/environment`](execution/environment/spec.md) | 7 | 18 |
-| [`execution/order`](execution/order/spec.md) | 9 | 18 |
+| [`execution/order`](execution/order/spec.md) | 9 | 19 |
 | [`proof`](proof/spec.md) | 10 | 16 |
-| [`record/journal`](record/journal/spec.md) | 11 | 17 |
+| [`record/journal`](record/journal/spec.md) | 11 | 19 |
 | [`record/objects`](record/objects/spec.md) | 6 | 6 |
-| [`run`](run/spec.md) | 11 | 15 |
+| [`run`](run/spec.md) | 11 | 16 |
 | [`stream`](stream/spec.md) | 13 | 26 |
 | [`submission/behaviors`](submission/behaviors/spec.md) | 15 | 33 |
-| [`submission/document`](submission/document/spec.md) | 13 | 24 |
+| [`submission/document`](submission/document/spec.md) | 14 | 31 |
 | [`submission/intents`](submission/intents/spec.md) | 12 | 18 |
 | [`submission/merge`](submission/merge/spec.md) | 13 | 26 |
 | [`submission/registry`](submission/registry/spec.md) | 15 | 36 |
-| [`submission/validation`](submission/validation/spec.md) | 12 | 16 |
+| [`submission/validation`](submission/validation/spec.md) | 12 | 17 |
 | [`verdict/drift`](verdict/drift/spec.md) | 7 | 12 |
 | [`verdict/gates`](verdict/gates/spec.md) | 11 | 20 |
 | [`verdict/next-instruction`](verdict/next-instruction/spec.md) | 8 | 18 |
 | [`verify`](verify/spec.md) | 10 | 16 |
 | [`views/corpus`](views/corpus/spec.md) | 7 | 10 |
 | [`views/holes`](views/holes/spec.md) | 4 | 6 |
-| [`views/knowledge`](views/knowledge/spec.md) | 4 | 8 |
+| [`views/knowledge`](views/knowledge/spec.md) | 6 | 13 |
 | [`views/report`](views/report/spec.md) | 9 | 13 |
-| [`views/state`](views/state/spec.md) | 13 | 19 |
-| [`views/trace`](views/trace/spec.md) | 7 | 11 |
+| [`views/state`](views/state/spec.md) | 14 | 21 |
+| [`views/trace`](views/trace/spec.md) | 9 | 16 |
 | [`zone`](zone/spec.md) | 11 | 23 |
-| **altogether** | **290** | **513** |
+| **altogether** | **297** | **544** |
 
 ### By source file
 
@@ -249,50 +240,51 @@ Each production file, and the capabilities whose design pages name it.
 
 | Source file | Lines | Specified in |
 |---|---|---|
-| `cmd/punchtape/main.go` | 70 | `call`, `verify` |
+| `cmd/punchtape/main.go` | 71 | `call`, `verify` |
 | `internal/application/agentsblock.go` | 149 | `zone` |
-| `internal/application/birth.go` | 78 | `call`, `canon`, `stream` |
+| `internal/application/birth.go` | 79 | `call`, `canon`, `stream` |
 | `internal/application/canon/canon.go` | 82 | `canon`, `submission/validation` |
-| `internal/application/canon/canon.yaml` | 317 | `canon`, `execution/environment` |
+| `internal/application/canon/canon.yaml` | 319 | `canon`, `execution/environment` |
 | `internal/application/demands.go` | 205 | `stream`, `submission/registry`, `verdict/gates`, `verdict/next-instruction`, `views/state` |
 | `internal/application/env.go` | 207 | `canon`, `execution/environment`, `execution/order` |
-| `internal/application/execute.go` | 60 | `execution/commands` |
+| `internal/application/execute.go` | 96 | `execution/commands` |
 | `internal/application/kernel_darwin.go` | 15 | `execution/environment` |
 | `internal/application/kernel_other.go` | 6 | `execution/environment` |
 | `internal/application/kernel_unix.go` | 21 | `execution/environment` |
-| `internal/application/machine.go` | 1707 | the algorithm's home: named on the design pages of `call`, `coverage`, `execution`, `proof`, `record`, `run`, `stream`, `submission`, `verdict`, `verify`, `views` and `zone` |
+| `internal/application/machine.go` | 1760 | the algorithm's home: named on the design pages of `call`, `coverage`, `execution`, `proof`, `record`, `run`, `stream`, `submission`, `verdict`, `verify`, `views` and `zone` |
 | `internal/application/tree.go` | 347 | `coverage/universe`, `zone` |
 | `internal/application/verify.go` | 123 | `verify` |
 | `internal/application/version.go` | 7 | `call` |
-| `internal/application/views.go` | 872 | the pages' home: named on the design pages of `coverage/claims`, `execution/order`, `run`, `submission`, `verdict` and `views` |
+| `internal/application/views.go` | 725 | the pages' home: named on the design pages of `coverage/claims`, `execution/order`, `run`, `submission`, `verdict` and `views` |
+| `internal/application/windows.go` | 395 | the windows' home: named on the design pages of `run`, `submission` and `views` |
 | `internal/domain/digest.go` | 14 | `record/journal` |
 | `internal/domain/doc/behavior.go` | 31 | `submission/behaviors`, `record/journal` |
-| `internal/domain/doc/codec.go` | 175 | `submission/behaviors`, `submission/document` |
+| `internal/domain/doc/codec.go` | 220 | `submission/behaviors`, `submission/document` |
 | `internal/domain/doc/expect.go` | 77 | `submission/behaviors` |
 | `internal/domain/doc/limits.go` | 25 | `submission/document` |
 | `internal/domain/doc/lines.go` | 37 | `stream`, `submission/behaviors` |
 | `internal/domain/doc/merge.go` | 272 | `submission/merge`, `submission/registry` |
 | `internal/domain/doc/model.go` | 183 | `submission/behaviors`, `submission/document`, `submission/intents`, `submission/merge`, `submission/registry` |
 | `internal/domain/doc/range.go` | 155 | `stream` |
-| `internal/domain/doc/validate.go` | 887 | `submission/behaviors`, `submission/document`, `submission/intents`, `submission/merge`, `submission/registry`, `submission/validation` |
+| `internal/domain/doc/validate.go` | 912 | `submission/behaviors`, `submission/document`, `submission/intents`, `submission/merge`, `submission/registry`, `submission/validation` |
 | `internal/domain/fprint/fprint.go` | 61 | `coverage/claims`, `execution/environment`, `proof` |
 | `internal/domain/fprint/lines.go` | 270 | `coverage/claims`, `coverage/universe`, `proof`, `views/holes` |
-| `internal/domain/journal/codec.go` | 79 | `record/journal` |
-| `internal/domain/journal/journal.go` | 441 | `execution/order`, `proof`, `record/journal`, `run`, `stream`, `submission/intents`, `submission/merge`, `submission/registry`, `verdict/drift`, `verdict/gates`, `views/knowledge`, `views/trace` |
-| `internal/domain/zone/zone.go` | 73 | `zone` |
+| `internal/domain/journal/codec.go` | 88 | `record/journal` |
+| `internal/domain/journal/journal.go` | 449 | `execution/order`, `proof`, `record/journal`, `run`, `stream`, `submission/intents`, `submission/merge`, `submission/registry`, `verdict/drift`, `verdict/gates`, `views/knowledge`, `views/trace` |
+| `internal/domain/zone/zone.go` | 75 | `zone`, `views/knowledge`, `views/trace` |
 | `internal/infrastructure/fsys/flock_other.go` | 11 | `call` |
-| `internal/infrastructure/fsys/flock_unix.go` | 26 | `call` |
+| `internal/infrastructure/fsys/flock_unix.go` | 35 | `call` |
 | `internal/infrastructure/fsys/fsys.go` | 89 | `call`, `zone` |
 | `internal/infrastructure/process/process.go` | 101 | `execution/commands` |
 | `internal/infrastructure/process/process_other.go` | 19 | `execution/commands` |
 | `internal/infrastructure/store/cas/cas.go` | 98 | `record/objects` |
 | `internal/infrastructure/store/epochs.go` | 70 | `record/journal` |
-| `internal/infrastructure/store/stream.go` | 212 | `record/journal`, `verify` |
-| `internal/ports/ports.go` | 81 | `call`, `execution/commands`, `zone` |
+| `internal/infrastructure/store/stream.go` | 223 | `record/journal`, `verify` |
+| `internal/ports/ports.go` | 89 | `call`, `execution/commands`, `zone` |
 | `internal/ports/unwired.go` | 36 | `call` |
 
-For the two files that many capabilities share, the design page of
-each capability names the functions it took from the file.
+For the files that many capabilities share, the design page of each
+capability names the functions it took from the file.
 
 ## How this tree was made
 

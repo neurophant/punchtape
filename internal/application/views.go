@@ -3,22 +3,21 @@ package application
 // The zone's views: state.md (the standing, the scopes-moved mark,
 // the drift history and the next step, one page), report.md (the
 // last run's facts, or the
-// submission's refusals), knowledge.md (the notes and the lessons)
-// and the spec tree (one small file per behavior). Views are
+// submission's refusals) and the spec tree (one small file per
+// behavior). Views are
 // generated images of the journal — rewritten whole when their
 // content changes, never touched when it does not; every view's
-// header carries the number of the last fact-changing run.
+// header carries the number of the last fact-changing run. The two
+// windowed pages, trace.md and knowledge.md, stand in windows.go.
 
 import (
 	"bytes"
 	"fmt"
 	"os"
 	"path/filepath"
-	"slices"
 	"sort"
 	"strconv"
 	"strings"
-	"unicode/utf8"
 
 	"github.com/neurophant/punchtape/internal/domain/doc"
 	"github.com/neurophant/punchtape/internal/domain/fprint"
@@ -138,8 +137,9 @@ func driftSince(v *journal.Verdict, claims map[string]claimsFacts, envHash strin
 
 // writeState — state.md: the standing, the queue, the verdict's own
 // standing or drift, the drift history, the deferred orders, the
-// behaviors' proofs, the tree's open and excluded lines, the
-// knowledge counters and the one next instruction, one page. The
+// behaviors' proofs, the tree's open and excluded lines, the two
+// windowed pages by their bytes and the one next instruction, one
+// page. The
 // verdict line and the history are two different truths and never
 // share a word: the line says the tree grew from what the verdict
 // certified, the history says a red row ever stood under it.
@@ -267,7 +267,14 @@ func (m *machine) writeState(corpus doc.Document, claims map[string]claimsFacts,
 				m.tree.lastFacts.inside, m.tree.lastFacts.inside+m.tree.lastFacts.outside)
 		}
 	}
-	fmt.Fprintf(&b, "\nknowledge: %d notes, %d lessons\n", len(m.standing.Notes), len(m.standing.Lessons))
+	// The two windowed pages by their bytes — the files' own, as the
+	// disk carries them — and their ledgers'; the window's counts are
+	// the render's.
+	fmt.Fprintf(&b, "\nknowledge: %d notes, %d lessons — page %d bytes (newest %d notes, %d lessons), ledger %s %d bytes\n",
+		len(m.standing.Notes), len(m.standing.Lessons), m.fileSize(zone.KnowledgeFile), m.notesShown, m.lessonsShown,
+		zone.KnowledgeAllFile, m.fileSize(zone.KnowledgeAllFile))
+	fmt.Fprintf(&b, "trace: %d lines — page %d bytes (newest %d lines), ledger %s %d bytes\n",
+		len(m.universe), m.fileSize(zone.TraceFile), m.traceShown, zone.TraceAllFile, m.fileSize(zone.TraceAllFile))
 	fmt.Fprintf(&b, "\nnext: %s\n", instruction)
 	if covErr == nil {
 		if err := m.writeHoles(cov); err != nil {
@@ -352,85 +359,6 @@ func (m *machine) writeExclusionsProposal(corpus doc.Document) error {
 		}
 	}
 	return m.writeIfChanged(file, b.Bytes())
-}
-
-// writeTrace — the meaning's own showcase: the stream's every line
-// with its text, its declared outcome and the retelling beside each
-// other, then the carrier, the requirements, the behaviors with
-// their claims and the proof rows with their standings. Nothing is
-// judged here; everything is placed for the eye.
-func (m *machine) writeTrace(corpus doc.Document) error {
-	var b bytes.Buffer
-	fmt.Fprintf(&b, "# punchtape trace — run %d\n\n", m.standing.RunNumber)
-	reqSpan := map[int][]string{}
-	for _, id := range m.standing.Registry.Order {
-		if nums, err := doc.ParseRanges(m.standing.Registry.Requirements[id].Lines); err == nil {
-			for _, n := range nums {
-				reqSpan[n] = append(reqSpan[n], id)
-			}
-		}
-	}
-	behaviorsOf := func(reqID string) []doc.Behavior {
-		var out []doc.Behavior
-		for _, beh := range corpus.Behaviors {
-			for _, cover := range beh.Covers {
-				if cover == reqID {
-					out = append(out, beh)
-					break
-				}
-			}
-		}
-		return out
-	}
-	for n := 1; n <= len(m.universe); n++ {
-		fmt.Fprintf(&b, "D%d «%s»\n", n, m.universe[n-1])
-		lo, ok := m.standing.LineOutcomes[n]
-		if !ok {
-			fmt.Fprintf(&b, "├─ no intent — unresolved (no outcome)\n")
-			continue
-		}
-		fmt.Fprintf(&b, "├─ intent: %s — «%s»\n", lo.Outcome, lo.Prose)
-		switch lo.Outcome {
-		case doc.OutcomeWork, doc.OutcomeDescribe:
-			if len(reqSpan[n]) == 0 {
-				fmt.Fprintf(&b, "│  └─ (%s pending)\n", lo.Outcome)
-				continue
-			}
-			for _, id := range reqSpan[n] {
-				fmt.Fprintf(&b, "│  └─ %s (span %s)\n", id, strings.Join(m.standing.Registry.Requirements[id].Lines, ", "))
-				for _, beh := range behaviorsOf(id) {
-					fmt.Fprintf(&b, "│     └─ %s (covers %s)\n", beh.ID, id)
-					spelled := strings.Join(beh.Claims, ", ")
-					fmt.Fprintf(&b, "│        claims: %s\n", spelled)
-					for i, row := range beh.Rows {
-						if !doc.Pinned(row.Expect) {
-							continue
-						}
-						fmt.Fprintf(&b, "│        row %d PROOF: %s → %s\n", i, commandOf(row.Run), m.rowStatus(beh.ID, i, beh))
-					}
-				}
-			}
-		case doc.OutcomeMark:
-			fmt.Fprintf(&b, "│  └─ marker (reason: %s)\n", m.markerReasonOf(n))
-		case doc.OutcomeAnswer:
-			// The answer's text stood at the declaration and rides the
-			// line forever — it cannot be absent.
-			fmt.Fprintf(&b, "│  └─ answer: %s\n", m.standing.Answers[n])
-		case doc.OutcomeExecute:
-			if e := m.standing.LastExecution; e != nil && slices.Contains(e.Lines, doc.DemandID(n)) {
-				fmt.Fprintf(&b, "│  └─ execution (last): exit %d — %s\n", e.Exit, fprint.ShortDigest(e.StdoutDigest))
-				continue
-			}
-			fmt.Fprintf(&b, "│  └─ (execute pending)\n")
-		case doc.OutcomeAsk:
-			if order, state := m.orderOn(n); state != "" {
-				fmt.Fprintf(&b, "│  └─ order (%s): %s\n", state, order.Question)
-				continue
-			}
-			fmt.Fprintf(&b, "│  └─ (ask pending)\n")
-		}
-	}
-	return m.writeIfChanged(filepath.Join(m.zoneDir, zone.TraceFile), b.Bytes())
 }
 
 // markerReasonOf — the standing marker that claims the line, its
@@ -614,49 +542,6 @@ func (m *machine) reportRefusals(refusals []doc.Refusal) error {
 	return m.writeIfChanged(filepath.Join(m.zoneDir, zone.ReportFile), b.Bytes())
 }
 
-// writeKnowledge — knowledge.md: each note exactly once — its kind,
-// its references and its whole text on one line — then the index
-// that maps every reference to its notes by number, then the lessons
-// grouped by reason. References are the note's own gated data — the
-// index is arithmetic over them, never a matching of words.
-func (m *machine) writeKnowledge() error {
-	var b bytes.Buffer
-	fmt.Fprintf(&b, "# punchtape knowledge — run %d\n\n", m.standing.RunNumber)
-	notes := m.standing.Notes
-	if len(notes) == 0 && len(m.standing.Lessons) == 0 {
-		fmt.Fprintf(&b, "no notes yet\n")
-		return m.writeIfChanged(filepath.Join(m.zoneDir, zone.KnowledgeFile), b.Bytes())
-	}
-	for i, note := range notes {
-		num := fmt.Sprintf("n%d", i+1)
-		if len(note.Refs) == 0 {
-			fmt.Fprintf(&b, "- [%s] (%s) %s\n", num, note.Kind, note.Text)
-			continue
-		}
-		refs := append([]string(nil), note.Refs...)
-		sort.Strings(refs)
-		fmt.Fprintf(&b, "- [%s] (%s; refs: %s) %s\n", num, note.Kind, strings.Join(refs, ", "), note.Text)
-	}
-	byReason := map[string][]journal.Lesson{}
-	var reasons []string
-	for _, l := range m.standing.Lessons {
-		if _, seen := byReason[l.Reason]; !seen {
-			reasons = append(reasons, l.Reason)
-		}
-		byReason[l.Reason] = append(byReason[l.Reason], l)
-	}
-	sort.Strings(reasons)
-	for _, reason := range reasons {
-		gap(&b)
-		fmt.Fprintf(&b, "## lesson: %s\n", reason)
-		for _, l := range byReason[reason] {
-			fmt.Fprintf(&b, "- %s: runs %d→%d\n  before:\n%s\n  after:\n%s\n",
-				l.Key, l.RedRun, l.GreenRun, indented(l.RedRow), indented(l.GreenRow))
-		}
-	}
-	return m.writeIfChanged(filepath.Join(m.zoneDir, zone.KnowledgeFile), b.Bytes())
-}
-
 // writeSpec — the spec tree: the index and one small file per
 // behavior; the pages of retired behaviors are removed — the tree is
 // an image of the standing corpus, nothing else. A page carries its
@@ -818,49 +703,6 @@ func gap(b *bytes.Buffer) {
 	b.WriteByte('\n')
 }
 
-// indented — a row's bytes as the lesson's story: every line of the
-// row on its own line under the lesson, whole lines while they fit
-// the lesson's bound of a hundred bytes. The first line past the
-// bound is shown cut only when more than half of it fits; otherwise
-// the row ends with the ellipsis on its last whole line — a line is
-// never shown as a fragment mostly hidden. The cut falls on a
-// letter's edge.
-func indented(rowBytes string) string {
-	const bound = 100
-	lines := strings.Split(strings.TrimSuffix(rowBytes, "\n"), "\n")
-	var shown []string
-	used, cut := 0, false
-	for i, line := range lines {
-		ahead := 0
-		if i > 0 {
-			ahead = 1 // the newline before the line
-		}
-		if len(line)+ahead <= bound-used {
-			shown = append(shown, line)
-			used += len(line) + ahead
-			continue
-		}
-		room := bound - used - ahead
-		if i > 0 && room*2 <= len(line) {
-			cut = true
-			break
-		}
-		for !utf8.ValidString(line[:room]) {
-			room--
-		}
-		shown = append(shown, line[:room])
-		cut = true
-		break
-	}
-	for i, line := range shown {
-		shown[i] = "    " + line
-	}
-	if cut {
-		shown[len(shown)-1] += "…"
-	}
-	return strings.Join(shown, "\n")
-}
-
 // writeIfChanged — the view's whole content, only when it differs.
 // A write that cannot land is a loud failure: the view is the
 // machine's face, a stale face is a lie.
@@ -869,4 +711,15 @@ func (m *machine) writeIfChanged(path string, data []byte) error {
 		return nil
 	}
 	return ports.FSBind.WriteAtomic(path, data)
+}
+
+// fileSize — a zone file's size in bytes as the disk carries it; a
+// file that does not stand reads zero — the truth of the disk, with
+// no special case.
+func (m *machine) fileSize(name string) int64 {
+	info, err := ports.FSBind.Stat(filepath.Join(m.zoneDir, name))
+	if err != nil {
+		return 0
+	}
+	return info.Size()
 }

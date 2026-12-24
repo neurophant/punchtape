@@ -1,4 +1,4 @@
-# punchtape trace — run 3
+# punchtape trace
 
 D1 «The version line prints and holds;»
 ├─ intent: work — «the version line prints and holds»

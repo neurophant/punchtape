@@ -76,4 +76,4 @@ side is specified in `verdict/gates`.
 | `internal/application/machine.go` — `treeLockArmed` | the lock's condition |
 | `internal/application/machine.go` — `run` | the two measurements and the `tree-lock` record |
 | `internal/domain/journal/journal.go` — `TreeLock` | the record's payload |
-| `internal/application/views.go` — `writeTrace` | the outcome and the retelling on the trace page |
+| `internal/application/windows.go` — `traceBlock` | the outcome and the retelling on the trace page |

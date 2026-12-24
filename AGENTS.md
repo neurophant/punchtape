@@ -35,7 +35,7 @@ Mandatory rules for this repository. No exceptions.
 
 - THE PROOF LAW: a guarantee is a measured fact — pinned bytes, claimed units, ranges, re-measured on drift. An event is never a proof: a green exit code or a substring match proves nothing about coverage. Every gate the machine ships answers in bytes or set arithmetic; a gate that cannot name its facts is a defect and is removed. Event-style proof stands only where it is the strongest proof the fact admits — a command's own exit code, a file's own bytes.
 - THE WORDS LAW: every human utterance that steers the work is a requirement, in force the moment it enters the work. Birth creates an instance and nothing else — no moment, birth included, finalizes scope; the wish is never a closed universe, and a wish line and a requirement are one and the same kind of thing.
-- TOTAL BAN on quotes: what the human says to steer the work is never reproduced as it was said — not in a file, a comment, a document, a plan, a handoff, a record, a memory or a reply — and no profanity enters the repository by any path. A requirement is carried by the agent's own words.
+- TOTAL BAN on quotes: what the human says to steer the work is never reproduced as it was said — not in a file, a comment, a document, a plan, a handoff, a record, a memory or a reply — and no profanity enters the repository by any path. A requirement is carried by the agent's own words. The one place outside the ban is the machine's zone: its stream `.punchtape/demands.md` receives the human's words verbatim — the machine's own contract orders it, the zone is gitignored and outside the repository, and nothing of it is carried anywhere else.
 - THE CLAIMS LAW: coverage of work products is claimed in units the inventory carries (identity and range) — never in path globs; globs may trigger re-runs, never prove coverage. Coverage between specs and work products is mutual, checked as set equality in both directions: a claim naming a unit the inventory does not carry is a refusal; a unit no behavior claims blocks the verdict unless a loud marker excludes it with a reason.
 - THE CANDOR LAW: anything skipped — an exclusion, a deferment, an unanswered order, a replaced behavior — exists as a named, cited, journaled record; a quiet hole is a bug. A field that carries an obligation is mandatory: its absence is a refusal, not a hope. Free text is welcome and must GROW — as structured, referenced, pinned prose — but never serves as the only carrier of an obligation the machine guarantees.
 - THE MANDATE LAW: a change to standing behavior carries its mandate in the same act — the demand lines it serves and the decision record (work class, the approval the class demands — stated as a fact, never as a quote). Work done between machine records is drift: named loudly, never standing under a verdict; a verdict never claims to stand over a tree that moved.
@@ -73,7 +73,7 @@ Mandatory rules for this repository. No exceptions.
 
 ## Language
 
-- All repository content is in English. The sole exceptions: machine-facing multilingual support (English, Russian, Chinese) and the user documentation's Russian and Chinese mirrors — the English text is the base and the ruler, every mirror passes the structural parity gate, and the machine's own contract mirrors are the binding terminology.
+- All repository content is in English. The exceptions are three: machine-facing multilingual support (English, Russian, Chinese); the user documentation's Russian and Chinese mirrors — the English text is the base and the ruler, every mirror passes the structural parity gate, and the machine's own contract mirrors are the binding terminology; and the machine's zone (`.punchtape/`, gitignored — local working state outside the repository), which is outside this law whole — its stream carries the human's words verbatim, in the human's language, as the machine's own contract orders.
 
 ## Scope of work
 
@@ -81,9 +81,9 @@ Mandatory rules for this repository. No exceptions.
 - No self-checks or self-tests of any kind — in particular none that fake passing functionality.
 - No imitation of work: no toy quality gates, no endless runs of pointless test suites, no other busywork.
 
-## Session limits
+## Handoffs
 
-- If the working session's context window reaches 500k tokens, that is a red line: stop work immediately, write a handoff for continuation in a new session (`handoffs/`), and print a ready copy-paste continuation prompt as a code block. The printed prompt's first order is: read AGENTS.md in full before anything else; the handoff itself opens with the absorption line the Session entry section demands.
+- A handoff is written only on the author's explicit order. No context size, no session length and no other boundary forces one, and no work stops to make one. An ordered handoff opens with the absorption line the Session entry section demands, and the continuation prompt printed beside it starts with the order to read this file in full before anything else.
 
 ## Questions and uncertainty
 

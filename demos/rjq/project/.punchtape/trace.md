@@ -1,4 +1,4 @@
-# punchtape trace — run 4
+# punchtape trace
 
 D1 «rjq speaks from a command line: rjq-cli <redis-url> <queue> <uuid> asks the queue for a job's status;»
 ├─ intent: work — «the CLI reaches the queue through status»

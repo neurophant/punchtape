@@ -8,7 +8,9 @@ other half of punchtape's life — not a new project, but
 exists, pinned to lines that are already standing, all green on
 the first run, the one hole that cannot be pinned yet marked
 loudly. Every terminal line below is real output of
-[`replay.sh`](replay.sh).
+[`replay.sh`](replay.sh); while it works, the machine says each
+command on the error stream as it starts and as it ends, and the
+terminal keeps its one line.
 
 ## The task, in the human's words
 
@@ -83,9 +85,10 @@ queue: empty
 last no-new-demands: run 2
 corpus: v2, 2 behaviors
 submissions: 2 accepted, 0 refused, 1 completed
-machine at birth: 0.6.1
-verdict: #1 on v2, run 3, signature cd00c6fb84cc — standing
-
+machine at birth: 0.7.0
+verdict: #1 on v2, run 3, signature 716b24aa66b6 — standing
+verdict history:
+- run 3: verdict #1 on v2 recorded — 716b24aa66b6
 - cli/version: 1 rows — 1 green (claims 1 files / 37 lines; digest 281bab05363d)
 - cli/usage: 1 rows — 1 green (claims 1 files / 18 lines; digest 2fb63c70f69f)
 excluded lines: 1 ranges (32 % of tree)
@@ -93,14 +96,14 @@ outside the universe: 6 files
 universe: 1 of 7 files
 ```
 
-Read the last two lines twice: a third of the counted file is
+Read the last three lines twice: a third of the counted file is
 excluded — loudly, with a reason — and six files of the standing
 repo wait outside the universe for the documents that will claim
 them. Nothing is silently green.
 
 ## Replay it yourself
 
-Needs `punchtape` on PATH (0.6.1) and `go` (1.24+). Zero
+Needs `punchtape` on PATH (0.7.0) and `go` (1.24+). Zero
 dependencies: the build runs fully offline, no network ever.
 
 ```bash

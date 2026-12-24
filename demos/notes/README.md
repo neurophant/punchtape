@@ -6,7 +6,9 @@ are pinned to lines of code, the machine runs them, records the
 reds, watches the fix go green, and closes the task with a signed
 verdict. Every terminal line quoted below is real output of
 [`replay.sh`](replay.sh) — one command replays the whole session
-from scratch on your machine.
+from scratch on your machine. While it works, the machine says each
+command on the error stream as it starts and as it ends; the
+terminal keeps its one line.
 
 ## The task, in the human's words
 
@@ -91,13 +93,15 @@ queue: empty
 last no-new-demands: run 3
 corpus: v2, 4 behaviors
 submissions: 2 accepted, 0 refused, 1 completed
-machine at birth: 0.6.1
-verdict: #1 on v2, run 3, signature a5faaa6aabe3 — standing
-
+machine at birth: 0.7.0
+verdict: #1 on v2, run 3, signature af16e90132d4 — standing
+verdict history:
+- run 3: verdict #1 on v2 recorded — af16e90132d4
 - notes/add: 1 rows — 1 green (claims 1 files / 19 lines; digest e89f52e44429)
 - notes/list: 1 rows — 1 green (claims 1 files / 2 lines; digest 46832763864d)
 - notes/show: 2 rows — 2 green (claims 1 files / 8 lines; digest 128de6075a9a)
 - notes/persist: 1 rows — 1 green (claims 1 files / 3 lines; digest db3428fe8d95)
+excluded lines: 1 ranges (3 % of tree)
 ```
 
 The fix was in the code and the rows stood as written, so
@@ -106,7 +110,7 @@ row that itself changed.
 
 ## Replay it yourself
 
-Needs `punchtape` on PATH (0.6.1) and `node`:
+Needs `punchtape` on PATH (0.7.0) and `node`:
 
 ```bash
 ./replay.sh

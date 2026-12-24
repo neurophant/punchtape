@@ -34,7 +34,7 @@ Examples:
   tapsum version
   tapsum watch server.log
 
-proof: green (cc5776d7c0d2)
+proof: green (058708c59710)
 
 ## Verify
 

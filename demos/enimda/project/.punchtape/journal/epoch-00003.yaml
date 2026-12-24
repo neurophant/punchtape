@@ -14,8 +14,8 @@ submission:
       prose: the CLI prints the four borders of an image
   added:
     - id: cli/borders
-      addr: eb0a92b0eb3e5e6627e025f523f4ee90b1b5641f459574e05040f38d9dade239
-  doc-addr: cb3d64c521b2e6e91fc61276d719884122431e877613406cc61ce028df1880d8
+      addr: d49a2ccd2108d0108db5700502079ef0d0dedcf1d6502bfca403e253fc60f0b5
+  doc-addr: 9158f4b0b87d9e7a80573d6bb7d3017b9c2b9e7e0f6a0aa6b4044027573b990a
 ---
 kind: demand-append
 demand-append:
@@ -27,21 +27,21 @@ run:
   "n": 2
   rows:
     - key: cli/borders/0
-      row: a397ca0bb5c56d65ec3df99dd0c3af6d41ef20589763b7e94c80bd5bfc90e553
+      row: e65e16d20e2313a006621e5b2a8222b63788fe4b4b880f2d05608fc35f2c56c3
       status: green
       exit: 0
-      proof: d6dee6ed3c928bd42e1a0ca27cef8f41442582b21a70deb65cf0b8377ff9e02e
+      proof: 289b15cd2d9c008943a05a229760f7128bd5c98228aafdcc27dafa0f81651d86
     - key: cli/borders/1
-      row: d5bcdf75ca9f4170b63486942609535991862d5fa632394db1da89fc206f5240
+      row: a8b4c8a2362c512c0bf5ba1efce11c5d721ba7a2ded2da67441afe43739ef49d
       status: green
       exit: 0
-      proof: 9c99f02e51493e48901f508c90b88e83dc9950c1c06bf981338509de92336a43
+      proof: 0cdf6af73e7f8e53982dfa0cc16d2ef8d3e48f068fe33a174cd20a6e890c129f
 ---
 kind: verdict
 verdict:
   "n": 2
   corpus-version: 2
-  signature: cd8ee341ab01136ea660d6e01a20aa681657aa36555de048b9d71fd224ba1de3
+  signature: bc342643bc6be4347ba8b60521a761d0c6f5d7d66034250b28011e68e6abce96
   registry-digest: f1bb80afd5c46fb0982f754ac2166967d7b4ffb63d5f15f6e29da3e38dee5e0c
   scopes:
     - id: cli/borders

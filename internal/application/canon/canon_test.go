@@ -22,8 +22,8 @@ import (
 var zoneFiles = []string{
 	"contract.md", "template.yaml",
 	"demands.md", "inbox.yaml", "universe", "corpus.yaml", "state.md",
-	"report.md", "knowledge.md", "spec/", "journal/", "holes.md",
-	"trace.md", "exclusions-proposal.yaml",
+	"report.md", "knowledge.md", "knowledge-all.md", "spec/", "journal/", "holes.md",
+	"trace.md", "trace-all.md", "exclusions-proposal.yaml",
 }
 
 func TestSourceParsesStrictly(t *testing.T) {
@@ -110,6 +110,7 @@ func TestLawMapParity(t *testing.T) {
 		{Rule: "the work narrative and every behavior's prose are non-empty", Law: "law:candor"},
 		{Rule: "the build command is non-empty when present", Law: "law:document"},
 		{Rule: "open orders ride standing demand lines with a real state", Law: "law:candor"},
+		{Rule: "an order's birth size is the machine's own fact — a new order that spells it is refused", Law: "law:candor"},
 		{Rule: "an awaiting order closes only over a later human line, cited by a decision note", Law: "law:candor"},
 		{Rule: "remove keys of the five spellings name standing things", Law: "law:document"},
 		{Rule: "a marker carries its reason", Law: "law:document"},
@@ -219,8 +220,10 @@ func TestMirrorsCarryTheRegistry(t *testing.T) {
 // are counted by their lines.
 func TestTeachingLimits(t *testing.T) {
 	s := Load()
-	if size := len(s.Contract); size > 5822 {
-		t.Fatalf("the contract carries %d bytes, the limit is 5822", size)
+	// The contract's limit is its measured size: the canon grows only
+	// by a re-measurement here, never past it.
+	if size := len(s.Contract); size > 5951 {
+		t.Fatalf("the contract carries %d bytes, the limit is 5951", size)
 	}
 	for _, face := range []struct {
 		name  string

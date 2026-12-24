@@ -67,7 +67,9 @@ open; during a run, the live accept and the live verdict move the
 same standing by the same arithmetic, so a standing and its replay
 can never diverge. The fold reads the object store for every behavior
 a submission added — a missing object is an error, because the
-journal names what must exist.
+journal names what must exist. An order's birth size is read off its
+own submission record, the fact the stamp wrote at the acceptance —
+never recomputed from the stream's size around it.
 
 ### What a failure is named
 
@@ -78,18 +80,22 @@ when an epoch file is created, `journal write: ` when a record is
 appended, `journal quarantine: ` and `journal repair write: ` when a
 torn tail is healed, and `journal fold: ` when the records are
 replayed. A record that does not parse is named by its place inside
-`journal: `.
+`journal: `; a record cut mid-line is the codec's own named answer,
+so the call tells a birth cut mid-write from damage by hand. A
+behavior's object that does not decode is named by the
+behavior, the object's address and the decode's own words — a zone
+that cannot fold is repaired by the address.
 
 ## Implementation map
 
 | Unit | Role |
 |---|---|
 | `internal/domain/journal/journal.go` — `Record`, the ten kind constants and payloads | the record's shape |
-| `internal/domain/journal/codec.go` — `MarshalRecord`, `DecodeRecord`, `shaped` | the codec's three checks |
+| `internal/domain/journal/codec.go` — `ErrCut`, `MarshalRecord`, `DecodeRecord`, `shaped` | the codec's three checks, the cut named apart |
 | `internal/domain/journal/journal.go` — `Standing`, `freshStanding` | the present the fold builds |
 | `internal/domain/journal/journal.go` — `Fold`, `NormalizeOrder` | the replay |
 | `internal/infrastructure/store/epochs.go` — `EpochFileName`, `ListEpochs`, `NextEpochPath`, `EpochNamePattern` | the numbered files |
-| `internal/infrastructure/store/stream.go` — `Stream`, `OpenStream`, `Records`, `FirstRecord` | the stream over the epochs |
+| `internal/infrastructure/store/stream.go` — `Stream`, `OpenStream`, `Records`, `FirstRecord`, `Empty`, `OneEpoch` | the stream over the epochs, and whether one file stands |
 | `internal/infrastructure/store/stream.go` — `Append`, `Rotate`, `lastIsEmpty` | the append and the rotation |
 | `internal/infrastructure/store/stream.go` — `loadFile`, `quarantine` | the torn tail |
 | `internal/infrastructure/store/stream.go` — `splitRecords`, `indexSeparator`, `joinChunks` | the separators |

@@ -146,7 +146,7 @@ brew install neurophant/tap/punchtape
 [发布页](https://github.com/neurophant/punchtape/releases/latest)：
 
 ```bash
-sudo dpkg -i punchtape_0.6.1_amd64.deb
+sudo dpkg -i punchtape_0.7.0_amd64.deb
 ```
 
 **任何 unix、什么都没装**。在终端里运行一条命令：
@@ -242,10 +242,10 @@ spec 页面同时就是项目的文档，而且始终是最新的。没有哪一
 
 | 案例 | 技术栈 | 发生了什么 | 裁决 |
 |---|---|---|---|
-| [notes](demos/notes/) | Node.js | 从零开始的新项目：坏掉的构建被当场抓住、修好、每个文件都有交代、完成封存 | #1 · a5faaa6aabe3 |
-| [tapsum](demos/tapsum/) | Go | 现存仓库纳入机器：7 个文件中 claim 了 1 个，其余被公开豁免 | #1 · cd00c6fb84cc |
-| [enimda](demos/enimda/) | Python | 已完成工作上的新功能：库未动、加了一个 CLI、第二个完成封存 | #2 · cd8ee341ab01 |
-| [rjq](demos/rjq/) | Rust | 一个 bug 被抓住并修好：无声的失败被钉死、永世看守 | #1 · 6045010d2a45 |
+| [notes](demos/notes/) | Node.js | 从零开始的新项目：坏掉的构建被当场抓住、修好、每个文件都有交代、完成封存 | #1 · af16e90132d4 |
+| [tapsum](demos/tapsum/) | Go | 现存仓库纳入机器：7 个文件中 claim 了 1 个，其余被公开豁免 | #1 · 716b24aa66b6 |
+| [enimda](demos/enimda/) | Python | 已完成工作上的新功能：库未动、加了一个 CLI、第二个完成封存 | #2 · bc342643bc6b |
+| [rjq](demos/rjq/) | Rust | 一个 bug 被抓住并修好：无声的失败被钉死、永世看守 | #1 · 2701cd55c0f8 |
 
 ## 你得到什么
 

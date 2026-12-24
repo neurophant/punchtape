@@ -58,7 +58,8 @@ survives a restart.
 ```
 
 What happens, step by step (terminal lines below are real output
-of this version):
+of this version; while it works, the machine says each command on
+the error stream as it starts and as it ends):
 
 1. Your assistant runs `punchtape` in the folder. The folder is
    empty, so the machine prints its contract — one page with the
@@ -183,7 +184,8 @@ everything is inside, byte-identical.
 
 Commit the film whole: `demands.md`, `journal/` (epoch files and
 objects), `corpus.yaml`, `state.md`, `report.md`, `spec/`,
-`holes.md`, `trace.md`, `knowledge.md`, `contract.md`,
+`holes.md`, `trace.md`, `trace-all.md`, `knowledge.md`,
+`knowledge-all.md`, `contract.md`,
 `template.yaml`, `reference.md`, and the machine's marked block in
 the root `AGENTS.md`. This is the recorded past of the task — in
 version control it survives everything, and a clone instantly
@@ -240,8 +242,9 @@ punchtape: verify — proven — 1 rows run green — 0 of 1 words marked not-a-
 
 Read the last line twice: it counts the words the agent marked
 not-a-requirement and the share of the tree it excluded. The reason
-for a marked word sits in `trace.md`, for a file excluded whole in
-`state.md`, for excluded lines in `corpus.yaml`; `holes.md` lists
+for a marked word sits in `trace.md` or, for a line behind its window,
+in `trace-all.md`; for a file excluded whole in `state.md`, for
+excluded lines in `corpus.yaml`; `holes.md` lists
 only what is still uncovered. Each row's command sits on its spec
 page beside the lines it claims.
 
@@ -349,7 +352,7 @@ back. With the zone in git, that restore is one checkout:
 and the machine says the whole recipe itself:
 
 ```
-punchtape: zone born by machine 9.9.9 — this machine is 0.6.1; archive it (cp -r .punchtape .punchtape-archive) and start fresh
+punchtape: zone born by machine 9.9.9 — this machine is 0.7.0; archive it (cp -r .punchtape .punchtape-archive) and start fresh
 ```
 
 **A junk or half-dead zone sits in the tree.** A `.punchtape`

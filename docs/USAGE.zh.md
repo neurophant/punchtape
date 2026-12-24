@@ -49,7 +49,7 @@ notes list 每行一条、从旧到新打印全部笔记；notes show <编号>
 ```
 
 接下来发生什么，一步一步（下面的终端行都是这一版本的真实
-输出）：
+输出；机器工作时，每条命令开始与结束都在错误流上说一行）：
 
 1. 你的助手在文件夹里运行 `punchtape`。文件夹是空的，于是
    机器打印自己的契约——整整一页机器的全部法则：做什么、写
@@ -159,7 +159,8 @@ claim 了被改文件的检查重新运行；仍然成立的检查不重跑、�
 
 把胶片整个提交：`demands.md`、`journal/`（epoch 文件与
 对象）、`corpus.yaml`、`state.md`、`report.md`、`spec/`、
-`holes.md`、`trace.md`、`knowledge.md`、`contract.md`、
+`holes.md`、`trace.md`、`trace-all.md`、`knowledge.md`、
+`knowledge-all.md`、`contract.md`、
 `template.yaml`、`reference.md`，以及机器在根 `AGENTS.md` 里
 的标记块。这是任务的记录在案的过去——放进版本控制，它熬得
 过一切，一个克隆立刻携带全部记录。
@@ -208,7 +209,8 @@ punchtape: verify — proven — 1 rows run green — 0 of 1 words marked not-a-
 ```
 
 把最后一行读两遍：它统计 agent 标记为非需求的词，以及它豁免的
-树的份额。标记的理由在 `trace.md` 里，整个文件被豁免的理由在
+树的份额。标记的理由在 `trace.md` 里，窗口之外的行在 `trace-all.md`
+里，整个文件被豁免的理由在
 `state.md` 里，被豁免的行的理由在 `corpus.yaml` 里；`holes.md`
 只列出仍未覆盖的部分。每条 row 的命令在它自己的 spec 页面上、
 紧挨着它申报的行。
@@ -313,7 +315,7 @@ checkout：
 自己说：
 
 ```
-punchtape: zone born by machine 9.9.9 — this machine is 0.6.1; archive it (cp -r .punchtape .punchtape-archive) and start fresh
+punchtape: zone born by machine 9.9.9 — this machine is 0.7.0; archive it (cp -r .punchtape .punchtape-archive) and start fresh
 ```
 
 **树里坐着一个垃圾或半死的区。**没有日志、也还没有言语的

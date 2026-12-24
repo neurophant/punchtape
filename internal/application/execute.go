@@ -8,7 +8,10 @@ package application
 
 import (
 	"fmt"
+	"strconv"
+	"strings"
 	"time"
+	"unicode"
 
 	"github.com/neurophant/punchtape/internal/ports"
 
@@ -57,4 +60,37 @@ func RunCommand(argv []string, root string, env []string, deadline time.Duration
 		Stderr:   outcome.Stderr,
 		TimedOut: outcome.TimedOut,
 	}
+}
+
+// spokenCommand — RunCommand under the progress stream: one line when
+// the command starts — what it is, its command, its deadline — and one
+// when it ends — its exit or the deadline that cut it, and the time it
+// took. The command is said on its one line whatever it carries. The
+// second answer is the time the command cost.
+func spokenCommand(what string, c doc.Cmd, root string, env []string, deadline time.Duration) (CommandResult, time.Duration) {
+	fmt.Fprintf(ports.ProgressBind, "punchtape: run %s — %s — at most %s\n", what, oneLine(commandOf(c)), deadline)
+	start := time.Now()
+	res := RunCommand(Argv(c), root, env, deadline)
+	took := time.Since(start)
+	end := "punchtape: end " + what + " — "
+	switch {
+	case res.Err != nil:
+		end += "it never ran — " + res.Err.Error()
+	case res.TimedOut:
+		end += "cut by its deadline"
+	default:
+		end += fmt.Sprintf("exit %d", res.Exit)
+	}
+	fmt.Fprintf(ports.ProgressBind, "%s — %s\n", end, took.Round(time.Millisecond))
+	return res, took
+}
+
+// oneLine — a command as the progress stream says it: as it stands
+// while it carries no control character, quoted with its escapes
+// otherwise — one event, one physical line, whatever the command holds.
+func oneLine(s string) string {
+	if strings.IndexFunc(s, unicode.IsControl) >= 0 {
+		return strconv.Quote(s)
+	}
+	return s
 }

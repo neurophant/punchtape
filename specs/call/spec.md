@@ -39,7 +39,7 @@ The machine SHALL print `punchtape <version>` and exit 0 for the version spellin
 
 #### Scenario: Version far from any zone
 - **WHEN** `punchtape --version` runs in a directory with no zone at or above it
-- **THEN** the terminal receives exactly `punchtape 0.6.1` and one newline
+- **THEN** the terminal receives exactly `punchtape 0.7.0` and one newline
 - **AND** the exit code is 0
 - **AND** nothing is created
 
@@ -77,7 +77,8 @@ The machine SHALL take an exclusive lock on the zone's lock file before it touch
 
 #### Scenario: A parallel caller waits its turn
 - **WHEN** a second launch finds the lock held by a running one
-- **THEN** the second waits until the lock is free
+- **THEN** the error stream receives `punchtape: another run holds the zone's lock — waiting for it to end`
+- **AND** the second waits until the lock is free
 - **AND** then proceeds over the state the first left behind
 
 #### Scenario: The lock outlives no holder
@@ -132,9 +133,14 @@ The machine SHALL birth the instance on the run that first finds a non-empty lin
 The machine SHALL let exactly one launch win the birth: the creation of the journal directory is the birth itself.
 
 #### Scenario: Two launches race
-- **WHEN** a launch finds the journal directory already created by another
+- **WHEN** a launch finds the journal directory already created by another and carrying its birth record
 - **THEN** it writes no second birth record
 - **AND** it continues as an ordinary pass over the living instance
+
+#### Scenario: The race left no record
+- **WHEN** a launch finds the journal directory already created and carrying no record
+- **THEN** it writes no birth record of its own
+- **AND** it refuses by name, as the requirement on a journal without a birth record says
 
 ### Requirement: A birth that cannot land fails loudly
 The machine SHALL answer a failed birth with one error line and exit 1, never a half-born instance.
@@ -178,10 +184,31 @@ The machine SHALL exit 0 when the machine worked — red rows are data, not an e
 - **WHEN** the zone is damaged, the journal cannot load, a machine-owned write cannot land, a pin or a universe line is malformed, the zone is foreign, or the launch carried arguments
 - **THEN** the exit code is 1
 
-### Requirement: An empty journal reads as no records
-The machine SHALL read a zone whose journal directory stands without any record as a born instance with an empty past: no birth is performed, and the run proceeds over an empty journal.
+### Requirement: A journal without a birth record is refused
+The machine SHALL refuse a journal that carries no birth record first, before any record folds, SHALL write nothing, and SHALL answer a journal of one epoch file that never landed its birth record — no record in the file, or the first one cut mid-line — with the recipe to birth the zone anew.
 
 #### Scenario: A hand-made journal directory
-- **WHEN** the journal directory exists but holds no record
-- **THEN** the machine runs an ordinary pass
-- **AND** the state page names an empty `machine at birth`
+- **WHEN** the journal directory exists but holds no epoch file
+- **THEN** the machine prints `punchtape: the journal directory <path> is empty — an instance is born by a record, never by a directory; remove the empty directory and run again`, the path spelled from the caller's directory
+- **AND** exits with code 1
+- **AND** leaves the directory as it found it and writes no page
+
+#### Scenario: One epoch file and no record
+- **WHEN** the journal holds one epoch file and the file carries no record
+- **THEN** the machine prints `punchtape: the journal carries one epoch file and no record — an instance is born by a record, never by a file; remove the journal directory <path> and run again to birth it anew`, the path spelled from the caller's directory
+- **AND** exits with code 1
+- **AND** leaves the directory as it found it and writes no page
+- **AND** the launch after the directory is removed births the zone
+
+#### Scenario: A birth record cut mid-write
+- **WHEN** the journal holds one epoch file and its first record does not end with a newline
+- **THEN** the machine prints `punchtape: the birth record is cut mid-write — the zone was not born and nothing stands in it; remove the journal directory <path> and run again to birth it anew`, the path spelled from the caller's directory
+- **AND** exits with code 1
+- **AND** leaves the file as it found it — no quarantine, no repair — and writes no page
+- **AND** the launch after the directory is removed births the zone
+
+#### Scenario: Records without a birth
+- **WHEN** the journal carries records and its first is not a birth record
+- **THEN** the machine prints `punchtape: the journal carries records but no birth record first — it was not born by a machine; archive it (cp -r .punchtape .punchtape-archive) and start fresh`
+- **AND** exits with code 1
+- **AND** writes nothing

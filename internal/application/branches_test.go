@@ -72,8 +72,8 @@ behaviors:
 `)
 	runIn(t, root)
 	report := zoneFile(t, root, zone.ReportFile)
-	if !strings.Contains(report, "timed out after 1s — the deadline defaults to 300 s; PUNCHTAPE_ROW_TIMEOUT names whole seconds") {
-		t.Fatalf("the pinned deadline must cut, name itself and teach the default and the pin's whole law, report:\n%s", report)
+	if !strings.Contains(report, "timed out after 1s — the deadline defaults to 300 s; PUNCHTAPE_ROW_TIMEOUT names whole seconds; a row's command ends by itself — what never ends is not a row") {
+		t.Fatalf("the pinned deadline must cut, name itself and teach the default, the pin's whole law and the row's own, report:\n%s", report)
 	}
 }
 

@@ -23,10 +23,11 @@ The call itself is a short sequence:
   the filesystem root is the first contact: the contract is printed
   from the embedded canon and the launch ends.
 - **Lock.** An exclusive advisory lock is taken on the zone's
-  `run.lock`, created when absent. The call blocks until it holds the
-  lock; the release is the close of the descriptor, so the kernel
-  frees it when a holder dies. The promise holds on local filesystems
-  only.
+  `run.lock`, created when absent. A non-blocking probe tells a held
+  lock; the call says so on the error stream and blocks until it
+  holds the lock; the release is the close of the descriptor, so the
+  kernel frees it when a holder dies. The promise holds on local
+  filesystems only.
 - **Journal or birth.** The journal directory is stat'ed next. When it
   is missing, the contract prints, the stream is read, and the launch
   counts its non-empty lines: none — the no-instance line and exit 0;
@@ -40,7 +41,10 @@ The call itself is a short sequence:
   atomically.
 - **Open.** The journal's first record alone is decoded: a birth that
   names another machine version is refused before any other record is
-  asked to parse. Then every record loads and folds into the
+  asked to parse, and a journal of one epoch file that never landed
+  its birth record — no record in the file, or the first one cut
+  mid-line — is refused with the recipe to remove the directory and
+  run again. Then every record loads and folds into the
   standing, the pins and the universe parse, and the lines the machine
   itself holds in `AGENTS.md` are measured.
 - **Run.** One pass of the machine (`run`).
@@ -64,16 +68,16 @@ which is why a birth run always ends with a full state page.
 | Unit | Role |
 |---|---|
 | `cmd/punchtape/main.go` — `main`, `launch` | the argument law, the exit code |
-| `cmd/punchtape/main.go` — `mounted`, `run`, `verify` | the mount of the production ports, the working directory |
+| `cmd/punchtape/main.go` — `mounted`, `run`, `verify` | the mount of the production ports and the progress stream, the working directory |
 | `internal/ports/unwired.go` | the bindings before the mount: every call panics — `ports: filesystem port not wired` or `ports: process port not wired` — so an unwired port is an assembly error, never a silent default |
 | `internal/ports/ports.go` — `FSBind`, `ExecBind` | the two active bindings the mount replaces |
 | `internal/application/machine.go` — `Run` | the call's sequence: zone, lock, journal or birth, open, run |
 | `internal/application/machine.go` — `lockZone` | the zone's lock and its release |
 | `internal/application/machine.go` — `findZone` | the nearest zone carrier upward |
 | `internal/application/machine.go` — `slotFrom`, `machine.slot` | a zone file's name as the caller sees it |
-| `internal/application/machine.go` — `openBorn`, `open` | the first record's version gate, the open of a born instance |
+| `internal/application/machine.go` — `openBorn`, `open` | the first record's version gate and its refusal of a journal without a birth record — the empty directory, and a journal of one file whose birth record never landed, answered with the recipe to birth anew — the open of a born instance |
 | `internal/application/birth.go` — `birth` | the atomic birth and its records |
 | `internal/application/version.go` — `Version` | the version the spellings print and the proofs carry |
-| `internal/infrastructure/fsys/flock_unix.go` — `Flock` | the lock on Linux and macOS |
+| `internal/infrastructure/fsys/flock_unix.go` — `Flock` | the lock on Linux and macOS, a held one named on the progress stream before the wait |
 | `internal/infrastructure/fsys/flock_other.go` — `Flock` | the lock's honest refusal where the platform carries none: `zone lock: no implementation on this host` |
 | `internal/infrastructure/fsys/fsys.go` — `Mkdir` | the one-directory creation whose "exists" answer elects the birth's winner |

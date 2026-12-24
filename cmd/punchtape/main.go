@@ -50,6 +50,7 @@ func launch(args []string, stdout io.Writer) int {
 func mounted(call func(cwd string, terminal io.Writer) int, stdout io.Writer) int {
 	ports.FSBind = fsys.OS{}
 	ports.ExecBind = process.OS{}
+	ports.ProgressBind = os.Stderr
 	cwd, err := os.Getwd()
 	if err != nil {
 		return 1

@@ -22,7 +22,7 @@ command: python3 -m enimda.cli tests/fixed/bordered.jpg
 exit: 0
 stdout: 7 7 7 7
 
-proof: green (d6dee6ed3c92)
+proof: green (289b15cd2d9c)
 
 ## row 1 — PROOF
 
@@ -30,7 +30,7 @@ command: python3 -m enimda.cli tests/fixed/clear.jpg
 exit: 0
 stdout: 0 0 0 0
 
-proof: green (9c99f02e5149)
+proof: green (0cdf6af73e7f)
 
 ## Verify
 

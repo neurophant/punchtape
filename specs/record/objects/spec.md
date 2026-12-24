@@ -49,7 +49,7 @@ The machine SHALL read only an address of exactly sixty-four lowercase hex digit
 - **THEN** the read fails with `cas: bad address "<text>": want 64 hex digits` or `cas: bad address "<text>": want lowercase hex`
 
 ### Requirement: The store holds three kinds of bytes
-The machine SHALL put into the store an accepted document's canonical bytes, each listed behavior's canonical bytes as it stands after the merge, and an execution's output beyond 4096 bytes.
+The machine SHALL put into the store an accepted document's canonical bytes, each listed behavior's canonical bytes as it stands after the merge, and an execution's output beyond 4096 bytes or outside UTF-8.
 
 #### Scenario: What never enters
 - **WHEN** a submission is refused

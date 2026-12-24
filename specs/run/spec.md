@@ -48,12 +48,16 @@ The machine SHALL count a run in the run number only when it changed facts — a
 - **THEN** the run number rises by one
 - **AND** the record carries the number, the build's fact when one ran, the executed rows' facts and the lessons
 
-### Requirement: Every page names the last fact-changing run
-The machine SHALL head every generated page of the zone with the number of the last run that changed facts.
+### Requirement: The dated pages name the last fact-changing run
+The machine SHALL head `report.md`, `state.md` and the spec index with the number of the last run that changed facts; the trace and the knowledge pages SHALL carry no run number — they change only when their content does.
 
 #### Scenario: One number everywhere
-- **WHEN** the report, the state, the trace, the knowledge page and the spec index render
+- **WHEN** the report, the state and the spec index render
 - **THEN** their headers all name the same run number
+
+#### Scenario: The windowed pages
+- **WHEN** the trace and the knowledge pages render
+- **THEN** their heads name the page alone, and a run that moved only its number leaves the files as they stand
 
 ### Requirement: A lesson is a fixed red, kept as data
 The machine SHALL journal, as a lesson, a row that turned from red to green in one run while its own bytes changed: the first broken fact of the red as its reason, the broken facts, the row's bytes before and after, and the two run numbers.
@@ -85,7 +89,7 @@ The machine SHALL answer a generated page or a machine-owned file it cannot writ
 - **THEN** the machine prints `punchtape: state view: <error>` and exits 1
 
 #### Scenario: The others
-- **WHEN** the report, the trace, the knowledge page, the exclusions proposal, the spec pages, the corpus image, the tree cache or a teaching page cannot be written
+- **WHEN** the report, the trace — its window or its ledger —, the knowledge page — the same —, the exclusions proposal, the spec pages, the corpus image, the tree cache or a teaching page cannot be written
 - **THEN** the machine names it the same way — `report view`, `trace view`, `knowledge view`, `proposal view`, `spec view`, `corpus view`, `tree cache`, `contract view`, `template view`, `reference view`
 
 ### Requirement: The finish restores the zone
@@ -96,7 +100,7 @@ The machine SHALL end every run with the same last steps: heal the corpus image,
 - **THEN** the file is rewritten to the canonical bytes
 
 ### Requirement: The terminal receives one line
-The machine SHALL end a run that worked with exactly one terminal line: `punchtape: run <N> — <instruction>`.
+The machine SHALL end a run that worked with exactly one terminal line on the standard output: `punchtape: run <N> — <instruction>`; what the machine says while it works goes to the error stream.
 
 #### Scenario: The pointer
 - **WHEN** a run ends

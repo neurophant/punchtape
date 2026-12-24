@@ -7,7 +7,10 @@ one every maintainer knows by heart: **a bug, a check that
 catches it, a fix, and the check standing guard ever after** —
 no live Redis anywhere. The pins ride the library's own
 connection errors: a refused port and an unparsable URL. Every
-terminal line below is real output of [`replay.sh`](replay.sh).
+terminal line below is real output of
+[`replay.sh`](replay.sh); while it works, the machine says each
+command on the error stream as it starts and as it ends, and the
+terminal keeps its one line.
 
 ## The task, in the human's words
 
@@ -69,12 +72,17 @@ From [`project/.punchtape/state.md`](project/.punchtape/state.md):
 ```text
 demands: 2/2 lines; requirements 2 standing, 2 covered; markers: 0
 queue: empty
+last no-new-demands: run 3
 corpus: v2, 1 behaviors
 submissions: 2 accepted, 0 refused, 1 completed
-machine at birth: 0.6.1
-verdict: #1 on v2, run 4, signature 6045010d2a45 — standing
+machine at birth: 0.7.0
+verdict: #1 on v2, run 4, signature 2701cd55c0f8 — standing
+verdict history:
+- run 4: verdict #1 on v2 recorded — 2701cd55c0f8
 - cli/status-err: 2 rows — 2 green (claims 1 files / 24 lines; digest 2af98c7a21cd)
 excluded lines: 1 ranges (92 % of tree)
+outside the universe: 399 files
+universe: 2 of 401 files
 ```
 
 The fix was in the code and the rows stood as written, so
@@ -85,7 +93,7 @@ that is the "forever" part.
 
 ## Replay it yourself
 
-Needs `punchtape` on PATH (0.6.1) and `cargo`. The crates download
+Needs `punchtape` on PATH (0.7.0) and `cargo`. The crates download
 from crates.io on the first build (network needed once). The pins
 carry nothing of one operating system: the unparsable URL is pinned
 byte for byte, the refused port by the words of its error line —

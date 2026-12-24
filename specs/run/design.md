@@ -16,7 +16,7 @@
 | 8 | the run record | a `run` record, when facts changed |
 | 9 | the verdict step | a `verdict` and a `completion` record, when the act earned them |
 | 10 | the report | `report.md`, when something moved |
-| 11 | the render | `state.md`, `trace.md`, the exclusions proposal, `knowledge.md`, the spec pages |
+| 11 | the render | `trace.md` and `trace-all.md`, `knowledge.md` and `knowledge-all.md`, `state.md`, the exclusions proposal, the spec pages |
 | 12 | the finish | `corpus.yaml`, the walk cache, the `AGENTS.md` block, the teaching pages, an empty scratch, the terminal line |
 
 Steps two to nine write to the journal; a journal write that fails is
@@ -47,7 +47,9 @@ red is named as the run before this one, the green as this run.
 Every page is composed in memory and compared with the file's bytes;
 only a difference is written, atomically. The instruction is computed
 once, after the execution, and handed both to the state page and to
-the terminal line.
+the terminal line. The two windowed pages and their ledgers land
+before the state page: the state names their bytes as the disk
+carries them after this run.
 
 The order of the finish is fixed: the corpus image, the walk cache
 (only when the run walked), the `AGENTS.md` block, the three teaching
@@ -63,5 +65,6 @@ pages, the removal of the scratch, the terminal line.
 | `internal/application/machine.go` — `finish`, `clearTmp`, `readFileOrEmpty` | the last steps |
 | `internal/application/machine.go` — `nextInstruction` | the one instruction |
 | `internal/application/views.go` — `writeIfChanged` | a page written whole, only on a difference |
+| `internal/application/windows.go` — `writeTrace`, `writeKnowledge` | the two windowed pages and their ledgers, written before the state page |
 | `internal/domain/journal/journal.go` — `Run`, `Lesson`, `RowFact` | the record and the lesson |
 | `internal/application/machine.go` — `corpusDoc` | the standing corpus as a document, for the image |

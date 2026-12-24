@@ -11,7 +11,7 @@ directory and the list, which keeps the layout single-sourced.
 |---|---|---|
 | `contract.md`, `template.yaml`, `reference.md` | teaching page | the machine, from the canon |
 | `demands.md`, `inbox.yaml`, `universe`, `env` | slot | the human or the agent |
-| `corpus.yaml`, `state.md`, `report.md`, `trace.md`, `knowledge.md`, `holes.md`, `exclusions-proposal.yaml`, `spec/` | image | the machine |
+| `corpus.yaml`, `state.md`, `report.md`, `trace.md`, `trace-all.md`, `knowledge.md`, `knowledge-all.md`, `holes.md`, `exclusions-proposal.yaml`, `spec/` | image | the machine |
 | `journal/`, `journal/objects/`, `cache/tree`, `tmp`, `run.lock` | service | the machine |
 
 ### Writing discipline

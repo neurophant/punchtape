@@ -22,7 +22,7 @@ command: python3 -c "import enimda; print(enimda.__version__)"
 exit: 0
 stdout: 3.0.0
 
-proof: green (02fa7ca1725b)
+proof: green (56572201297e)
 
 ## Verify
 

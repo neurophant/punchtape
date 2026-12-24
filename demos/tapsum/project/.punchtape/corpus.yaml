@@ -25,8 +25,7 @@ behaviors:
       - run: ./tapsum-demo version
         expect:
           rc: 0
-          out: |
-            tapsum version 1.1.0
+          out: "tapsum version 1.1.0\n"
   - id: cli/usage
     name: the usage page
     prose: help prints the whole usage page to stdout and exits zero

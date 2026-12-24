@@ -37,6 +37,9 @@ __pycache__/
 # handoff working documents (never enter commits)
 /handoffs/
 
+# working plans (never enter commits)
+/plans/
+
 # agent tool work areas (session-local)
 .kilo/
 .zcode/

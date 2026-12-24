@@ -519,7 +519,9 @@ Proof: the build-time gates — [ARCHITECTURE.md](ARCHITECTURE.md).
 **Long tasks rot the context — the state cannot survive them.**
 Context is the first thing to rot, true. The state lives outside
 every context: the standing, the corpus, the lessons and the next
-instruction are files, and the terminal line is one line. A
+instruction are files, and the terminal line is one line; the
+machine's progress — which command runs, for how long — goes to
+the error stream alone. A
 session or a model can be swapped mid-task — the next run reads
 the zone, not the chat. The demos show work continuing on a
 standing verdict across runs.
@@ -572,7 +574,8 @@ the machine writes them itself at the end of every run.
 
 - `trace.md` — each line of the human's words with the agent's
   retelling under it. A reworded line, a line marked not-a-requirement
-  with its reason, or a line without a check shows right there.
+  with its reason, or a line without a check shows right there. The
+  newest lines stand here, the whole stream in `trace-all.md`.
 - `state.md` — the verdict line. No line, no recorded finish, whatever
   the agent says. Red checks, the files crossed out whole with their
   reasons, the excluded share of the tree.

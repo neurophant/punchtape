@@ -55,7 +55,8 @@
 ```
 
 Что происходит, шаг за шагом (строки терминала ниже — реальный
-вывод этой версии):
+вывод этой версии; пока машина работает, она называет каждую команду
+в потоке ошибок на старте и на финише):
 
 1. Ваш ассистент запускает `punchtape` в папке. Папка пуста,
    поэтому машина печатает свой контракт — одну страницу со всем
@@ -180,7 +181,8 @@
 
 Коммитьте плёнку целиком: `demands.md`, `journal/` (файлы эпох и
 объекты), `corpus.yaml`, `state.md`, `report.md`, `spec/`,
-`holes.md`, `trace.md`, `knowledge.md`, `contract.md`,
+`holes.md`, `trace.md`, `trace-all.md`, `knowledge.md`,
+`knowledge-all.md`, `contract.md`,
 `template.yaml`, `reference.md` и отмеченный блок машины в корневом
 `AGENTS.md`. Это записанное прошлое задачи: в системе контроля
 версий оно переживает всё, и клон мгновенно несёт всю запись.
@@ -236,8 +238,9 @@ punchtape: verify — proven — 1 rows run green — 0 of 1 words marked not-a-
 
 Прочитайте последнюю строку: она считает слова, которые агент пометил
 как не требование, и долю дерева, которую он исключил. Причина пометки
-лежит в `trace.md`, целиком исключённого файла — в `state.md`,
-исключённых строк — в `corpus.yaml`; `holes.md` перечисляет только
+лежит в `trace.md` или, для строки за окном страницы, в
+`trace-all.md`; целиком исключённого файла — в `state.md`, исключённых
+строк — в `corpus.yaml`; `holes.md` перечисляет только
 то, что пока не покрыто. Команда каждого ряда — на его странице
 спецификации, рядом со строками, которые он заявляет.
 
@@ -346,7 +349,7 @@ punchtape: zone damaged: the demand stream's past changed
 и машина сама говорит весь рецепт:
 
 ```
-punchtape: zone born by machine 9.9.9 — this machine is 0.6.1; archive it (cp -r .punchtape .punchtape-archive) and start fresh
+punchtape: zone born by machine 9.9.9 — this machine is 0.7.0; archive it (cp -r .punchtape .punchtape-archive) and start fresh
 ```
 
 **В дереве сидит мусорная или полумёртвая зона.** Папка

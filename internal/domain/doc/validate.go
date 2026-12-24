@@ -444,6 +444,31 @@ func refResolves(ref string, r *Resolvers) bool {
 	return r.Law != nil && r.Law(ref)
 }
 
+// BirthSizeRefusals — an order's birth size is the machine's own
+// fact: a pair that never stood carries no spelled size. A pair that
+// stands may be relisted with its size — a copied listing stays
+// accepted. A nil born skips the check: nothing stands to compare
+// with. The check runs before the stamp, while a spelled value is
+// still the author's — past the stamp an honest order and a forged
+// one read alike.
+func BirthSizeRefusals(d Document, born func(demand, question string) bool) []Refusal {
+	if born == nil {
+		return nil
+	}
+	var out []Refusal
+	for i, order := range d.Open {
+		if order.OpenedAtLines == 0 || born(order.Demand, order.Question) {
+			continue
+		}
+		out = append(out, Refusal{
+			Where: fmt.Sprintf("open[%d].opened-at-lines", i),
+			Law:   LawCandor,
+			Fact:  "the birth size is the machine's own fact — a new order carries none; delete the field",
+		})
+	}
+	return out
+}
+
 // mandateGates — the replacement's own law: a submission that
 // replaces or retires standing work names, for each permission, the
 // demand line that ordered the change and the standing thing it

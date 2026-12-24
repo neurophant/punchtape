@@ -45,7 +45,7 @@ The machine SHALL decode the slot as exactly one YAML document and SHALL refuse 
 - **THEN** the submission is refused with the fact `exactly one document expected, found 2`
 
 ### Requirement: The decode refuses every trap of the format
-Before any field is read the machine SHALL walk the file and refuse anchors, aliases, tags, merge keys and a tab in indentation.
+Before any field is read the machine SHALL walk the parsed document and refuse anchors, aliases, tags and merge keys. The bytes are never scanned ahead of the parser: a tab in indentation is the parser's own refusal, and the content of a block scalar may carry any character.
 
 #### Scenario: An anchor or an alias
 - **WHEN** the file spells `&name` or `*name`
@@ -60,8 +60,40 @@ Before any field is read the machine SHALL walk the file and refuse anchors, ali
 - **THEN** the submission is refused with `merge key <<: merge keys are refused`
 
 #### Scenario: A tab in indentation
-- **WHEN** a line's indentation holds a tab
-- **THEN** the submission is refused with `tab in indentation (line <n>)`
+- **WHEN** a line's indentation opens with a tab
+- **THEN** the submission is refused with the parser's own words — the place in brackets and the tab it found, the tab itself inside quotes — for instance `[3:1] found character '<tab>' that cannot start any token`
+
+#### Scenario: A tab inside a block line
+- **WHEN** a block scalar's line carries a tab after its indentation
+- **THEN** the submission reads, and the tab is content
+
+#### Scenario: A tab before a list entry
+- **WHEN** a line indents a block sequence entry with spaces and then a tab
+- **THEN** the parser reads the entry — the machine adds no scan of its own over the parser's answer
+
+### Requirement: The writer emits only what the reader reads
+The machine SHALL write a string plain only where its plain spelling reads back to the very same value, and SHALL write every other string — several lines, a tab, a carriage return, a spelling the format gives another meaning — quoted with its escapes, never as a block.
+
+#### Scenario: A pin with tab-indented lines
+- **WHEN** a behavior's pinned output carries lines beginning with a tab
+- **THEN** its canonical bytes hold the pin as one quoted line
+- **AND** the reader decodes it to the very pin
+
+#### Scenario: A lone carriage return
+- **WHEN** a pin, a command or a record's fact carries a carriage return
+- **THEN** it is written quoted and reads back as it was
+
+#### Scenario: A spelling with another meaning
+- **WHEN** a string is spelled like a number, a boolean, a null or a float the format names
+- **THEN** it is written quoted and reads back as the string it is
+
+#### Scenario: A sign of the format at the string's edge
+- **WHEN** a string opens with the explicit key's `? `, or a key closes with the merge key's `<<`
+- **THEN** it is written quoted and reads back as the string it is
+
+#### Scenario: Over generated values
+- **WHEN** behaviors and records are built over generated strings — control characters, line separators, the format's signs
+- **THEN** each marshals and decodes to an equal value
 
 ### Requirement: The decode refuses what the shape does not carry
 The machine SHALL refuse an unknown field, a duplicate key and a command spelled neither as a string nor as a list of strings.

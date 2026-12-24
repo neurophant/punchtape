@@ -728,6 +728,32 @@ func TestMandateRequiredOnReplacement(t *testing.T) {
 	}
 }
 
+// TestSpelledBirthSizeOnNewOrderRefused — an order's birth size is
+// the machine's own fact: a new pair that spells one is refused by
+// its field's name; a standing pair relisted with its size, a pair
+// without the field and a caller without a standing registry all
+// pass.
+func TestSpelledBirthSizeOnNewOrderRefused(t *testing.T) {
+	spelled := Document{Open: []OpenOrder{{Demand: "D1", Question: "which color", State: StateAwaiting, OpenedAtLines: 4}}}
+	never := func(demand, question string) bool { return false }
+	always := func(demand, question string) bool { return true }
+	refusals := BirthSizeRefusals(spelled, never)
+	if len(refusals) != 1 || refusals[0].Where != "open[0].opened-at-lines" || refusals[0].Law != LawCandor ||
+		refusals[0].Fact != "the birth size is the machine's own fact — a new order carries none; delete the field" {
+		t.Fatalf("a new pair's spelled size must be refused by its field: %v", refusals)
+	}
+	if got := BirthSizeRefusals(spelled, always); len(got) != 0 {
+		t.Fatalf("a standing pair relisted with its size must pass: %v", got)
+	}
+	unspelled := Document{Open: []OpenOrder{{Demand: "D1", Question: "which color", State: StateAwaiting}}}
+	if got := BirthSizeRefusals(unspelled, never); len(got) != 0 {
+		t.Fatalf("a pair without the field must pass: %v", got)
+	}
+	if got := BirthSizeRefusals(spelled, nil); len(got) != 0 {
+		t.Fatalf("a caller without a standing registry must skip the check: %v", got)
+	}
+}
+
 // TestGateTailsOfTheOutcomeLaws — the gates' own tails: a mandate
 // pair without a stands resolver keeps its line gate; a broken intent
 // range is refused at its place; a nil resolver leaves the span map

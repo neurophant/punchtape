@@ -49,6 +49,7 @@ The machine SHALL decode a record only when it is strict in its fields and marsh
 #### Scenario: A record cut mid-line
 - **WHEN** a record's bytes do not end with a newline
 - **THEN** the machine answers `record cut mid-line`
+- **AND** the answer is the codec's own named error, so a caller tells a write cut from damage by hand
 
 ### Requirement: A journal that cannot load stops the call
 The machine SHALL answer a record that does not parse with one error line and exit 1, before any record folds.
@@ -56,6 +57,7 @@ The machine SHALL answer a record that does not parse with one error line and ex
 #### Scenario: The damage line
 - **WHEN** a record outside the final position of its epoch does not parse
 - **THEN** the machine prints `punchtape: journal: record <n> of <file> does not parse: <reason>` and exits 1
+- **AND** a first record cut mid-line in a journal of one epoch file is answered by the call's recipe to birth the zone anew instead
 
 ### Requirement: The stream lives in numbered epochs
 The machine SHALL keep the records in files named `epoch-NNNNN.yaml`, five digits, read in number order, each record one YAML document behind a `---` line at a line's start.
@@ -89,6 +91,14 @@ The machine SHALL rebuild the standing by replaying every record, oldest to newe
 #### Scenario: An object the journal names is gone
 - **WHEN** a submission record names an object the store does not carry
 - **THEN** the fold fails and the call does not happen
+
+#### Scenario: An object that does not decode
+- **WHEN** an object a submission record names does not decode as a behavior
+- **THEN** the fold fails naming the behavior, the object's address and the decode's own words, and the call does not happen
+
+#### Scenario: A journal without a birth record first
+- **WHEN** the journal carries no record, or carries records whose first is not a birth record
+- **THEN** no record folds: the call is refused by name and does not happen
 
 ### Requirement: The present folds into one standing
 The machine SHALL hold the fold's whole answer in one standing: the birth's version, the chain, the corpus version and the build, the registry, the behaviors and their order, the row facts, the run number, the verdict, the counts, the lessons, the line outcomes with their carriers, the tree-lock hold and the notes.

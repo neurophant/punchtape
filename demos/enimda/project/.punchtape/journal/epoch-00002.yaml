@@ -22,10 +22,10 @@ submission:
       prose: the borders on the fixtures print
   added:
     - id: lib/version
-      addr: 4d4b26ed3766b5366470798dbacfc96bb0074a64b353e1ee5989c4e89b6d56cb
+      addr: fd447d0c9a916f7017b89d86e579d0de5bfeec6543e4a979cf1e69bbf8580d94
     - id: lib/scan
-      addr: 9b7ef6ca3853368effc72ebd7faa227b5c55b4db03559a63c0b8fd2a12eeb8ac
-  doc-addr: 45e1650a051f43a8a41631522710fc959a633a71a0aaa0512d04b4341063d23b
+      addr: 4607d6d49e34ba52dbda449635fd794eafd2843f8eebf460c57352da48b10e10
+  doc-addr: efdae46221332684f84e123f1a14ab4e9167c0c71a34495d994e89c045346b69
 ---
 kind: no-new-demands
 no-new-demands:
@@ -37,31 +37,31 @@ run:
   "n": 1
   rows:
     - key: lib/version/0
-      row: 9062ebeb9872e0c8495ec30c4fd596e43437627dcb43fc4fea89bdb8bfe78d5f
+      row: b73aaddb6b518d08f42809fa8078fe36b2cae6bfa2edcd240cf4a263edac7eff
       status: green
       exit: 0
-      proof: 02fa7ca1725bf97bf8f86c51a380dd0809e65ffee4542357c09203272e9f79b7
+      proof: 56572201297e5a558129795d5d579beea62f2aa48f977c366ee0a781c7df7a1a
     - key: lib/scan/0
-      row: e36697c88b59c1bc40dabeb81a14ad485d221eb5a4c160958ac9edfc65bdef79
+      row: d0625007e0b992f7d2e10cd20a369d1e33a01901f213d9d82e4f9e8471205f60
       status: green
       exit: 0
-      proof: 4aee567d88f8435a17afe0578b5167008c03c130cfb07299086042df8b83ea8a
+      proof: b65f034170b60b513be31187fcc6f569b29e40ca199e7acb234558f1a4676ad3
     - key: lib/scan/1
-      row: 5bc4e09769671312515f6ecf6596aae15daffe2e2147d9fa08db48402649e158
+      row: 03d28dca6e5b91a3a25ca0bcecb656d17a09bf6bd8cae6dc875bd09cca31c1ef
       status: green
       exit: 0
-      proof: e3e048569054199dcb4fc002c8018e191d155a0ee27720b5fd98a1195f8eb81f
+      proof: 07663f3da5d5a5938f4547f5c02ee07bd051c415c6eb990a86c1feea1f7f941c
     - key: lib/scan/2
-      row: 4b777e308fbd7888fca308d914ff7fea8f707f4725442e765a50c3c7b27e72ac
+      row: dbdb5e7693d9b7b59fe2aecb056820a254db6c735249ecb021680c18e8e34c61
       status: green
       exit: 0
-      proof: 2106ba77fcff28f9c4968f622c8cb9948deda5cbd3778653ae7c8b712cf5595b
+      proof: d6bc42930264bc72fe7a39a7bed3e5c24c19298b31612d0c2bffc0262710a787
 ---
 kind: verdict
 verdict:
   "n": 1
   corpus-version: 1
-  signature: 9e0ef3d0e3256d8379417c922398f4f438a6239b40c11e4dbf0d4a5502ef8804
+  signature: 8741e962076e012a0dc6147c8e484b8b7daae0f9f7f1740af2181ab6237f745a
   registry-digest: 6c1609cc732c9e3d780478a25ab7f1de6afedff70aa81bca29b147073c3ae355
   scopes:
     - id: lib/scan

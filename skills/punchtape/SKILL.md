@@ -119,7 +119,7 @@ split the work between agents - who does what is the human's call.
 ## Example
 
 A real zone, start to verdict (machine one-liners quoted from a live
-v0.6.1 session):
+v0.7.0 session):
 
 1. `demands.md` holds one line: `say hello and nothing else`.
 2. The agent writes `hello` (prints exactly `hello`) and submits the
@@ -149,6 +149,10 @@ behaviors:
 punchtape: run 1 — all green — write done: true to .punchtape/inbox.yaml and run to record the verdict
 punchtape: run 1 — verdict #1 standing — 0 of 1 words marked not-a-requirement, 0 % of the tree excluded — show .punchtape/state.md to the human; new work goes to .punchtape/inbox.yaml as a document
 ```
+
+While it works, the machine says each command on the error stream —
+one line as it starts, one as it ends — and names a lock it waits
+for; the one line above is the standard output.
 
 Expected result: no line of the tree stands uncovered - the machine
 does not count its own AGENTS.md block - the check runs green with a

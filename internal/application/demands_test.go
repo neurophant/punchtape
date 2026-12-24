@@ -370,6 +370,14 @@ not-a-requirement:
 // The awaiting order's own closure law: an order closes only over a
 // later human line, occupied and cited by a decision note — a removal
 // of its line and a switch to deferred are both a close.
+//
+// closeRefusal — the refusal of a close without such a line: it names
+// the line that was the stream's last when the order opened and the
+// first line that closes it.
+func closeRefusal(openedAt int) string {
+	return fmt.Sprintf("the order was opened when D%d was the stream's last line and closes only over a human line that entered later — D%d or above; bring the human's answer into demands.md, given its outcome, cited by a decision note (law:candor)", openedAt, openedAt+1)
+}
+
 func TestAwaitingCloseRequiresLaterHumanLine(t *testing.T) {
 	root := newBornRoot(t)
 	writeZone(t, root, zone.InboxSlot, `
@@ -386,7 +394,7 @@ remove: [D1]
 `)
 	runIn(t, root)
 	report := zoneFile(t, root, zone.ReportFile)
-	if !strings.Contains(report, "open[0]: the order was closed without a later human line — bring the human's answer into demands.md, given its outcome, cited by a decision note (law:candor)") {
+	if !strings.Contains(report, "open[0]: "+closeRefusal(1)) {
 		t.Fatalf("the childless close must be refused by name:\n%s", report)
 	}
 }
@@ -416,7 +424,7 @@ remove: [D1]
 `)
 	runIn(t, root)
 	report := zoneFile(t, root, zone.ReportFile)
-	if !strings.Contains(report, "open[0]: the order was closed without a later human line — bring the human's answer into demands.md, given its outcome, cited by a decision note (law:candor)") {
+	if !strings.Contains(report, "open[0]: "+closeRefusal(1)) {
 		t.Fatalf("the uncited close must be refused by name:\n%s", report)
 	}
 }
@@ -472,7 +480,7 @@ open:
 `)
 	runIn(t, root)
 	report := zoneFile(t, root, zone.ReportFile)
-	if !strings.Contains(report, "open[0]: the order was closed without a later human line — bring the human's answer into demands.md, given its outcome, cited by a decision note (law:candor)") {
+	if !strings.Contains(report, "open[0]: "+closeRefusal(1)) {
 		t.Fatalf("the deferred switch must be refused as a close:\n%s", report)
 	}
 }
@@ -529,5 +537,153 @@ remove: [D1]
 	runIn(t, root)
 	if _, err := os.Stat(filepath.Join(root, zone.Dirname, zone.InboxSlot)); !os.IsNotExist(err) {
 		t.Fatalf("the close over the answer's and the execution's lines must be accepted")
+	}
+}
+
+// TestAwaitingCloseWalksOnlyTheLinesAfterTheOrder — the law walks the
+// lines that arrived after the order, and each is asked what carries
+// it: a line holding a new question occupies nothing, a work line is
+// occupied by its requirement, and the cited execution's line closes
+// the order wherever it stands among them.
+func TestAwaitingCloseWalksOnlyTheLinesAfterTheOrder(t *testing.T) {
+	root := newBornRoot(t)
+	writeZone(t, root, zone.InboxSlot, `
+work: a question stands before the human
+open:
+    - {demand: D1, question: which color, state: awaiting}
+`)
+	runIn(t, root)
+	writeZone(t, root, zone.DemandsSlot, "a checked tool\nwhich unit?\nbuild the wheel\nrun the echo\n")
+	writeZone(t, root, zone.InboxSlot, `work: the close behind a question and a task
+intents:
+    - {lines: [D2], outcome: ask, prose: a new question stands on its own line}
+    - {lines: [D3], outcome: work, prose: the wheel is built as ordered}
+    - {lines: [D4], outcome: execute, prose: the command's own output answers, run: "printf done"}
+requirements:
+    - id: R2
+      lines: [D3]
+      prose: the wheel is built
+open:
+    - {demand: D2, question: which unit, state: awaiting}
+notes:
+    - kind: decision
+      text: the execution answers the first question
+      refs: [D4]
+remove: [D1]
+`)
+	runIn(t, root)
+	if _, err := os.Stat(filepath.Join(root, zone.Dirname, zone.InboxSlot)); !os.IsNotExist(err) {
+		report := zoneFile(t, root, zone.ReportFile)
+		t.Fatalf("the close over the cited execution's line must be accepted, report:\n%s", report)
+	}
+}
+
+// TestSpelledBirthSizeCannotMoveTheFloor — an order's birth size is
+// the machine's fact, never the author's: a new pair that spells a
+// size is refused by the field's name and leaves the document in the
+// slot; the same pair without the field is accepted, stamped with
+// the stream's size; a relisting that copies the size the corpus
+// carries is accepted too.
+func TestSpelledBirthSizeCannotMoveTheFloor(t *testing.T) {
+	root := newBornRoot(t)
+	writeZone(t, root, zone.DemandsSlot, "a checked tool\nthe second line\n")
+	runIn(t, root)
+	writeZone(t, root, zone.InboxSlot, `
+work: a question stands before the human
+intents:
+    - {lines: [D2], outcome: work, prose: the second line is work}
+requirements:
+    - {id: R2, lines: [D2], prose: the second line's work}
+open:
+    - {demand: D2, question: which color, state: awaiting, opened-at-lines: 1}
+`)
+	runIn(t, root)
+	report := zoneFile(t, root, zone.ReportFile)
+	if !strings.Contains(report, "open[0].opened-at-lines: the birth size is the machine's own fact — a new order carries none; delete the field (law:candor)") {
+		t.Fatalf("the spelled birth size must be refused by name:\n%s", report)
+	}
+	if _, err := os.Stat(filepath.Join(root, zone.Dirname, zone.InboxSlot)); err != nil {
+		t.Fatalf("a refused document must stand in the slot: %v", err)
+	}
+	writeZone(t, root, zone.InboxSlot, `
+work: a question stands before the human
+intents:
+    - {lines: [D2], outcome: work, prose: the second line is work}
+requirements:
+    - {id: R2, lines: [D2], prose: the second line's work}
+open:
+    - {demand: D2, question: which color, state: awaiting}
+`)
+	runIn(t, root)
+	if _, err := os.Stat(filepath.Join(root, zone.Dirname, zone.InboxSlot)); !os.IsNotExist(err) {
+		t.Fatal("the same order without the field must be accepted")
+	}
+	if corpus := zoneFile(t, root, zone.CorpusFile); !strings.Contains(corpus, "opened-at-lines: 2") {
+		t.Fatalf("the accepted order must carry the stream's size:\n%s", corpus)
+	}
+	writeZone(t, root, zone.InboxSlot, `
+work: the order stands as it was
+open:
+    - {demand: D2, question: which color, state: awaiting, opened-at-lines: 2}
+`)
+	runIn(t, root)
+	if _, err := os.Stat(filepath.Join(root, zone.Dirname, zone.InboxSlot)); !os.IsNotExist(err) {
+		t.Fatal("a relisting that copies the corpus's size must be accepted")
+	}
+}
+
+// TestOrderBornWithItsLineWaitsForALaterLine — an order opened by
+// the document that first carries its own line is born above that
+// line: the line the question rides is never its answer, and the
+// close cited over it alone is refused; a line that arrives after the
+// order closes it.
+func TestOrderBornWithItsLineWaitsForALaterLine(t *testing.T) {
+	root := newBornRoot(t)
+	writeZone(t, root, zone.DemandsSlot, "a checked tool\nthe second line\n")
+	runIn(t, root)
+	writeZone(t, root, zone.InboxSlot, `
+work: a question stands on the new line
+intents:
+    - {lines: [D2], outcome: work, prose: the second line is work}
+requirements:
+    - {id: R2, lines: [D2], prose: the second line's work}
+open:
+    - {demand: D2, question: which color, state: awaiting}
+`)
+	runIn(t, root)
+	if corpus := zoneFile(t, root, zone.CorpusFile); !strings.Contains(corpus, "opened-at-lines: 2") {
+		t.Fatalf("the order must be born above its own line:\n%s", corpus)
+	}
+	writeZone(t, root, zone.InboxSlot, `
+work: the order closes over its own line
+notes:
+    - {kind: decision, text: the color is settled, refs: [D2]}
+remove: [D2]
+`)
+	runIn(t, root)
+	report := zoneFile(t, root, zone.ReportFile)
+	// The order was born when D2 was the stream's last line: the refusal
+	// names it and the first line that would close the order, D3.
+	if !strings.Contains(report, "open[0]: "+closeRefusal(2)) {
+		t.Fatalf("a close over the order's own line must be refused by name:\n%s", report)
+	}
+	if _, err := os.Stat(filepath.Join(root, zone.Dirname, zone.InboxSlot)); err != nil {
+		t.Fatalf("the refused close must stand in the slot: %v", err)
+	}
+	writeZone(t, root, zone.DemandsSlot, "a checked tool\nthe second line\nthe green one\n")
+	writeZone(t, root, zone.InboxSlot, `
+work: the later answer closes the order
+intents:
+    - {lines: [D3], outcome: mark, prose: the human's answer carries no order}
+not-a-requirement:
+    - lines: [D3]
+      reason: the human's answer, not new work
+notes:
+    - {kind: decision, text: the color is green by the human's answer, refs: [D3]}
+remove: [D2]
+`)
+	runIn(t, root)
+	if _, err := os.Stat(filepath.Join(root, zone.Dirname, zone.InboxSlot)); !os.IsNotExist(err) {
+		t.Fatal("the close over the line that arrived after the order must be accepted")
 	}
 }

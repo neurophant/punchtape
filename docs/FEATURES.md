@@ -37,7 +37,10 @@ gain: zero new habits, zero new commands.
 Left alone, an AI grades its own homework: it writes, declares
 success, moves on. punchtape splits the roles. The machine hands
 the agent exactly one next step at a time — one line saying what
-to do now and which file to touch. Everything the agent hands in
+to do now and which file to touch. While it works, the machine
+speaks on the error stream alone — which command runs, for how
+long — so a long row and a dead one read apart. Everything the
+agent hands in
 goes through one door, and every claim is measured by running it,
 not by asking; sloppy paperwork goes back with the exact spot
 named. The loop ends on the verdict, not on the worker's say-so —
@@ -387,7 +390,9 @@ stated plainly:
   ": " or a comma takes quotes; a multi-line pin stays one line;
   tabs in indentation are refused. In the latest field rehearsal
   this was the most common refusal (24 of 56) — each names its
-  place, none loses data.
+  place, none loses data. Whatever a pin holds — a line beginning
+  with a tab, a carriage return — the machine stores it quoted and
+  reads it back exactly.
 - **One zone, one machine.** A zone born on another version of
   punchtape is refused — archive it and start fresh; there is no
   migration.
@@ -416,6 +421,7 @@ stated plainly:
 - **Mark, exclusion and the row's command are the agent's
   judgments.** The verdict line counts the words marked
   not-a-requirement and the share of the tree excluded. A mark's
-  reason sits in `trace.md`, a whole file's in `state.md`, an
+  reason sits in `trace.md` (for a line behind its window,
+  `trace-all.md`), a whole file's in `state.md`, an
   excluded range's in `corpus.yaml`; each row's command sits on its
   spec page.

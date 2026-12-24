@@ -44,7 +44,7 @@ The machine SHALL collect every refusal a submission earns and answer them toget
 - **THEN** the report carries both refusals, in the gates' order
 
 ### Requirement: The gates speak in one order
-The machine SHALL judge a submission in this order: the decode; the completion act's shape; the demand spellings that run past the stream; then the intents, the narrative, the build, the list ceilings, the notes, the requirements, the markers, the exclusions, the orders, the mandate, the behaviors and their rows, the remove list; then the held claims, the hanging covers and the closing of orders.
+The machine SHALL judge a submission in this order: the decode; the completion act's shape; the demand spellings that run past the stream; a new order's spelled birth size; then the intents, the narrative, the build, the list ceilings, the notes, the requirements, the markers, the exclusions, the orders, the mandate, the behaviors and their rows, the remove list; then the held claims, the hanging covers and the closing of orders.
 
 #### Scenario: A document with a broken intent and a broken row
 - **WHEN** a submission carries an intent without a retelling and a behavior without a pinned row
@@ -53,6 +53,10 @@ The machine SHALL judge a submission in this order: the decode; the completion a
 #### Scenario: A spelling past the stream
 - **WHEN** a marker's line, a remove key or an order's demand names a line beyond the stream
 - **THEN** the submission is refused at that field with `the range names line D<line> past the stream's <count> lines`
+
+#### Scenario: A new order that spells its birth size
+- **WHEN** an order whose pair never stands carries `opened-at-lines`
+- **THEN** the submission is refused at that field, no other gate speaking, with `open[<i>].opened-at-lines: the birth size is the machine's own fact — a new order carries none; delete the field`
 
 ### Requirement: A refused submission writes nothing
 The machine SHALL let a refused submission move neither the corpus, nor the standing, nor the slot file's bytes.

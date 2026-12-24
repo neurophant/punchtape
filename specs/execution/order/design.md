@@ -34,9 +34,10 @@ order the intents were declared. There is no proof and no staleness
 for an execution: it is a fact, journaled as it happened, and the last
 one is what the faces show.
 
-The output is digested always. Up to 4096 bytes it rides in the
-record; beyond, the bytes go into the object store and the record
-carries the address. A command that never ran gives the fact the exit
+The output is digested always. Up to 4096 bytes of UTF-8 text it rides
+in the record; beyond, and for bytes that are not UTF-8, the bytes go
+into the object store and the record carries the address — a string
+of the journal that is not text never reads back exact. A command that never ran gives the fact the exit
 code −1 and no output. A run that executed anything lands a run
 record, so the fact's run always names a recorded run.
 

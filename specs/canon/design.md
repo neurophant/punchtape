@@ -39,13 +39,13 @@ contract's lines are long and its paragraphs never wrap.
 - **The environment names** — the base every command sees.
 
 The three written pages are fixed bytes of the binary. These are the
-bytes of 0.6.1, by their SHA-256:
+bytes of 0.7.0, by their SHA-256:
 
 | Page | SHA-256 |
 |---|---|
-| `contract.md` | `76cee8e5b1f1fff5392028ac31264e83d1aa56db0a3fc2e78c2e8929a1a7bdfb` |
+| `contract.md` | `9adcda1289560108167f8087e0c6ec2bf2c0b82b042c7724a812ea4ee855dc20` |
 | `template.yaml` | `d3b7b2a31ee7346e197cc21144f8ea56c60d0e0b8edcd6987ad167eaa3dc4de3` |
-| `reference.md` | `bf697d3dea0d2ee7db968f4e1bea9857b9bfe50cc2117d21f5fb335e10a34b3d` |
+| `reference.md` | `3fcb018e2702ced7cdc25cba4299a9a425e25512449b15991cc7a314dcd4863c` |
 
 The mirrors, the example and the law map are not read at run time.
 They are build-time facts: the test battery runs the example against

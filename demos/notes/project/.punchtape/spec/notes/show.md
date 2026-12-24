@@ -23,13 +23,13 @@ exit: 0
 stdout: 1
 first
 
-proof: green (adaaffee467d)
+proof: green (0be456276b31)
 
 ## row 1
 
 command: node notes.js show 9
 exit: 3
-proof: green (037251f0215d)
+proof: green (b01cc8f80fe2)
 
 ## Verify
 

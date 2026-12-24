@@ -10,6 +10,7 @@ package application
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -18,6 +19,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/neurophant/punchtape/internal/application/canon"
 	"github.com/neurophant/punchtape/internal/domain"
@@ -105,20 +107,41 @@ func lockZone(zoneDir string, terminal io.Writer) (func(), bool) {
 // read only for a caller that must leave the zone as it found it, the
 // zone's own creator named before any record folds — an instance born
 // by another machine version is not this machine's to read, the owner
-// archives it and starts fresh — and the open itself.
+// archives it and starts fresh, and a journal without a birth record
+// first is refused by name: a directory made by hand is not an
+// instance, and a birth that did not land — a journal of one file
+// with no record, or with its birth record cut mid-write — is refused
+// with the recipe to birth anew — and the open itself.
 func openBorn(cwd, root, zoneDir string, readonly bool) (*machine, error) {
 	stream, err := store.OpenStream(filepath.Join(zoneDir, zone.JournalDir))
 	if err != nil {
 		return nil, err
 	}
 	stream.ReadOnly = readonly
+	journalSlot := slotFrom(cwd, root, zone.JournalDir)
+	anew := fmt.Sprintf("remove the journal directory %s and run again to birth it anew", journalSlot)
 	first, err := stream.FirstRecord()
 	if err != nil {
+		// A birth record cut mid-write left nothing of the machine in
+		// a journal of one file; any other damage keeps the store's words.
+		if errors.Is(err, journal.ErrCut) && stream.OneEpoch() {
+			return nil, fmt.Errorf("the birth record is cut mid-write — the zone was not born and nothing stands in it; %s", anew)
+		}
 		return nil, err
 	}
-	if first.Kind == journal.KindBirth && first.Birth != nil && first.Birth.Version != Version {
+	switch {
+	case first.Kind == journal.KindBirth && first.Birth != nil && first.Birth.Version == Version:
+		// born by this machine
+	case first.Kind == journal.KindBirth && first.Birth != nil:
 		return nil, fmt.Errorf("zone born by machine %s — this machine is %s; archive it (cp -r .punchtape .punchtape-archive) and start fresh",
 			first.Birth.Version, Version)
+	case stream.Empty():
+		return nil, fmt.Errorf("the journal directory %s is empty — an instance is born by a record, never by a directory; remove the empty directory and run again",
+			journalSlot)
+	case first.Kind == "" && stream.OneEpoch():
+		return nil, fmt.Errorf("the journal carries one epoch file and no record — an instance is born by a record, never by a file; %s", anew)
+	default:
+		return nil, fmt.Errorf("the journal carries records but no birth record first — it was not born by a machine; archive it (cp -r .punchtape .punchtape-archive) and start fresh")
 	}
 	return open(cwd, root, zoneDir, stream)
 }
@@ -165,29 +188,32 @@ func findZone(dir string) (string, bool) {
 // tree's lines the machine itself holds and the number this run
 // records under are read once at the open and ride the whole run.
 type machine struct {
-	root        string
-	cwd         string // the caller's working directory: the instructions' paths name the zone from here
-	zoneDir     string
-	stream      *store.Stream
-	objects     *cas.Store
-	standing    *journal.Standing
-	universe    []string // the stream's non-empty lines, numbered D1..Dn
-	covered     *fprint.Coverage
-	pins        []string // the zone's env pins, parsed once, loud on a bad line
-	rowTimeout  time.Duration
-	runBudget   time.Duration // the run's own budget: what it cannot fit waits the next run
-	spent       time.Duration // the budget already spent on this run's own commands
-	completed   bool          // the completion act rode this run
-	buildFailed bool          // the declared build stood red this run
-	verify      bool          // the re-proof: every row runs again, the journal's green facts do not count
-	records     []journal.Record
-	submitted   *doc.Document // the accepted submission, when one rode
-	execFacts   []journal.ExecutionFact
-	treeBefore  string // the tree's digest ahead of a locked submission
-	warnings    []string
-	tree        *treeScope // the run's walk scope: the declared universe and the verified cache
-	held        []string   // the tree's lines the machine itself holds, as line ranges — its AGENTS block; coverage counts them nowhere
-	runNumber   int        // the number this run records under: the standing's last run, plus one
+	root         string
+	cwd          string // the caller's working directory: the instructions' paths name the zone from here
+	zoneDir      string
+	stream       *store.Stream
+	objects      *cas.Store
+	standing     *journal.Standing
+	universe     []string // the stream's non-empty lines, numbered D1..Dn
+	covered      *fprint.Coverage
+	pins         []string // the zone's env pins, parsed once, loud on a bad line
+	rowTimeout   time.Duration
+	runBudget    time.Duration // the run's own budget: what it cannot fit waits the next run
+	spent        time.Duration // the budget already spent on this run's own commands
+	completed    bool          // the completion act rode this run
+	buildFailed  bool          // the declared build stood red this run
+	verify       bool          // the re-proof: every row runs again, the journal's green facts do not count
+	records      []journal.Record
+	submitted    *doc.Document // the accepted submission, when one rode
+	execFacts    []journal.ExecutionFact
+	treeBefore   string // the tree's digest ahead of a locked submission
+	warnings     []string
+	tree         *treeScope // the run's walk scope: the declared universe and the verified cache
+	held         []string   // the tree's lines the machine itself holds, as line ranges — its AGENTS block; coverage counts them nowhere
+	runNumber    int        // the number this run records under: the standing's last run, plus one
+	traceShown   int        // the stream lines the trace window shows — the render's own count
+	notesShown   int        // the notes the knowledge window shows
+	lessonsShown int        // the lessons the knowledge window shows
 }
 
 // open — the instance over its zone and its already-open journal.
@@ -327,9 +353,13 @@ func (m *machine) run(terminal io.Writer) int {
 				}
 				// The queue is a fact of the files: the refused
 				// submission stands in the inbox — the state says so,
-				// in the same words the terminal speaks.
+				// in the same words the terminal speaks. The window
+				// counters are the render's, taken in memory: a refusal
+				// moves no note and no line, the two pages keep their bytes.
 				corpus := m.corpusDoc()
 				claims := m.claimsMap(corpus)
+				_, _, m.traceShown = m.tracePages(corpus)
+				_, _, m.notesShown, m.lessonsShown = m.knowledgePages()
 				instruction := "submission refused — read " + m.slot(zone.ReportFile) + ", fix inbox.yaml in place, run again"
 				if err := m.writeState(corpus, claims, instruction); err != nil {
 					fmt.Fprintf(terminal, "punchtape: state view: %v\n", err)
@@ -461,20 +491,22 @@ func (m *machine) run(terminal io.Writer) int {
 	// The instruction is computed once, here — the state's next line
 	// and the terminal's pointer line are this one string.
 	instruction := m.nextInstruction(corpus, claimsBefore, claimsAfter)
-	if err := m.writeState(corpus, claimsAfter, instruction); err != nil {
-		fmt.Fprintf(terminal, "punchtape: state view: %v\n", err)
-		return 1
-	}
+	// The two windowed pages land first: the state page names their
+	// bytes and their ledgers' as the disk carries them after this run.
 	if err := m.writeTrace(corpus); err != nil {
 		fmt.Fprintf(terminal, "punchtape: trace view: %v\n", err)
 		return 1
 	}
-	if err := m.writeExclusionsProposal(corpus); err != nil {
-		fmt.Fprintf(terminal, "punchtape: proposal view: %v\n", err)
-		return 1
-	}
 	if err := m.writeKnowledge(); err != nil {
 		fmt.Fprintf(terminal, "punchtape: knowledge view: %v\n", err)
+		return 1
+	}
+	if err := m.writeState(corpus, claimsAfter, instruction); err != nil {
+		fmt.Fprintf(terminal, "punchtape: state view: %v\n", err)
+		return 1
+	}
+	if err := m.writeExclusionsProposal(corpus); err != nil {
+		fmt.Fprintf(terminal, "punchtape: proposal view: %v\n", err)
 		return 1
 	}
 	if err := m.writeSpec(corpus, claimsAfter); err != nil {
@@ -530,11 +562,17 @@ func (m *machine) handleInbox(inbox string, d doc.Document, canonical []byte, no
 	if overflows := m.streamRangeRefusals(d); len(overflows) > 0 {
 		return refusalList(overflows)
 	}
+	if refusals := doc.BirthSizeRefusals(d, m.orderPairStands); len(refusals) > 0 {
+		return refusalList(refusals)
+	}
 	// The registry as it stands after this submission — the fact the
 	// covers resolve against.
 	preview := doc.MergeRegistry(m.standing.Registry, d)
+	// A new order's birth size is the stream's size as the accepted
+	// submission leaves it — the document's own lines journaled with
+	// it: none of them arrived after the order, none closes it.
 	if len(d.Open) > 0 {
-		stamped := journal.StampOpen(d.Open, m.standing.Registry.Open, m.standing.PastLines, m.standing.AskedLines)
+		stamped := journal.StampOpen(d.Open, m.standing.Registry.Open, len(m.universe), m.standing.AskedLines)
 		preview.Open = stamped
 		d.Open = stamped
 	}
@@ -715,6 +753,17 @@ func orderLineNumber(order doc.OpenOrder) int {
 	return nums[0]
 }
 
+// orderPairStands — whether an open order of the standing registry
+// carries the (demand, question) pair.
+func (m *machine) orderPairStands(demand, question string) bool {
+	for _, order := range m.standing.Registry.Open {
+		if order.Demand == demand && order.Question == question {
+			return true
+		}
+	}
+	return false
+}
+
 // askCloseRefusals — the awaiting order's own law: an order closes
 // only over a later human line, cited by a decision note. Under the
 // merge-by-key law an unlisted order stands — a close is a removal
@@ -807,7 +856,8 @@ func (m *machine) askCloseRefusals(d doc.Document, preview doc.Registry) []doc.R
 			out = append(out, doc.Refusal{
 				Where: fmt.Sprintf("open[%d]", i),
 				Law:   doc.LawCandor,
-				Fact:  "the order was closed without a later human line — bring the human's answer into demands.md, given its outcome, cited by a decision note",
+				Fact: fmt.Sprintf("the order was opened when %s was the stream's last line and closes only over a human line that entered later — %s or above; bring the human's answer into demands.md, given its outcome, cited by a decision note",
+					doc.DemandID(order.OpenedAtLines), doc.DemandID(order.OpenedAtLines+1)),
 			})
 		}
 	}
@@ -1006,17 +1056,18 @@ func (m *machine) append(rec journal.Record) error {
 
 // runExecutions — the declared executions, run by the machine
 // itself under the row law: each execute intent's command, its exit
-// and output riding the journal — stdout whole up to four kilobytes,
-// the object store's address beyond. A run that executes lands its
-// run record, so the fact's run always names a recorded run.
+// and output riding the journal — stdout whole up to four kilobytes
+// while it is text, the object store's address beyond and for output
+// that is not UTF-8: a string of the journal that is not text never
+// reads back exact. A run that executes lands its run record, so the
+// fact's run always names a recorded run.
 func (m *machine) runExecutions() error {
 	for _, in := range m.submitted.Intents {
 		if in.Outcome != doc.OutcomeExecute {
 			continue
 		}
-		start := time.Now()
-		res := RunCommand(Argv(in.Run), m.root, RunEnv(m.pins), m.rowTimeout)
-		m.spent += time.Since(start)
+		res, took := spokenCommand("execute "+strings.Join(in.Lines, ","), in.Run, m.root, RunEnv(m.pins), m.rowTimeout)
+		m.spent += took
 		fact := journal.ExecutionFact{
 			At:           m.runNumber,
 			Lines:        in.Lines,
@@ -1028,7 +1079,10 @@ func (m *machine) runExecutions() error {
 			fact.Exit = -1
 		default:
 			fact.Exit = res.Exit
-			if len(res.Stdout) <= 4096 {
+			// The output rides the record only as text of at most four
+			// kilobytes; anything else goes whole to the object store,
+			// the record keeping its digest and its address.
+			if len(res.Stdout) <= 4096 && utf8.ValidString(res.Stdout) {
 				fact.Stdout = res.Stdout
 			} else {
 				addr, err := m.objects.Put([]byte(res.Stdout))
@@ -1110,7 +1164,7 @@ func (m *machine) claimsMap(corpus doc.Document) map[string]claimsFacts {
 func (m *machine) runBuild(corpus doc.Document) *journal.Build {
 	var fact *journal.Build
 	if corpus.BuildCmd() != "" {
-		res := RunCommand(Argv(doc.Cmd{Line: corpus.BuildCmd()}), m.root, RunEnv(m.pins), m.rowTimeout)
+		res, _ := spokenCommand("build", doc.Cmd{Line: corpus.BuildCmd()}, m.root, RunEnv(m.pins), m.rowTimeout)
 		if res.Err != nil {
 			fact = &journal.Build{Exit: -1, Reason: "launch: " + res.Err.Error()}
 		} else {
@@ -1158,9 +1212,8 @@ func (m *machine) executeStale(corpus doc.Document, claims map[string]claimsFact
 		}
 		row := p.row
 		key := p.key
-		start := time.Now()
-		res := RunCommand(Argv(row.Run), m.root, RunEnv(m.pins), m.rowTimeout)
-		m.spent += time.Since(start)
+		res, took := spokenCommand(key, row.Run, m.root, RunEnv(m.pins), m.rowTimeout)
+		m.spent += took
 		rp := rowReport{Key: key, Run: row.Run}
 		var broken []string
 		switch {
@@ -1168,7 +1221,7 @@ func (m *machine) executeStale(corpus doc.Document, claims map[string]claimsFact
 			broken = []string{"launch: " + res.Err.Error()}
 			rp.Exit = -1
 		case res.TimedOut:
-			broken = []string{fmt.Sprintf("timed out after %s — the deadline defaults to 300 s; PUNCHTAPE_ROW_TIMEOUT names whole seconds", m.rowTimeout)}
+			broken = []string{fmt.Sprintf("timed out after %s — the deadline defaults to 300 s; PUNCHTAPE_ROW_TIMEOUT names whole seconds; a row's command ends by itself — what never ends is not a row", m.rowTimeout)}
 			rp.Exit = res.Exit
 		default:
 			rp.Exit = res.Exit

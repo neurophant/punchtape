@@ -94,7 +94,9 @@ Everything an agent or a human can ever meet:
   `punchtape: run <N> — <instruction>`. The instruction is the
   same text the state page's `next:` line carries — never two
   truths; the paths it names are spelled from the caller's
-  working directory.
+  working directory. While it works, the machine speaks on the
+  error stream alone: a command as it starts and as it ends, a
+  lock as it waits — so a long row and a dead one read apart.
 - **The zone** — `.punchtape/`, the only directory the machine
   owns:
 
@@ -110,8 +112,10 @@ Everything an agent or a human can ever meet:
   | `corpus.yaml` | the standing corpus as a document — a generated image, healed every run |
   | `state.md` | the standing: the demand accounting, counters, verdict with drift marks and history, per-behavior rows, uncovered and excluded lines, `next:` |
   | `report.md` | the last fact-changing run's picture, or a refusal's list |
-  | `knowledge.md` | the notes and the machine-measured lessons |
-  | `trace.md` | the stream's showcase: every word with its outcome and carriers |
+  | `knowledge.md` | the newest notes and the machine-measured lessons — a window of at most 32000 bytes |
+  | `knowledge-all.md` | every note and every lesson — the window's ledger |
+  | `trace.md` | the stream's showcase, its newest lines — a window of at most 32000 bytes |
+  | `trace-all.md` | every line of the stream with its outcome and carriers — the window's ledger |
   | `holes.md` | the whole uncapped ledger of uncovered lines |
   | `exclusions-proposal.yaml` | the machine's own draft of the exclusion list for the standing holes |
   | `spec/` | one small page per behavior; retired behaviors' pages are removed |
@@ -574,7 +578,7 @@ declared command is run by the machine itself, under the whole row
 law — working root, clean environment plus pins, own process
 group, the row deadline. The fact rides the journal: the lines it
 answers, the command, the exit code, the stdout's digest — the
-stdout whole up to 4096 bytes, the object store's address beyond.
+stdout whole up to 4096 bytes while it is text, the object store's address beyond — and for bytes that are not text.
 The last execution shows on the state page and the report; the
 tree must come back unchanged (the lock above).
 
@@ -811,14 +815,22 @@ beside each other, then the carriers below it — the requirements
 with their spans, the behaviors with their claims and proof rows,
 the markers, the answers, the last executions, the orders with
 their states. Nothing is judged here; everything is placed for
-the eye — the one page built for the human's audit glance.
+the eye — the one page built for the human's audit glance. The page is
+a window: the newest lines that fit in 32000 bytes under the head
+`# punchtape trace`; when earlier lines stand outside it, a first line
+points to `trace-all.md`, the ledger that carries the whole stream. No
+run number stands on either page — a run that moved only its number
+rewrites neither.
 
 **`knowledge.md`** — the notes and the lessons. Each note of every
 accepted submission appears exactly once, numbered `n1…`, with
 its kind and its references; the lessons are grouped by reason,
 each with the row key, the two run numbers, and the row's bytes
 before and after as one-line clippings (clipped at a hundred
-characters).
+characters). The page is a window of at most 32000 bytes — the newest
+entries under the head `# punchtape knowledge`; when earlier ones stand
+outside it, a first line points to `knowledge-all.md`, the ledger that
+carries every note and every lesson.
 
 **`spec/`** — one small page per living behavior at `spec/<id>.md`
 (nested ids create their directories): the header `# <id> —
@@ -928,7 +940,7 @@ kinds exist, exactly one payload each:
 | demand-append | the line count, the chain value | the words the machine took itself |
 | no-new-demands | the line count, the run | the signed statement that no words came |
 | run | number, build fact, row facts, lessons | one run that changed facts |
-| execution-fact | the run, the lines, the command, the exit, the stdout's digest — the stdout whole to 4096 bytes, the object address beyond | one execution the machine ran |
+| execution-fact | the run, the lines, the command, the exit, the stdout's digest — the stdout whole to 4096 bytes as text, the object address beyond and for bytes that are not text | one execution the machine ran |
 | tree-lock | the tree's digest before and after | the tree moved under a locked submission |
 | verdict | number, corpus version, signature, registry digest, claims pointers, run | one pronouncement of done |
 | refusal | the refusal list | one refused submission — the machine's own fact |

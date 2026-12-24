@@ -140,7 +140,7 @@ The machine SHALL read an open order as a demand line, a non-empty question and 
 - **THEN** the submission is refused with `open[<i>].reason: a deferred order carries its reason`
 
 ### Requirement: Orders merge by demand and question
-The machine SHALL treat the pair of an order's demand and question as its key, keep a repeated pair's standing birth size, and stamp a new pair that carries none with the stream's journaled size at its birth.
+The machine SHALL treat the pair of an order's demand and question as its key, keep a repeated pair's standing birth size, and stamp a new pair with the stream's size as the accepted submission leaves it — the field is never the author's.
 
 #### Scenario: An order relisted
 - **WHEN** a submission lists an order whose demand and question already stand
@@ -149,11 +149,11 @@ The machine SHALL treat the pair of an order's demand and question as its key, k
 
 #### Scenario: A new order
 - **WHEN** a submission lists an order whose pair never stood and that carries no `opened-at-lines`
-- **THEN** the machine writes the stream's journaled size into its birth size
+- **THEN** the machine writes the stream's size as the submission leaves it into its birth size, the submission's own lines included
 
 #### Scenario: An order that spells its own birth size
 - **WHEN** a new pair arrives with `opened-at-lines` already spelled
-- **THEN** the machine keeps the spelled value
+- **THEN** the submission is refused with `open[<i>].opened-at-lines: the birth size is the machine's own fact — a new order carries none; delete the field`
 
 ### Requirement: An awaiting order holds the verdict
 The machine SHALL block every verdict while an order stands in the state `awaiting`.
@@ -163,19 +163,19 @@ The machine SHALL block every verdict while an order stands in the state `awaiti
 - **THEN** the report says `verdict: not yet — awaiting order <line>: <question>`
 
 ### Requirement: An order closes only over a later human line
-The machine SHALL refuse the closing of an awaiting order — its retirement or its relisting out of `awaiting` — unless a line of the stream that arrived after the order's birth is carried, by a requirement's span, a marker, an answer or an execution, and is cited by a decision note of the same submission.
+The machine SHALL refuse the closing of an awaiting order — its retirement or its relisting out of `awaiting` — unless a line of the stream that arrived after the order's birth is carried, by a requirement's span, a marker, an answer or an execution, and is cited by a decision note of the same submission; the refusal SHALL name the line that was the stream's last at the order's birth and the first line that closes it.
 
 #### Scenario: Closed without an answer
 - **WHEN** a submission removes or defers an awaiting order and no later line is both carried and cited
-- **THEN** the submission is refused with `open[<i>]: the order was closed without a later human line — bring the human's answer into demands.md, given its outcome, cited by a decision note`
+- **THEN** the submission is refused with `open[<i>]: the order was opened when D<n> was the stream's last line and closes only over a human line that entered later — D<n+1> or above; bring the human's answer into demands.md, given its outcome, cited by a decision note`, `<n>` the order's birth size
 
 #### Scenario: An unlisted order stands
 - **WHEN** a submission neither lists nor removes an awaiting order
 - **THEN** the order stands as it was, and nothing is refused
 
-#### Scenario: A spelled birth size moves the floor
-- **WHEN** an order was born with an author-spelled birth size below one
-- **THEN** its own demand line lies above that size, and the closing law accepts a close cited over that line alone
+#### Scenario: An order born with its own line
+- **WHEN** the submission that lists a new order also carries the order's demand line for the first time
+- **THEN** that line lies at or below the order's birth size, and the closing law refuses a close cited over it alone
 
 ### Requirement: A deferred order stays visible forever
 The machine SHALL print every deferred order on the state page with its demand, its question and its reason, and SHALL never let it hold a verdict.

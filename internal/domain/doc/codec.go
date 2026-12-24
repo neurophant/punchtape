@@ -7,16 +7,22 @@ package doc
 // the format. The marshal is deterministic: the same document gives
 // the same bytes, every time, in every session; reformatting a
 // submission changes nothing because comparison happens after
-// normalization (decode → canonical bytes).
+// normalization (decode → canonical bytes). The writer emits only
+// what the reader reads: a value and its canonical bytes are one
+// fact, read back exactly.
 
 import (
 	"bytes"
 	"fmt"
+	"strconv"
 	"strings"
+	"unicode"
 
 	"github.com/goccy/go-yaml"
 	"github.com/goccy/go-yaml/ast"
 	"github.com/goccy/go-yaml/parser"
+	"github.com/goccy/go-yaml/printer"
+	"github.com/goccy/go-yaml/token"
 )
 
 // Decode — one document from bytes, strict.
@@ -33,13 +39,63 @@ func Decode(data []byte) (Document, error) {
 
 // Canonical — the one canonical spelling of the machine's YAML:
 // two-space indent, a list under its key like every other nested
-// value, map keys sorted, struct fields in declaration order. The
-// same value always marshals to the same bytes; a document, a
-// behavior, a row, a command and a journal record all share it.
+// value, map keys sorted, struct fields in declaration order. A
+// string is written plain only where its plain spelling reads back
+// to the very same value; every other string — several lines, a tab,
+// a carriage return, a spelling the format gives another meaning —
+// is written quoted with its escapes, never as a block. The same
+// value always marshals to the same bytes; a document, a behavior,
+// a row, a command and a journal record all share it.
 func Canonical(v any) []byte {
-	// The model is plain scalar/slice/map data: marshal cannot fail.
-	out, _ := yaml.MarshalWithOptions(v, yaml.Indent(2), yaml.IndentSequence(true))
-	return out
+	// The model is plain scalar/slice/map data: encode cannot fail.
+	node, _ := yaml.ValueToNode(v, yaml.Indent(2), yaml.IndentSequence(true))
+	quoteUnplain(node)
+	var buf bytes.Buffer
+	var p printer.Printer
+	buf.Write(p.PrintNode(node))
+	return buf.Bytes()
+}
+
+// quoteUnplain — every string of the encoded tree that the plain
+// spelling would not read back exactly, quoted where it stands. A
+// value the library already quoted opens with a quote character: a
+// plain value never does, so that one is left as it stands.
+func quoteUnplain(n ast.Node) {
+	switch t := n.(type) {
+	case *ast.StringNode:
+		if strings.HasPrefix(t.Value, `"`) || plainExact(t.Value) {
+			return
+		}
+		quoted := strconv.Quote(t.Value)
+		t.Value, t.Token.Value, t.Token.Origin = quoted, quoted, quoted
+	case *ast.MappingNode:
+		for _, v := range t.Values {
+			quoteUnplain(v.Key)
+			quoteUnplain(v.Value)
+		}
+	case *ast.SequenceNode:
+		for _, v := range t.Values {
+			quoteUnplain(v)
+		}
+	}
+}
+
+// plainExact — whether a string written plain reads back as itself:
+// one line of printable runes, no tab, neither led nor closed by a
+// space, and spelled by the library neither as a reserved word, nor
+// a number, nor a timestamp — and neither opened by the explicit
+// key's `? ` nor closed by the merge key's `<<`, which a key's own
+// colon would complete: spellings the format gives another meaning.
+func plainExact(v string) bool {
+	if v == "" || strings.ContainsAny(v, "\t\n\r") || strings.HasPrefix(v, "? ") || strings.HasSuffix(v, "<<") {
+		return false
+	}
+	for _, r := range v {
+		if r != ' ' && !unicode.IsPrint(r) {
+			return false
+		}
+	}
+	return !token.IsNeedQuoted(v) && token.New(v, v, &token.Position{}).Type == token.StringType
 }
 
 // Marshal — the document's canonical bytes.
@@ -103,23 +159,12 @@ func (c Cmd) Key() string {
 }
 
 // armor — the pre-decode walk: exactly one document, no anchors,
-// aliases, tags or merge keys anywhere, no tab in indentation. The
-// library would accept several of these silently; the machine does
-// not.
+// aliases, tags or merge keys anywhere. The library would accept
+// several of these silently; the machine does not. A tab in
+// indentation is the parser's own refusal — the bytes are never
+// scanned ahead of it: a block scalar's content may carry any
+// character, a tab after its content indentation included.
 func armor(data []byte) error {
-	line := 1
-	for _, l := range bytes.Split(data, []byte{'\n'}) {
-		for i := 0; i < len(l); i++ {
-			if l[i] == ' ' {
-				continue
-			}
-			if l[i] == '\t' {
-				return fmt.Errorf("tab in indentation (line %d)", line)
-			}
-			break
-		}
-		line++
-	}
 	file, err := parser.ParseBytes(data, parser.ParseComments)
 	if err != nil {
 		return oneLine(err)

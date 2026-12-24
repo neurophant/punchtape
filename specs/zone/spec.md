@@ -32,7 +32,7 @@ The zone SHALL hold teaching pages the machine writes, slots that only the human
 
 #### Scenario: The generated images
 - **WHEN** a zone stands
-- **THEN** `corpus.yaml`, `state.md`, `report.md`, `trace.md`, `knowledge.md`, `holes.md`, `exclusions-proposal.yaml` and the `spec` directory are the machine's, and each is an image of the journal
+- **THEN** `corpus.yaml`, `state.md`, `report.md`, `trace.md`, `trace-all.md`, `knowledge.md`, `knowledge-all.md`, `holes.md`, `exclusions-proposal.yaml` and the `spec` directory are the machine's, and each is an image of the journal
 
 #### Scenario: The machine's own service files
 - **WHEN** a zone stands

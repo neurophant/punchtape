@@ -85,15 +85,20 @@ The machine SHALL run, once per accepted submission and in the intents' order, t
 - **THEN** its executions run again — an execution stands on no proof
 
 ### Requirement: An execution's output is journaled to a bound
-The machine SHALL store an execution's standard output in the record when it is at most 4096 bytes, and in the object store otherwise, the record carrying the address.
+The machine SHALL store an execution's standard output in the record when it is at most 4096 bytes and is UTF-8 text, and in the object store otherwise, the record carrying the digest and the address.
 
 #### Scenario: A short output
-- **WHEN** the execution printed under 4096 bytes
+- **WHEN** the execution printed under 4096 bytes of text
 - **THEN** the record carries the bytes themselves
 
 #### Scenario: A long output
 - **WHEN** the execution printed more
 - **THEN** the record carries the object's address instead of the bytes
+
+#### Scenario: An output that is not text
+- **WHEN** the execution printed bytes that are not UTF-8, however few
+- **THEN** the record carries the object's address and the digest of the raw bytes, and no inline output
+- **AND** the next launch opens the zone over the record
 
 ### Requirement: Rows run one at a time in corpus order
 The machine SHALL execute the stale rows strictly one after another, the behaviors in the corpus's order and each behavior's rows in their places.

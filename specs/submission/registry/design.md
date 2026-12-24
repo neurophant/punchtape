@@ -45,11 +45,16 @@ judged as spelled — the submission's own rows may create it.
 
 ### Orders
 
-An order's birth size is the number of stream lines the chain had
-journaled when the pair first stood. It is the floor of the closing
-law: only lines above it can be the human's later answer. A repeated
-pair always answers with its standing birth size; a new pair receives
-the chain's journaled size unless its entry already spells one.
+An order's birth size is the number of stream lines the chain journals
+with the submission that first lists the pair — the stream's size as
+that submission leaves it, the lines it carries itself included: none
+of them arrived after the order, so none of them is the human's later
+answer. It is the floor of the closing law: only lines above it can
+close the order. A repeated pair always answers with its standing
+birth size. A new pair that spells one is refused before the stamp:
+the field is the machine's own fact, and past the stamp an honest
+order and a forged one read alike. The fold keeps the size each
+journaled order carries — the fact the stamp wrote at the acceptance.
 
 The closing law runs only for an awaiting order that this submission
 retires (a remove key naming its line) or relists out of `awaiting`.
@@ -57,6 +62,8 @@ The law holds when some line above the birth size is both occupied —
 by a requirement's span or a marker's, standing or submitted, or by
 an `answer` or `execute` intent of this document — and cited by a
 `decision` note of this document whose reference is that single line.
+A refused close names its two lines: the one that was the stream's
+last when the order was born and the first that would close it.
 
 ### Notes
 
@@ -73,10 +80,12 @@ range the tree carries, and the law ids the contract prints.
 | `internal/domain/doc/validate.go` — the requirement, marker, exclusion, order and note gates inside `Validate` | every part's law |
 | `internal/domain/doc/validate.go` — `notesGates`, `refResolves`, `noteKinds` | the note's shape and its references |
 | `internal/domain/doc/validate.go` — `spanHolder` | the requirement a conflicting marker's line is named by |
+| `internal/domain/doc/validate.go` — `BirthSizeRefusals` | a new order's spelled birth size, refused by its field ahead of the stamp |
 | `internal/domain/doc/merge.go` — `MergeRegistry`, `ParseRemovals`, `dropMarkersOn`, `dropOrdersOn`, `dropExclusions` | removals first, then the merge by key |
 | `internal/domain/doc/merge.go` — `mergeByKey`, `MarkerKey`, `mergeMarkers`, `mergeExclusions`, `mergeOrders`, `orderKey` | the one merge law and the three keys |
-| `internal/domain/journal/journal.go` — `StampOpen`, `stampNewOrders` | an order's birth size |
+| `internal/domain/journal/journal.go` — `StampOpen`, `stampOrders` | an order's birth size: the stamp at the acceptance, the same law in the fold |
 | `internal/application/machine.go` — `askCloseRefusals`, `orderLineNumber` | the closing law |
+| `internal/application/machine.go` — `orderPairStands` | whether an order's pair stands in the registry |
 | `internal/application/machine.go` — `Hole` | whether a range names an uncovered line |
 | `internal/application/machine.go` — `streamRangeRefusals` | an order's demand past the stream, refused ahead of the merge |
 | `internal/application/demands.go` — `markedSet` | marked lines as a set |

@@ -203,10 +203,13 @@ collapsed (`D19, D23..D25`). → stream, → requirement, → marker.
 **Deadline** — the ceiling every command of the machine runs
 under — each row, the build and each execution alike: at the
 deadline the whole process group is killed and the fact spells
-`timed out after Ns`. The default is 300 seconds; a zone raises it
-by one pin — `PUNCHTAPE_ROW_TIMEOUT` names whole seconds. A
-hang-killer, never a judge of slow work: the machine limits how
-long one command may hang, never how long the agent may work.
+`timed out after Ns` and names the law: a row's command ends by
+itself — what never ends is not a row. The default is 300 seconds;
+a zone raises it by one pin — `PUNCHTAPE_ROW_TIMEOUT` names whole
+seconds. A hang-killer, never a judge of slow work: the machine
+limits how long one command may hang, never how long the agent may
+work. While a command runs, the machine says so on the error
+stream — one line as it starts, one as it ends.
 → process group, → red build freeze, → pins.
 
 **Deferred order** — an → order set aside with its reason: the
@@ -293,8 +296,8 @@ machine writes the paths; the judgment stays yours.
 **Execute** — one of the six → outcomes: the line asks the machine
 itself to run a command, carried by the intent (`run`). The
 execution lands between the submission and the rows — exit and
-stdout journaled (whole to 4096 bytes, the object store's address
-beyond), the tree locked for the run. → execution fact.
+stdout journaled (whole to 4096 bytes as text, the object store's address
+beyond and for bytes that are not text), the tree locked for the run. → execution fact.
 
 **Execution fact** — the journaled record of one execution the
 machine ran on the agent's behalf: the run, the lines answered,
@@ -407,7 +410,8 @@ unchanged inputs cost nothing. → proof, → stale.
 of every accepted submission exactly once (numbered, with its kind
 and references), then the → lesson entries grouped by reason.
 Generated from the journal; the notes themselves are never
-interpreted.
+interpreted. A window of at most 32000 bytes — the newest entries;
+the whole of it in `knowledge-all.md`.
 
 L
 
@@ -730,7 +734,9 @@ the file to touch and is the same text as `state.md`'s `next:`
 line. The exceptions: first contact prints the whole contract;
 the unborn zone prints its one instruction line; a call that
 cannot happen answers its single error line instead — exit 1.
-Everything else the machine has to say lives in the zone's files.
+While it works, the machine speaks on the error stream alone — a
+command as it starts and as it ends, a lock as it waits; everything
+else it has to say lives in the zone's files.
 
 **Torn tail** — a journal record cut mid-write (a crash, a lost
 power). It does not blind the machine: the intact records load,
@@ -744,7 +750,8 @@ its own text, its declared outcome, the retelling, and the
 carriers below (the requirements, the behaviors with claims and
 proof rows, the markers, the answers, the last executions, the
 orders). Nothing is judged; everything is placed for the eye. The
-one page built for the human's audit glance.
+one page built for the human's audit glance. A window of at most
+32000 bytes — the newest lines; the whole stream in `trace-all.md`.
 
 **Tree digest** — the working tree's own fingerprint: the sha256
 over the sorted `path\0digest` lines of every counted file —
@@ -847,7 +854,7 @@ before any state is touched — a human affordance; the
 contract never mentions it. → the call, → exit code.
 
 **Views** — the zone's generated files: `state.md`, `report.md`,
-`trace.md`, `knowledge.md`, `holes.md`, the exclusions proposal,
+`trace.md`, `trace-all.md`, `knowledge.md`, `knowledge-all.md`, `holes.md`, the exclusions proposal,
 the spec tree, `corpus.yaml`. Images of the journal — rewritten
 whole when their content changes, never touched when it does not;
 a view that cannot land is a loud failure (a stale face is a
@@ -881,7 +888,7 @@ Z
 teaching pages (`contract.md`, `template.yaml`, `reference.md`),
 the slots (`demands.md`, `inbox.yaml`, `env`, `universe`), the
 generated standing files (`corpus.yaml`, `state.md`, `report.md`,
-`trace.md`, `knowledge.md`, `holes.md`,
+`trace.md`, `trace-all.md`, `knowledge.md`, `knowledge-all.md`, `holes.md`,
 `exclusions-proposal.yaml`, `spec/`), the journal with its
 objects, and the machine's own `cache/`, `tmp/` and `run.lock` —
 the zone's own lock: one pass at a time, freed by the kernel even

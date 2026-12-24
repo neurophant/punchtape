@@ -323,6 +323,7 @@ behaviors:
 		{"the report view", map[string]bool{"write:.punchtape/report.md": true}, "report view:", ""},
 		{"the state view", map[string]bool{"write:.punchtape/state.md": true}, "state view:", ""},
 		{"the knowledge view", map[string]bool{"write:.punchtape/knowledge.md": true}, "knowledge view:", ""},
+		{"the knowledge ledger", map[string]bool{"write:.punchtape/knowledge-all.md": true}, "knowledge view:", ""},
 		{"the spec page", map[string]bool{"write:.punchtape/spec": true}, "spec view:", ""},
 		{"the spec index", map[string]bool{"write:.punchtape/spec/index.md": true}, "spec view:", ""},
 		{"the spec directory", map[string]bool{"mkdirall:.punchtape/spec": true}, "spec view:", ""},
@@ -562,11 +563,12 @@ func TestBirthFaultsAreNamed(t *testing.T) {
 	if code != 1 || !strings.Contains(term, "birth failed") || !strings.Contains(term, "reference.md") {
 		t.Fatalf("reference write: code %d term %q", code, term)
 	}
-	// A parallel winner of the mkdir: this run continues as an
-	// ordinary pass over a living instance.
+	// A mkdir lost to a directory that carries no record: nothing of an
+	// instance stands there, so the launch refuses by name instead of
+	// passing for a born zone.
 	code, term = runCode(t, fresh(), map[string]bool{"mkdir-exist:journal": true})
-	if code != 0 || !strings.Contains(term, "run 0") {
-		t.Fatalf("a lost mkdir race must continue: code %d term %q", code, term)
+	if code != 1 || !strings.Contains(term, "punchtape: the journal directory .punchtape/journal is empty — an instance is born by a record, never by a directory; remove the empty directory and run again") {
+		t.Fatalf("a lost mkdir race over an empty directory must refuse by name: code %d term %q", code, term)
 	}
 }
 
@@ -779,16 +781,24 @@ intents:
 	}
 }
 
-// TestTraceViewWriteFaultIsLoud — a trace page that cannot land
-// fails the run: a stale trace is a stale face.
+// TestTraceViewWriteFaultIsLoud — a trace page that cannot land fails
+// the run, its ledger as much as its window: a stale trace is a stale
+// face.
 func TestTraceViewWriteFaultIsLoud(t *testing.T) {
-	root := newBornRoot(t)
-	// A new stream line moves the trace's own content: the page must
-	// land again — and cannot.
-	writeZone(t, root, zone.DemandsSlot, "a checked tool\na later word\n")
-	code, term := runCode(t, root, map[string]bool{"write:trace.md": true})
-	if code != 1 || !strings.Contains(term, "trace view:") {
-		t.Fatalf("the unlandable trace must fail the run: %d %q", code, term)
+	for _, tc := range []struct{ name, page, want string }{
+		{"the window", "trace.md", "trace view:"},
+		{"the ledger", "trace-all.md", "trace view:"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			root := newBornRoot(t)
+			// A new stream line moves the trace's own content: the page
+			// must land again — and cannot.
+			writeZone(t, root, zone.DemandsSlot, "a checked tool\na later word\n")
+			code, term := runCode(t, root, map[string]bool{"write:" + tc.page: true})
+			if code != 1 || !strings.Contains(term, tc.want) {
+				t.Fatalf("the unlandable trace must fail the run: %d %q", code, term)
+			}
+		})
 	}
 }
 

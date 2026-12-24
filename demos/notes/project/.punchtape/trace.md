@@ -1,4 +1,4 @@
-# punchtape trace — run 3
+# punchtape trace
 
 D1 «Make a notes utility: notes add <text> saves a note and prints its number;»
 ├─ intent: work — «notes add saves a note and prints its number»

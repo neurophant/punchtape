@@ -22,7 +22,7 @@ command: ./tapsum-demo version
 exit: 0
 stdout: tapsum version 1.1.0
 
-proof: green (304d91cfff5e)
+proof: green (281b437c8c3a)
 
 ## Verify
 
