@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+
+# The configuration of revive over the machine's Go code: the default
+# rules, and the two they leave out, each for its reason. A parameter
+# an interface or a callback fixes is named for the reader and not for
+# the body — unparam already refuses a parameter no path uses. A
+# declared type on a binding is the contract the tests assign through,
+# not a spelling the initializer could infer.
+[rules.var-declaration]
+  disabled = true
+
+[rules.unused-parameter]
+  disabled = true

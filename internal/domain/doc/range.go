@@ -51,11 +51,11 @@ func (e *RangeError) Error() string {
 	return fmt.Sprintf("the range names line D%d past the stream's %d lines", e.Line, e.Max)
 }
 
-// ParseRangesWithin — ParseRanges against a stream of max lines: a
+// ParseRangesWithin — ParseRanges against a stream of limit lines: a
 // range whose last line runs past the stream answers a *RangeError
-// before any number is generated. A max below one leaves every
+// before any number is generated. A limit below one leaves every
 // spelling to the plain grammar — no stream to bound by.
-func ParseRangesWithin(ranges []string, max int) ([]int, error) {
+func ParseRangesWithin(ranges []string, limit int) ([]int, error) {
 	var out []int
 	seen := map[int]bool{}
 	for _, list := range ranges {
@@ -64,8 +64,8 @@ func ParseRangesWithin(ranges []string, max int) ([]int, error) {
 			if err != nil {
 				return nil, err
 			}
-			if max > 0 && b > max {
-				return nil, &RangeError{Line: b, Max: max}
+			if limit > 0 && b > limit {
+				return nil, &RangeError{Line: b, Max: limit}
 			}
 			for n := a; n <= b; n++ {
 				if !seen[n] {

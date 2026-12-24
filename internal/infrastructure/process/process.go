@@ -27,6 +27,8 @@ type OS struct{}
 // StartOpts — the one launch: argv as is, working directory, the
 // declared environment (nil inherits the caller's).
 func (OS) StartOpts(argv []string, dir string, opts ports.LaunchOpts) (ports.Process, error) {
+	// #nosec G204 — a row's command is the product's own input: the
+	// machine runs what the document says, in the declared environment.
 	cmd := exec.Command(argv[0], argv[1:]...)
 	cmd.Dir = dir
 	cmd.Env = opts.Env

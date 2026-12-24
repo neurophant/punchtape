@@ -1156,11 +1156,13 @@ battery and check target:
 - **The canon's honesty.** The example's full round trip (above)
   and the mirrors' structural parity — every law of the base and
   every zone file named by the base appears in each mirror.
-- **The battery.** gofmt, vet, staticcheck, golint, unparam, gopls
-  and duplicate-code checks over the sources; the Python tooling
-  law (ruff and mypy, strict, from the repository-local venv); the
-  docs' mirror parity gate; the full test suite under a speed
-  ceiling; and complete function coverage — the test binaries'
+- **The battery.** gofmt, vet, staticcheck, revive, gosec, unparam,
+  gopls and duplicate-code checks over the sources, and a misspelling
+  scan over the machine's own text; the Python tooling law (ruff and
+  mypy, strict, from the repository-local venv); the docs' mirror
+  parity gate; the vulnerability scan, the licenses of the dependencies
+  and the license header of the sources; the full test suite under the
+  race detector and a speed ceiling; and complete function coverage — the test binaries'
   profile merged with the profile of the instrumented binary
   launched itself (the entry points a unit test cannot reach),
   every function at 100% or the build fails. The battery holds the

@@ -23,10 +23,17 @@ make venv && make check
 drives the whole battery: the documentation mirrors' parity gate (every
 Russian and Chinese mirror structurally exact against its English
 base), ruff and mypy --strict over every Python file of `tools/` and
-`campaigns/`, gofmt, go vet, staticcheck, golint, unparam, gopls and
-dupl over every Go file of `cmd/` and `internal/`, and the test suite
-with 100% coverage of non-test lines under a 120-second ceiling. A
-change that leaves any of this red does not go in.
+`campaigns/`, gofmt, go vet, staticcheck, revive, gosec, unparam, gopls
+and dupl over every Go file of `cmd/` and `internal/`, misspell over
+the machine's own text, the vulnerability scan, the licenses of what
+the binary builds on, the SPDX header of every file it belongs to, and
+the test suite under the race detector with 100% coverage of non-test
+lines under a 120-second ceiling. A change that leaves any of this red
+does not go in.
+
+Two helpers write what the battery then checks: `make headers` puts the
+SPDX header where it is missing; `make licenses` rewrites
+`docs/THIRD_PARTY_LICENSES.md` from the module's dependencies.
 
 ## Style
 

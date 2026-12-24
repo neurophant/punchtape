@@ -22,7 +22,8 @@ import (
 // regular file carries no failure on the supported platforms —
 // measured, the kill of a group rides the same discipline.
 func (OS) Flock(path string) (func() error, error) {
-	f, err := os.OpenFile(path, os.O_CREATE|os.O_RDWR, 0o644)
+	// #nosec G304 — the path is the machine's own: the zone's lock file.
+	f, err := os.OpenFile(path, os.O_CREATE|os.O_RDWR, 0o600)
 	if err != nil {
 		return nil, fmt.Errorf("open %s: %w", path, err)
 	}

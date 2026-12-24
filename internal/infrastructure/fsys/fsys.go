@@ -20,13 +20,19 @@ type OS struct{}
 // Stat — the os stat.
 func (OS) Stat(path string) (os.FileInfo, error) { return os.Stat(path) }
 
-// MkdirAll — the os mkdir -p.
+// MkdirAll — the os mkdir -p. A directory the machine creates
+// carries 0755 by its law: group and others may read and enter it.
+// #nosec G301
 func (OS) MkdirAll(dir string) error { return os.MkdirAll(dir, 0o755) }
 
-// Mkdir — the os mkdir; EEXIST answers the caller.
+// Mkdir — the os mkdir; EEXIST answers the caller. The directory
+// carries 0755, as every directory the machine creates.
+// #nosec G301
 func (OS) Mkdir(dir string) error { return os.Mkdir(dir, 0o755) }
 
-// ReadFile — the os read.
+// ReadFile — the os read. The path is the machine's own: a file of
+// the zone or a root-relative path the domain admitted.
+// #nosec G304
 func (OS) ReadFile(path string) ([]byte, error) { return os.ReadFile(path) }
 
 // ReadDir — the os listing.
@@ -35,6 +41,7 @@ func (OS) ReadDir(dir string) ([]os.DirEntry, error) { return os.ReadDir(dir) }
 // WriteAtomic — one whole-file write: temp file, sync, rename.
 func (OS) WriteAtomic(path string, data []byte) error {
 	dir := filepath.Dir(path)
+	// #nosec G301 — the directory law: 0755.
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return fmt.Errorf("dir %s: %w", dir, err)
 	}
@@ -54,9 +61,11 @@ func (OS) WriteAtomic(path string, data []byte) error {
 	return nil
 }
 
-// AppendFile — one append action with an fsync.
+// AppendFile — one append action with an fsync. A file born here
+// carries the owner-only permission, as every file the machine writes.
 func (OS) AppendFile(path string, data []byte) error {
-	f, err := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
+	// #nosec G304 — the path is the machine's own: a file of the zone.
+	f, err := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600)
 	if err != nil {
 		return err
 	}
@@ -68,11 +77,11 @@ func (OS) AppendFile(path string, data []byte) error {
 // cannot report new failures.
 func writeSyncClose(f *os.File, data []byte) error {
 	if _, err := f.Write(data); err != nil {
-		f.Close()
+		_ = f.Close()
 		return err
 	}
 	if err := f.Sync(); err != nil {
-		f.Close()
+		_ = f.Close()
 		return err
 	}
 	_ = f.Close()

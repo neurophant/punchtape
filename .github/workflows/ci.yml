@@ -24,7 +24,6 @@ jobs:
       - name: the go analysis tools the battery drives
         run: |
           go install honnef.co/go/tools/cmd/staticcheck@latest
-          go install golang.org/x/lint/golint@latest
           go install mvdan.cc/unparam@latest
           go install golang.org/x/tools/gopls@latest
           go install github.com/mibk/dupl@latest

@@ -47,15 +47,15 @@ func TestPutProperty(t *testing.T) {
 	}
 	// flatness, softly: 1000 objects over 256 shards expect about
 	// four each; a skewed digest would concentrate or clump.
-	max, nonEmpty := 0, 0
+	largest, nonEmpty := 0, 0
 	for _, n := range shards {
-		if n > max {
-			max = n
+		if n > largest {
+			largest = n
 		}
 		nonEmpty++
 	}
-	if max > 12 {
-		t.Fatalf("one shard holds %d objects: the digest is skewed", max)
+	if largest > 12 {
+		t.Fatalf("one shard holds %d objects: the digest is skewed", largest)
 	}
 	if nonEmpty < 234 {
 		t.Fatalf("only %d of 256 shards used: the digest is skewed", nonEmpty)

@@ -447,6 +447,14 @@ unpunched.
 Same here: every recorded fact stays as it was. Everything
 changes. **The tape remains.**
 
+## Security, conduct and licenses
+
+A vulnerability goes the way [SECURITY.md](SECURITY.md) names — a mail
+to the maintainer, not an issue. [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+says how people treat each other around the project. The code is MIT
+([LICENSE](LICENSE)); what it builds on is named with its licenses in
+[NOTICE](NOTICE) and [docs/THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md).
+
 ## Support the project
 
 If punchtape saved you time, consider giving the repository a **Star** on GitHub.

@@ -17,6 +17,8 @@ func kernelRelease() string {
 		if c == 0 {
 			break
 		}
+		// #nosec G115 — the kernel's release line is ASCII text: no
+		// byte of it reaches past 127, the sign bit is never set.
 		b = append(b, byte(c))
 	}
 	return string(b)

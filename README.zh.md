@@ -368,6 +368,10 @@ spec 页面同时就是项目的文档，而且始终是最新的。没有哪一
 一旦打上，就再也无法抹去。这里也一样：每条记录在案的事实
 都保持原样。一切都在变——**带子还在。**
 
+## 安全、行为准则与许可证
+
+漏洞请按 [SECURITY.md](SECURITY.md) 的方式报告——给维护者发邮件，而不是开 issue。[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) 说明围绕这个项目人们应如何彼此相待。代码采用 MIT 许可证（[LICENSE](LICENSE)）；它所依赖的组件及其许可证列在 [NOTICE](NOTICE) 和 [docs/THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md) 中。
+
 ## 支持项目
 
 如果 punchtape 为你省下了时间，欢迎在 GitHub 上给仓库点一颗**星标**。

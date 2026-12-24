@@ -173,9 +173,6 @@ func (m *memFS) Walk(root string, fn filepath.WalkFunc) error {
 	}
 	sort.Strings(paths)
 	for _, p := range paths {
-		if p != root && strings.Contains(p[len(root)+1:], "/") {
-			// intermediate directories materialize on demand below
-		}
 		isDir := p == root || m.hasDir(p)
 		if err := fn(p, memInfo{m.base(p), isDir}, nil); err != nil {
 			return err
@@ -320,6 +317,36 @@ func TestOSDeviceFaults(t *testing.T) {
 	}
 	if err := osfs.AppendFile("/dev/null", []byte("d")); err == nil {
 		t.Fatal("an append into the null device must fail at the sync step: the device takes bytes but cannot fsync")
+	}
+}
+
+// TestOSFilesAreBornOwnerOnly drives the production binding over the
+// two doors that create a file by opening it: a file the machine
+// creates carries the owner-only permission — the zone's lock and a
+// journal file born by its first append.
+func TestOSFilesAreBornOwnerOnly(t *testing.T) {
+	var osfs OS
+	root := t.TempDir()
+	lock := filepath.Join(root, "run.lock")
+	release, err := osfs.Flock(lock)
+	if err != nil {
+		t.Fatalf("the lock must be taken: %v", err)
+	}
+	epoch := filepath.Join(root, "epoch.yaml")
+	if err := osfs.AppendFile(epoch, []byte("kind: birth\n")); err != nil {
+		t.Fatalf("the append must land: %v", err)
+	}
+	if err := release(); err != nil {
+		t.Fatalf("the lock must be released: %v", err)
+	}
+	for _, path := range []string{lock, epoch} {
+		info, err := os.Stat(path)
+		if err != nil {
+			t.Fatalf("%s must exist: %v", path, err)
+		}
+		if perm := info.Mode().Perm(); perm != 0o600 {
+			t.Fatalf("%s is born with %o: every file the machine creates carries the owner-only permission", path, perm)
+		}
 	}
 }
 

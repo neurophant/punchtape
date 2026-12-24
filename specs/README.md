@@ -7,7 +7,7 @@ and rows in the machine's own zone measured the tree against the
 installed binary. It describes everything the binary does and nothing else.
 
 - **The machine it describes:** punchtape 0.7.0 — `cmd/punchtape` and
-  `internal`, 42 production files, 8329 lines.
+  `internal`, 42 production files, 8343 lines.
 - **The shape:** the OpenSpec format — one capability, one directory,
   a behavior contract and a design page.
 - **The size, measured:** 29 capabilities, 297 requirements, 548
