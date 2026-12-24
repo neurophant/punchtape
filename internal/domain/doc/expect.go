@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 package doc
 
 // The row's verdict against its expectation: pure comparison, no

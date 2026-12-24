@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The launcher's battery over the real OS: the declared
 // environment, the captured streams, the exit code, the group kill.
 package process

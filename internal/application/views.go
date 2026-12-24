@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 package application
 
 // The zone's views: state.md (the standing, the scopes-moved mark,

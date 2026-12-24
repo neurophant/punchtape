@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 package application
 
 // The adoption battery, opt-in: an external agent — a command named

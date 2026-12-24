@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // An execution's output that is not text never enters a record: it
 // rides the object store whole, the record keeps its digest and its
 // address, and the next launch opens the zone.

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 package journal
 
 // The record's bytes: the journal's own strict codec. Records are

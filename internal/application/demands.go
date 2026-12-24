@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 package application
 
 // The demand stream: the zone file demands.md, open forever. The

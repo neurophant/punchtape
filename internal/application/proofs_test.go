@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The proof economy's battery: the pin is the proof — exact bytes
 // and nothing else. The first submission can go green in one run:
 // no token to chase, no cycle constant to copy; a twelve-hex word

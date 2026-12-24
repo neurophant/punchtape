@@ -4,7 +4,7 @@ All notable changes to punchtape. One law applies to this history: one
 zone, one machine — a zone born on one version is refused by another,
 so each entry below also answers "what happens to my zone?".
 
-## [0.7.0] — unreleased
+## [0.7.0] — 2026-12-24
 
 Nine defects repaired, each witnessed on the machine's own binary —
 five in the first pass, four the audit of the finished work found

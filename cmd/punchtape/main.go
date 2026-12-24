@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // punchtape — the single-call machine core.
 // Entry point: one call, no arguments — the agent's whole surface. The
 // composition root mounts the production ports and hands the call to

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 package fsys
 
 import "github.com/neurophant/punchtape/internal/ports"

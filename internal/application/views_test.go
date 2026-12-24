@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The views' tails: the state's lesson counter, the build's timeout
 // line, the refless note line, the references-only knowledge index,
 // the completion act's whole-rewrite of the report.

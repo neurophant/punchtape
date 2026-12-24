@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 package doc
 
 // The behavior's own bytes: one behavior marshals alone — the

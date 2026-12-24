@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The unwired bindings' battery: a port reached before the
 // infrastructure is mounted is a programming error — every method
 // panics with its port's own name, never a silent default.

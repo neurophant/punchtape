@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The performance stage's battery: the declared universe and its
 // verified walk cache, the journal's single records read and the
 // fold's own indexes, and the zone's row deadline pin — every law

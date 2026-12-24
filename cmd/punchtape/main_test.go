@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The entry point's battery: the mounted call answers the machine's
 // own codes over a real zone, the launch's argument law — the
 // call, the version ask, the loud refusal — and the verify ask.

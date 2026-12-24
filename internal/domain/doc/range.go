@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 package doc
 
 // The demand stream's own vocabulary: the line universe's one law —

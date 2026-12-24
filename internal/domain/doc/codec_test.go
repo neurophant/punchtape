@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The writer's and the reader's battery: the writer emits only what
 // the reader reads — a pin with tab-leading lines, a carriage return,
 // a spelling the format gives another meaning and a key with a line

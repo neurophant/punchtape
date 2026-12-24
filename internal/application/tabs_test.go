@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The reader's law through the machine: pins the old reader refused
 // at the next launch — a line beginning with a tab, a lone carriage
 // return — are accepted, journaled and opened again.

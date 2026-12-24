@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The tree walk's battery: the zone and the VCS bookkeeping stay
 // out, the walk is sorted; the line counts answer the claims'
 // universe; the hole gate answers the exclusions' law.

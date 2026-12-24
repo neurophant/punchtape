@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // Package fsys — the machine's filesystem technique: the OS
 // implementation of the application layer's FS port. Go has no
 // external function patching: a direct os call cannot be intercepted

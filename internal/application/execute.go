@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 package application
 
 // The execution of the build and the rows (the law the contract's

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 package doc
 
 // The document's bytes: one strict decode and one canonical

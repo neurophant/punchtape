@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // Package application — the machine: the one call's whole algorithm.
 // The behavior is a pure function of the zone's content — find the
 // zone, act on its state (first contact, birth, the demand stream, a

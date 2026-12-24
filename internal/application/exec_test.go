@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The execution battery: the row's argv spelling runs for real, and
 // a wait that could not be answered is a red row carrying the
 // failure's own words — never a silent green.

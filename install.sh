@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+
 # Install punchtape with one script: Linux and macOS.
 # Requires Go 1.26+. The single install path is ~/.local/bin
 # (one binary in one path; the build is reproducible,

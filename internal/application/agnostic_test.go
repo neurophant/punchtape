@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The agnosticity gate: the machine carries no knowledge of any
 // world outside its own contract — no tasks, stacks, domains, roles,
 // cases, people, campaigns or experiments may live in its code, its

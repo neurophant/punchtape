@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 package application
 
 // The verify call: the human's re-proof of a zone the agent may have

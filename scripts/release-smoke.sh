@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+
 # release-smoke.sh - a full punchtape session with real teeth, to a
 # standing verdict. Covers the three forks of the machine's life:
 #   1. a refused document (broken document law) - fixed in place;

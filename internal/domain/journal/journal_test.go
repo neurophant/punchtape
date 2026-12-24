@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The record codec's and the fold's battery: byte-exact round trips,
 // the writer's law over generated records, the shaped-record law, the
 // fold's merge semantics and its named refusals.

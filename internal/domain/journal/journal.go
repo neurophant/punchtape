@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // Package journal — the zone's one source of truth: the append-only
 // records and the fold that rebuilds the present from them. Every
 // other zone file is a generated image.

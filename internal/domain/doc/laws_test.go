@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 package doc
 
 // The validation map: the eleven rules, one table — each row a rule,

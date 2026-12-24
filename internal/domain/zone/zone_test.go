@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The zone layout's battery: the path law's whole refusal family and
 // the zone path spelling.
 package zone

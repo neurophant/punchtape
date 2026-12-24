@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The machine's own walk through its states: the first contact, the
 // empty wish slot, the birth, a green submission, the identical-run
 // idleness, the staleness on a claimed line's change, the completion

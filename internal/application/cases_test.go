@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The user cases' battery: every way real work meets the machine —
 // a virgin project, an existing tree, new work on a live instance,
 // parallel workers on disjoint behaviors, a replaced behavior, a

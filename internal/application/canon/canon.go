@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // Package canon — the machine's one source: an embedded file that
 // holds the base contract with its Russian and Chinese mirrors, the
 // template, the reference with its own mirrors, the example, the

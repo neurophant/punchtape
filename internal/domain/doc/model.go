@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // Package doc — the document: the machine's one input format. A
 // document is an intent document: it carries what the human wants and
 // the agent's own words about it — never a machine-computed fact. A

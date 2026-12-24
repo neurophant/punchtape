@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The verdict's, the knowledge's and the discovery block's battery:
 // the completion act closes a fully green corpus, the empty corpus
 // is refused, the drift is named; each note stands once with its tags

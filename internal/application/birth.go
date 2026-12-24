@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 package application
 
 // The birth: the instance begins as one atomic mkdir of its journal

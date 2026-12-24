@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+
 # get-punchtape.sh — install punchtape with one command:
 #
 #   curl -fsSL <base-URL>/get-punchtape.sh | bash

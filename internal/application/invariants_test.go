@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The invariants battery: the machine's own laws, each pinned by an
 // assertion — not merely executed, but held. Every test here answers
 // one stated law of the machine's surface, zone, birth, algorithm,

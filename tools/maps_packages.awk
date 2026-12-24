@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 # Aggregates the call edges to the package level: one node per package,
 # grouped in its architecture layer, one edge per package pair with the
 # call count. This is the call map that fits a page — the function

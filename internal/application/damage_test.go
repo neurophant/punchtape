@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The damaged-zone battery: a journal forged or cut by hand — the
 // machine answers with an honest refusal or an honest load, never a
 // guess.

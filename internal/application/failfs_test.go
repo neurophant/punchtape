@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The failure battery: every honest error path of the machine — a
 // zone that cannot be read, a journal that cannot be written, a
 // launch that never started — exercised through a filesystem that

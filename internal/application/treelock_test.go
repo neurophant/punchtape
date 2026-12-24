@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The tree lock's and the executions' battery: a locked submission
 // leaves the tree as it found it — a move under answer, execute or
 // describe intents is a journaled fact that holds the verdict until

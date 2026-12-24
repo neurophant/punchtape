@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 name: release-smoke
 # Live verification of the release artifacts on real hardware:
 # the installer + the release binary + a full agent session to a

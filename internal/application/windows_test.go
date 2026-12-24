@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 package application
 
 // The two windowed pages: a window carries the newest whole blocks

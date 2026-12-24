@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 //go:build linux || darwin
 
 // Package process — the machine's process technique: the OS

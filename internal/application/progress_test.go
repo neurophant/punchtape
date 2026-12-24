@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The visible wait: what the machine says while it works goes to the
 // progress stream — a command's start and end, a lock's wait — and an
 // unending row is cut by its deadline every time it runs.

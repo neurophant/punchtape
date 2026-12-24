@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The epoch naming law's battery: one spelling — the formatter, the
 // pattern, the number order, and the refusal of any other suffix.
 package store

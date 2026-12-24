@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The remaining branches' battery: the empty-PATH launch failure, the
 // row deadline, the double birth's single winner, the close-only
 // marker, the unfindable row bytes, the small helpers' whole

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The verify call's battery: the human's re-proof of a zone — nothing
 // is written, a forged journal turns red, a broken row is named, a
 // partial run and every refusal are not proven, the inbox stays

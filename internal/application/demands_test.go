@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The demand stream's battery: the coverage map over the numbered
 // universe, the chain that holds the past, the machine's own taking
 // of the stream's tail at the submission that meets it, the

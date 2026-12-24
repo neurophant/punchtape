@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // Package ports — the machine's ports: the contracts the
 // infrastructure layer implements and the application layer consumes.
 // A leaf: every layer below and above rides on it, nothing below it.

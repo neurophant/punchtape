@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The journal stream's battery: append and rotate across epochs, the
 // records' whole order, the torn tail's quarantine and the refusal of
 // damage that is not a torn write.

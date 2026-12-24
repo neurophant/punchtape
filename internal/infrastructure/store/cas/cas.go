@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // Package cas — the content-addressed object store: an object's
 // name is the sha256 of its bytes, its file is
 // <root>/<first two hex>/<remaining 62 hex>. Identical bytes are

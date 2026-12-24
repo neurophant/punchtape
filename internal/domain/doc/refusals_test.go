@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The format's own refusal tails: every forbidden node kind of the
 // deep armor answers its refusal, a broken indent in free text is
 // refused WITH its source position, and the template's multi-line

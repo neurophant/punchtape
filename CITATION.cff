@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 cff-version: 1.2.0
 message: "If punchtape saved you review time, cite it — and the field study."
 title: punchtape — an external transactional state machine for AI coding agents

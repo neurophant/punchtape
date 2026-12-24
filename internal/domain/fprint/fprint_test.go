@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The fingerprint laws' battery: the range grammar's every shape,
 // the range digest's exact slices, the line counts, and the proof's
 // move on every dependency's move.

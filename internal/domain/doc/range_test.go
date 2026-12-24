@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The demand stream's vocabulary battery: the line universe's own
 // law, the items' flattening into it, and the range grammar over it
 // — the parse of every legal shape, the refusal of every broken

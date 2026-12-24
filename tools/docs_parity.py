@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """The user docs' mirror parity gate.
 
 Every Russian and Chinese mirror must match its English base exactly

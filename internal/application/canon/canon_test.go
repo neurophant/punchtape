@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The canon's own battery: the source parses strictly, and the three
 // contracts stand in structural parity — every law of the base and
 // every zone file named by the base appears in each mirror. The

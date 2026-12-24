@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // Package zone — the layout law of the machine's zone: the one
 // directory that holds every file the machine owns, and the law of
 // the paths inside a document. The zone lives at the root of the

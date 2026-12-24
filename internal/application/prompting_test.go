@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The instruction completeness battery: in every state the machine
 // can stand in, the terminal's one line and state.md's next: line
 // are one imperative that names the file to touch — an agent that

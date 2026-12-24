@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The environment battery: the zone's pin file .punchtape/env rides
 // every command (strict KEY=VALUE — comments and blanks pass,
 // everything else is a loud refusal naming the file, the line and

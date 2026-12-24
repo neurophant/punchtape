@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 package fprint
 
 // The line-range fingerprint laws: the one range spelling —

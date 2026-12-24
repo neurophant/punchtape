@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // The document codec's and validator's own battery: the canonical
 // round trip, the armor's refusals and the shape laws with their law
 // citations.

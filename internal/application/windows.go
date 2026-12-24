@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 package application
 
 // The zone's two windowed pages: trace.md and knowledge.md. A window

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // Package fprint — the fingerprint laws: what a proof depends on and
 // how each dependency becomes bytes. A behavior's dependency is the
 // content of its claims — the exact line ranges it stands on; a

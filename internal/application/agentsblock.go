@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 package application
 
 // The AGENTS block: the machine's discovery hook — the one record it
